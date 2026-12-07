@@ -4,6 +4,8 @@ export interface WeekOptions {
     volumeFactor?: number;
     qualityScale?: number;
     raceWeek?: boolean;
+    phase?: string;
+    stage?: string;
 }
 export declare function generateWeek(input: PlanInput, paces: PlanResult['paces'], index: number, options?: WeekOptions): PlanWeek;
 export declare function createRaceSession(date: string, input: PlanInput): TrainingSession;

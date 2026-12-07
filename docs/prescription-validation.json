@@ -1,0 +1,443 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-12-07",
+  "kind": "synthetic-software-validation",
+  "prospectiveSportsValidation": false,
+  "command": "node --experimental-strip-types --test tests/prescription.test.ts",
+  "fitnessInputs": {
+    "distanceKm": 10,
+    "seconds": [
+      2400,
+      3000,
+      3600
+    ]
+  },
+  "weeklyKm": {
+    "shortAndHalf": 42,
+    "marathon": 60
+  },
+  "days": [
+    5,
+    6
+  ],
+  "totals": {
+    "plans": 192,
+    "weeks": 2286,
+    "qualitySessions": 4572
+  },
+  "observedReference": {
+    "file": "../tests/official-reference.json",
+    "kind": "manually-observed-official-calculator-values",
+    "cases": 3,
+    "claim": "Numerical approximation only; neither athlete outcome data nor validation of plan efficacy."
+  },
+  "groups": [
+    {
+      "method": "ritmo",
+      "distanceKm": 5,
+      "plans": 6,
+      "weeks": 48,
+      "qualitySessions": 96,
+      "categories": {
+        "speed": 12,
+        "threshold": 24,
+        "long-interval": 20,
+        "race-specific": 18,
+        "activation": 12,
+        "short-interval": 10
+      }
+    },
+    {
+      "method": "ritmo",
+      "distanceKm": 10,
+      "plans": 6,
+      "weeks": 48,
+      "qualitySessions": 96,
+      "categories": {
+        "speed": 12,
+        "threshold": 24,
+        "long-interval": 20,
+        "race-specific": 18,
+        "activation": 12,
+        "short-interval": 10
+      }
+    },
+    {
+      "method": "ritmo",
+      "distanceKm": 21.0975,
+      "plans": 6,
+      "weeks": 72,
+      "qualitySessions": 144,
+      "categories": {
+        "speed": 12,
+        "threshold": 48,
+        "long-interval": 36,
+        "race-specific": 18,
+        "activation": 12,
+        "short-interval": 18
+      }
+    },
+    {
+      "method": "ritmo",
+      "distanceKm": 42.195,
+      "plans": 6,
+      "weeks": 108,
+      "qualitySessions": 216,
+      "categories": {
+        "speed": 12,
+        "threshold": 84,
+        "long-interval": 60,
+        "race-specific": 18,
+        "activation": 12,
+        "short-interval": 30
+      }
+    },
+    {
+      "method": "daniels",
+      "distanceKm": 5,
+      "plans": 6,
+      "weeks": 48,
+      "qualitySessions": 96,
+      "categories": {
+        "speed": 12,
+        "threshold": 42,
+        "long-interval": 30,
+        "activation": 12
+      }
+    },
+    {
+      "method": "daniels",
+      "distanceKm": 10,
+      "plans": 6,
+      "weeks": 48,
+      "qualitySessions": 96,
+      "categories": {
+        "speed": 12,
+        "threshold": 42,
+        "long-interval": 30,
+        "activation": 12
+      }
+    },
+    {
+      "method": "daniels",
+      "distanceKm": 21.0975,
+      "plans": 6,
+      "weeks": 72,
+      "qualitySessions": 144,
+      "categories": {
+        "speed": 18,
+        "threshold": 66,
+        "long-interval": 48,
+        "activation": 12
+      }
+    },
+    {
+      "method": "daniels",
+      "distanceKm": 42.195,
+      "plans": 6,
+      "weeks": 108,
+      "qualitySessions": 216,
+      "categories": {
+        "speed": 30,
+        "threshold": 102,
+        "long-interval": 72,
+        "activation": 12
+      }
+    },
+    {
+      "method": "higdon",
+      "distanceKm": 5,
+      "plans": 6,
+      "weeks": 48,
+      "qualitySessions": 96,
+      "categories": {
+        "short-interval": 42,
+        "threshold": 42,
+        "activation": 12
+      }
+    },
+    {
+      "method": "higdon",
+      "distanceKm": 10,
+      "plans": 6,
+      "weeks": 48,
+      "qualitySessions": 96,
+      "categories": {
+        "short-interval": 42,
+        "threshold": 42,
+        "activation": 12
+      }
+    },
+    {
+      "method": "higdon",
+      "distanceKm": 21.0975,
+      "plans": 6,
+      "weeks": 72,
+      "qualitySessions": 144,
+      "categories": {
+        "short-interval": 66,
+        "threshold": 66,
+        "activation": 12
+      }
+    },
+    {
+      "method": "higdon",
+      "distanceKm": 42.195,
+      "plans": 6,
+      "weeks": 108,
+      "qualitySessions": 216,
+      "categories": {
+        "short-interval": 102,
+        "threshold": 102,
+        "activation": 12
+      }
+    },
+    {
+      "method": "hansons",
+      "distanceKm": 5,
+      "plans": 6,
+      "weeks": 48,
+      "qualitySessions": 96,
+      "categories": {
+        "long-interval": 42,
+        "race-specific": 42,
+        "activation": 12
+      }
+    },
+    {
+      "method": "hansons",
+      "distanceKm": 10,
+      "plans": 6,
+      "weeks": 48,
+      "qualitySessions": 96,
+      "categories": {
+        "long-interval": 42,
+        "race-specific": 42,
+        "activation": 12
+      }
+    },
+    {
+      "method": "hansons",
+      "distanceKm": 21.0975,
+      "plans": 6,
+      "weeks": 108,
+      "qualitySessions": 216,
+      "categories": {
+        "long-interval": 60,
+        "race-specific": 144,
+        "activation": 12
+      }
+    },
+    {
+      "method": "hansons",
+      "distanceKm": 42.195,
+      "plans": 6,
+      "weeks": 108,
+      "qualitySessions": 216,
+      "categories": {
+        "long-interval": 60,
+        "race-specific": 144,
+        "activation": 12
+      }
+    },
+    {
+      "method": "pfitzinger",
+      "distanceKm": 5,
+      "plans": 6,
+      "weeks": 48,
+      "qualitySessions": 96,
+      "categories": {
+        "long-interval": 38,
+        "threshold": 42,
+        "short-interval": 4,
+        "activation": 12
+      }
+    },
+    {
+      "method": "pfitzinger",
+      "distanceKm": 10,
+      "plans": 6,
+      "weeks": 48,
+      "qualitySessions": 96,
+      "categories": {
+        "long-interval": 38,
+        "threshold": 42,
+        "short-interval": 4,
+        "activation": 12
+      }
+    },
+    {
+      "method": "pfitzinger",
+      "distanceKm": 21.0975,
+      "plans": 6,
+      "weeks": 66,
+      "qualitySessions": 132,
+      "categories": {
+        "long-interval": 54,
+        "threshold": 60,
+        "short-interval": 6,
+        "activation": 12
+      }
+    },
+    {
+      "method": "pfitzinger",
+      "distanceKm": 42.195,
+      "plans": 6,
+      "weeks": 96,
+      "qualitySessions": 192,
+      "categories": {
+        "long-interval": 90,
+        "threshold": 90,
+        "activation": 12
+      }
+    },
+    {
+      "method": "mcmillan",
+      "distanceKm": 5,
+      "plans": 6,
+      "weeks": 48,
+      "qualitySessions": 96,
+      "categories": {
+        "speed": 24,
+        "threshold": 42,
+        "long-interval": 18,
+        "activation": 12
+      }
+    },
+    {
+      "method": "mcmillan",
+      "distanceKm": 10,
+      "plans": 6,
+      "weeks": 48,
+      "qualitySessions": 96,
+      "categories": {
+        "speed": 24,
+        "threshold": 42,
+        "long-interval": 18,
+        "activation": 12
+      }
+    },
+    {
+      "method": "mcmillan",
+      "distanceKm": 21.0975,
+      "plans": 6,
+      "weeks": 72,
+      "qualitySessions": 144,
+      "categories": {
+        "speed": 36,
+        "threshold": 66,
+        "long-interval": 30,
+        "activation": 12
+      }
+    },
+    {
+      "method": "mcmillan",
+      "distanceKm": 42.195,
+      "plans": 6,
+      "weeks": 108,
+      "qualitySessions": 216,
+      "categories": {
+        "speed": 54,
+        "threshold": 102,
+        "long-interval": 48,
+        "activation": 12
+      }
+    },
+    {
+      "method": "tinman",
+      "distanceKm": 5,
+      "plans": 6,
+      "weeks": 48,
+      "qualitySessions": 96,
+      "categories": {
+        "critical-velocity": 42,
+        "threshold": 42,
+        "activation": 12
+      }
+    },
+    {
+      "method": "tinman",
+      "distanceKm": 10,
+      "plans": 6,
+      "weeks": 48,
+      "qualitySessions": 96,
+      "categories": {
+        "critical-velocity": 42,
+        "threshold": 42,
+        "activation": 12
+      }
+    },
+    {
+      "method": "tinman",
+      "distanceKm": 21.0975,
+      "plans": 6,
+      "weeks": 72,
+      "qualitySessions": 144,
+      "categories": {
+        "critical-velocity": 66,
+        "threshold": 66,
+        "activation": 12
+      }
+    },
+    {
+      "method": "tinman",
+      "distanceKm": 42.195,
+      "plans": 6,
+      "weeks": 108,
+      "qualitySessions": 216,
+      "categories": {
+        "critical-velocity": 102,
+        "threshold": 102,
+        "activation": 12
+      }
+    },
+    {
+      "method": "first",
+      "distanceKm": 5,
+      "plans": 6,
+      "weeks": 72,
+      "qualitySessions": 144,
+      "categories": {
+        "long-interval": 66,
+        "threshold": 66,
+        "activation": 12
+      }
+    },
+    {
+      "method": "first",
+      "distanceKm": 10,
+      "plans": 6,
+      "weeks": 72,
+      "qualitySessions": 144,
+      "categories": {
+        "long-interval": 66,
+        "threshold": 66,
+        "activation": 12
+      }
+    },
+    {
+      "method": "first",
+      "distanceKm": 21.0975,
+      "plans": 6,
+      "weeks": 96,
+      "qualitySessions": 192,
+      "categories": {
+        "long-interval": 90,
+        "threshold": 90,
+        "activation": 12
+      }
+    },
+    {
+      "method": "first",
+      "distanceKm": 42.195,
+      "plans": 6,
+      "weeks": 96,
+      "qualitySessions": 192,
+      "categories": {
+        "long-interval": 90,
+        "threshold": 90,
+        "activation": 12
+      }
+    }
+  ]
+}

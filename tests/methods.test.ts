@@ -10,8 +10,8 @@ import type { PreparationInput } from '../lib/training/types.ts';
 
 const base: PreparationInput = { distanceKm: 21.0975, goalSeconds: 5340, methodId: 'daniels', weeklyKm: 35, daysPerWeek: 5 };
 
-test('seven supported methods replace 80/20 with McMillan and Tinman', () => {
-  assert.deepEqual(METHODS.map(method => method.id), ['daniels', 'higdon', 'hansons', 'pfitzinger', 'mcmillan', 'tinman', 'first']);
+test('Ritmo leads the seven adapted coaching approaches and 80/20 stays removed', () => {
+  assert.deepEqual(METHODS.map(method => method.id), ['ritmo', 'daniels', 'higdon', 'hansons', 'pfitzinger', 'mcmillan', 'tinman', 'first']);
   assert.throws(() => parseCalculatorInput({ ...base, methodId: '8020' }), /métodos disponibles/);
 });
 

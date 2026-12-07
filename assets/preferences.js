@@ -3,7 +3,7 @@ import { METHODS } from '../lib/training/methods.js';
 const KEY = 'ritmo.preferences.v3';
 const HISTORY_KEY = 'ritmo.history.v1';
 const NAVIGATION_KEY = 'ritmo.navigation.v1';
-export const defaults = { distance: '21.0975', hours: '1', minutes: '29', seconds: '00', methodId: 'daniels', weeklyKm: '', currentWeeklyKm: '', volumeMode: 'method', volumeLevel: 'default', daysPerWeek: '5', weeks: null, fitnessDistance: '10', fitnessMinutes: '', fitnessSeconds: '00', fitnessDate: '' };
+export const defaults = { distance: '21.0975', hours: '1', minutes: '29', seconds: '00', methodId: 'ritmo', weeklyKm: '', currentWeeklyKm: '', volumeMode: 'method', volumeLevel: 'default', daysPerWeek: '5', weeks: null, fitnessDistance: '10', fitnessMinutes: '', fitnessSeconds: '00', fitnessDate: '' };
 
 export function readSavedPreferences(saved) {
   const preferences = { ...defaults };
@@ -11,7 +11,7 @@ export function readSavedPreferences(saved) {
   for (const key of Object.keys(defaults)) if (typeof saved[key] === 'string' && saved[key].length < 40) preferences[key] = saved[key];
   if (!preferences.hours.trim()) preferences.hours = '0';
   if (!['5', '10', '21.0975', '42.195'].includes(preferences.distance)) preferences.distance = defaults.distance;
-  if (!METHODS.some(method => method.id === preferences.methodId)) preferences.methodId = defaults.methodId;
+  if (!METHODS.some(method => method.id === preferences.methodId)) preferences.methodId = 'daniels';
   if (!['method', 'manual'].includes(preferences.volumeMode)) preferences.volumeMode = 'method';
   preferences.daysPerWeek = ['5', '6'].includes(String(saved.daysPerWeek)) ? String(saved.daysPerWeek) : '5';
   return preferences;
@@ -32,7 +32,7 @@ export function loadNavigation() {
   try {
     const raw = JSON.parse(localStorage.getItem(NAVIGATION_KEY) ?? '{}');
     if (['paces', 'plan'].includes(raw?.main)) navigation.main = raw.main;
-    if (['runs', 'short', 'long'].includes(raw?.pace)) navigation.pace = raw.pace;
+    if (['runs', 'short', 'long', 'tempo'].includes(raw?.pace)) navigation.pace = raw.pace;
     if (Number.isInteger(Number(raw?.week)) && Number(raw.week) >= 1 && Number(raw.week) <= 24) navigation.week = String(raw.week);
   } catch { /* Navigation persistence is optional. */ }
   return navigation;

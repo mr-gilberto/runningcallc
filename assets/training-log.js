@@ -51,7 +51,7 @@ function timestamp(value, fallback) {
 export function getPlanId(plan) {
   if (!plainObject(plan)) fail('Faltan los datos que identifican el plan.');
   const seed = {
-    version: 1,
+    version: 2, // Prescription revision: old completions must not mark changed sessions complete.
     distanceKm: number(plan.distanceKm, 'Distancia del plan', 1.5, 42.195),
     goalSeconds: number(plan.goalSeconds, 'Tiempo objetivo', 1, 86400),
     methodId: text(plan.methodId, 'Método del plan', 40, true),

@@ -19,16 +19,16 @@ test('Tinman CV is not truncated to the VO2max five-minute ceiling in tables or 
   assert.equal(day.repetitions!.distanceMeters, 1200);
   assert.ok(day.repetitions!.referenceWorkSeconds > 300);
   assert.ok(day.hardSeconds <= 2400);
-  assert.match(renderPaces(plan, 'long'), /no usan el límite de 5 minutos/);
+  assert.match(renderPaces(plan, 'long'), /no comparten el techo de cinco minutos/);
   assert.doesNotMatch(renderPaces(plan, 'long'), /límite de referencia es 5 minutos/);
 });
 
 test('short and long catalogue explanations follow the actual intensity limit', () => {
   const daniels = createCalculator({ ...base, methodId: 'daniels' });
   const first = createCalculator({ ...base, methodId: 'first' });
-  assert.match(renderPaces(daniels, 'short'), /límite de referencia es 2 minutos/);
-  assert.match(renderPaces(first, 'short'), /límite de referencia es 5 minutos/);
-  assert.match(renderPaces(createCalculator(base), 'short'), /no usa el límite de 2 o 5 minutos/);
+  assert.match(renderPaces(daniels, 'short'), /límite de referencia es 2 minutos/i);
+  assert.match(renderPaces(first, 'short'), /límite de referencia es 5 minutos/i);
+  assert.match(renderPaces(createCalculator(base), 'short'), /no comparten el techo de cinco minutos/);
   assert.equal(daniels.series.long[0].fast.durationLimitSeconds, 300);
 });
 

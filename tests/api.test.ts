@@ -16,7 +16,7 @@ test('HTTP API and instant browser engine return exactly the same plan', async (
 });
 test('API serves methods and rejects invalid or oversized requests', async () => {
   const catalogue = await GET().json() as { methods: unknown[] };
-  assert.equal(catalogue.methods.length, 7);
+  assert.equal(catalogue.methods.length, 8);
   assert.equal((await POST(request('{}', 'text/plain'))).status, 415);
   assert.equal((await POST(request('{'))).status, 400);
   assert.equal((await POST(request('{}'))).status, 400);

@@ -1,4 +1,4 @@
-export type MethodId = 'daniels' | 'higdon' | 'hansons' | 'pfitzinger' | 'mcmillan' | 'tinman' | 'first';
+export type MethodId = 'ritmo' | 'daniels' | 'higdon' | 'hansons' | 'pfitzinger' | 'mcmillan' | 'tinman' | 'first';
 export type PaceKind = 'easy' | 'recovery' | 'medium' | 'long' | 'threshold' | 'interval' | 'repetition' | 'race';
 export type SessionType = 'easy' | 'medium' | 'long' | 'intervals' | 'tempo' | 'rest' | 'cross' | 'race';
 export interface PaceRange { fast: number; slow: number }
@@ -57,8 +57,19 @@ export interface TrainingSession {
   segments: Segment[];
   hardSeconds: number;
   workout?: WorkProfile;
+  prescription?: QualityPrescription;
+  endurance?: { purpose: string; feel: string; paceRule: string; loadRule: string; source: string };
 }
-export interface WorkProfile { kind: string; pace: PaceRange; limitSeconds: number | null; label: string; purpose: string; feel: string; recovery: string; source: string; }
+export interface WorkProfile { kind: string; pace: PaceRange; limitSeconds: number | null; label: string; purpose: string; feel: string; recovery: string; source: string; intensity: string; }
+export interface QualityPrescription {
+  category: 'activation' | 'speed' | 'short-interval' | 'long-interval' | 'critical-velocity' | 'threshold' | 'race-specific';
+  phase: string; stage: string; paceBasis: 'recent' | 'goal'; intensity: string;
+  workKm: number; workSeconds: number; repetitionCount: number; repetitionSeconds: number;
+  recoveryCount: number; recoverySeconds: number; recoveryKm: number; recoveryPace: number | null;
+  workRecoveryRatio: number | null; weeklyWorkFraction: number; workBudgetKm: number;
+  loadRule: string; loadSource: string; recoveryRule: string; recoverySource: string; paceChangeRule: string;
+  violations: string[];
+}
 export interface PlanWeek {
   number: number;
   startDate: string;
@@ -90,6 +101,8 @@ export interface SeriesReference {
 export interface SeriesCatalogue {
   shortProfile: WorkProfile;
   longProfile: WorkProfile;
+  sustainedProfile: WorkProfile;
+  sustained: SeriesReference[];
   short: SeriesReference[];
   long: { distanceMeters: number; fast: SeriesReference; controlled: SeriesReference }[];
 }
@@ -122,6 +135,7 @@ export interface PreparationSession extends Omit<TrainingSession, 'date'> {
 export interface PreparationWeek extends Omit<PlanWeek, 'startDate' | 'endDate' | 'days'> {
   weeksToRace: number;
   phase: PreparationPhase;
+  stage?: string;
   days: PreparationSession[];
 }
 export interface PreparationResult extends PaceCalculatorResult {

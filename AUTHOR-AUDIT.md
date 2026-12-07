@@ -21,3 +21,10 @@ Generic automatic volume is [35, 42, 48, 60] km for 5K/10K/half/marathon only wh
 No forum claim displaced a primary source. No full copyrighted schedule or proprietary pace table was copied. Exact author-calculator or official-schedule parity remains unverified where explicitly stated above.
 
 Second evaluation: [SECOND-EVALUATION.md](SECOND-EVALUATION.md) records author level definitions, custom-distance prediction, Cameron code comparison and the personal two-race power-law fit. Published duration-to-kilometre conversion is kept distinct from author-prescribed mileage.
+
+
+## Prescription follow-up and original Ritmo method
+
+The selector now starts with Ritmo, an explicitly original evidence-informed method; saved author choices stay intact. This does not imply the seven coaches are inaccurate. The unsupported coefficients belonged to our adaptation, not to their published programmes. Source-specific paces and formats remain; unverified workload fractions and a generic recovery multiplier were removed. Borrowed conservative load guards and remaining template choices are identified explicitly.
+
+See [SERIES-AUDIT.md](docs/SERIES-AUDIT.md) for the nine-variable diagnosis, prescription matrix, current-fitness basis, phase/pace policy, endurance allocation, scientific sources and validation limits. 136 tests cover software constraints; 192 synthetic preparations do not constitute athlete outcome validation.

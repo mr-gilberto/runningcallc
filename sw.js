@@ -1,6 +1,9 @@
 // Static, buildless offline cache. Bump this version whenever shipped assets change.
-const CACHE = 'ritmo-static-science-2026-12-07-v3';
+const CACHE = 'ritmo-static-prescription-2026-12-07-v4';
 const FILES = [
+  "./lib/training/prescription.js",
+  "./docs/SERIES-AUDIT.md",
+  "./docs/prescription-validation.json",
   "./lib/training/work-profile.js",
   "./",
   "./index.html",

@@ -62,3 +62,12 @@ Cooper2020 PMID32000136 https://pubmed.ncbi.nlm.nih.gov/32000136/ provides the 1
 PMID31575820 systematic review and PMID28630571 male-runner laboratory/anthropometric study informed applicability limits. The latter was not added without its required skinfold/laboratory inputs. PMID33024098 remains a research candidate, not a claimed superior model. Full protocols, numerical errors, sample limitations, product-only guards and residual-range rules are in docs/FORECAST-VALIDATION.md and docs/forecast-validation.json.
 
 Work-duration audit: Daniels'1–5-minute I and≤2-minuteR definitions are intensity-specific, https://vdoto2.com/learn-more/training-definitions . Tinman CV is not capped at5minutes per kilometre, per the authored presentation already cited. Hansons specific work uses longer repeats, https://lukehumphreyrunning.com/marathon-strength-workouts/ . App metric1600m/400m and10minwarmup/5mincooldown are documented adaptations. Vickers may supply a conservative specific marathon pace from actual base; it never replaces VDOT across all intensities or becomes an author-attributed training rule.
+
+
+## Own method and prescription audit
+
+Ritmo is an explicitly original, evidence-informed generator, not a scientifically validated training intervention. See [the audit and matrix](docs/SERIES-AUDIT.md) for study populations, applicability, source-versus-product choices and synthetic validation.
+
+Principles: [Buchheit/Laursen part I](https://pubmed.ncbi.nlm.nih.gov/23539308/), [part II](https://pubmed.ncbi.nlm.nih.gov/23832851/), [Kenneally periodization review](https://pubmed.ncbi.nlm.nih.gov/29182410/), [elite-runner review](https://pubmed.ncbi.nlm.nih.gov/35418513/), [recreational intensity distribution](https://pubmed.ncbi.nlm.nih.gov/23752040/), [race-pace prescription in recreational runners](https://pubmed.ncbi.nlm.nih.gov/39935030/). Supporting endurance/taper references: [talk test](https://pubmed.ncbi.nlm.nih.gov/25010379/), [marathon determinants](https://pubmed.ncbi.nlm.nih.gov/31704026/), [taper meta-analysis](https://pubmed.ncbi.nlm.nih.gov/17762369/).
+
+No paper supplies a universal optimum kilometre schedule from a desired finish time. Pace equations remain the attributed Daniels/Gilbert approximation. Published Daniels load bounds are disclosed as conservative borrowed guards for other methods. Removed undocumented author-specific workload coefficients and generic recovery multiplication. Original coach programmes and proprietary calculators are not reproduced.

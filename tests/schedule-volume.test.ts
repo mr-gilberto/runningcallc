@@ -9,7 +9,7 @@ test('automatic volume profiles run for every method, distance and five/six-day 
   for (const method of METHODS) for (const distanceKm of [5, 10, 21.0975, 42.195]) for (const daysPerWeek of [5, 6]) {
     const volume = getVolumeReference(method.id, distanceKm);
     assert.ok(volume.weeklyKm >= 8 && volume.weeklyKm <= 250);
-    assert.ok(volume.explanation.length && volume.source.url.startsWith('https://'));
+    assert.ok(volume.explanation.length && /^(https:\/\/|\.\/docs\/)/.test(volume.source.url));
     const plan = createPreparation({ methodId: method.id, distanceKm, goalSeconds: distanceKm * 300, weeklyKm: volume.weeklyKm, daysPerWeek });
     for (const week of plan.weeks) {
       assert.equal(week.days.filter(day => day.distanceKm > 0).length, daysPerWeek);

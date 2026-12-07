@@ -10,11 +10,12 @@ Edita `index.html`, `assets/` o `lib/training/*.js` y sube los cambios. El naveg
 
 ## Uso
 
-- Cambia distancia, tiempo o uno de siete métodos y consulta los ritmos al momento.
+- Cambia distancia, tiempo o método y consulta los ritmos al momento. Ritmo, método propio informado por evidencia, aparece primero; conserva siete enfoques de entrenadores como adaptaciones.
 - Cada método explica su base, cómo se estiman aquí los ritmos, para quién está pensado y por qué elegirlo, con enlace a la fuente del autor.
 - Ajusta tiempo y ritmo/km con barras, teclado o botones −/+. Ambos controles permanecen sincronizados; las horas vacías cuentan como 0.
-- Rodajes, series cortas de 200/300/400/500/600 m y largas de 600/800/1000/1200/1600/2000 m tienen pestañas propias.
-- Los asteriscos explican cada tipo de serie. Cuando conviene acortar un tramo, la tabla propone una distancia y su tiempo al mismo ritmo.
+- Rodajes, rapidez, intervalos y umbral/específico tienen pestañas por estímulo. Primero aparece la sesión correspondiente a la semana: tramos, tiempo, pausas, calentamiento, enfriamiento y trabajo total.
+- Las conversiones por distancia están separadas de la prescripción; las filas incompatibles con la duración del estímulo quedan fuera de la tabla. No se inventa un ritmo distinto para cada distancia.
+- Los rodajes muestran los kilómetros y minutos del plan real, sin ejemplos fijos de 8 o 12 km. La duración y el propósito distinguen el medio del largo aunque compartan ritmo.
 - La referencia calculada destaca el centro del rango original; no se presenta como un ritmo ideal del entrenador.
 - Mi plan tiene pestañas Semana 1…X. Solo muestra la semana elegida, sin fechas actuales.
 - Duración editable según método y distancia. Cuando la fuente permite verificarla se usa esa referencia; por ejemplo, Hansons medio: 18 semanas; Pfitzinger medio: 11. Los demás casos mantienen valores generales de la app. Rango permitido: 4–24 semanas.
@@ -27,6 +28,8 @@ Edita `index.html`, `assets/` o `lib/training/*.js` y sube los cambios. El naveg
 - Preferencias y pestañas guardadas, con historial local de hasta 20 ajustes recuperables; sin cuenta, base de datos ni llamadas a una API.
 
 Daniels, Higdon, Hansons, Pfitzinger, McMillan, Tinman y FIRST cambian las reglas y estructura. Todos son adaptaciones propias al calendario solicitado de cinco o seis días. No reproducen planes oficiales ni garantizan alcanzar el objetivo.
+
+Ritmo usa tu base real cuando la introduces, mantiene el volumen habitual fuera de su taper y calcula primero la carga de calidad, incluidas todas las pausas. Reparte el resto entre rodajes de apoyo y un largo con límite conservador atribuido. La evidencia orienta las decisiones; no existe una fórmula universal de PubMed que determine todos los kilómetros óptimos. Su eficacia deportiva aún no se ha validado. [Auditoría, matriz y reglas concretas](docs/SERIES-AUDIT.md).
 
 El volumen semanal se selecciona automáticamente por método y distancia. La interfaz indica si procede de una referencia publicada o de un perfil intermedio adaptado por esta app. Pfitzinger usa los 48 km iniciales publicados para su nivel 2 en medio maratón y maratón. Hansons usa referencias de sus PDFs Advanced; Higdon 10K, el centro de su rango de entrada. Sin una cifra aplicable verificada se usa una base general por distancia, identificada como propia de la app. No se inventan kilometrajes distintos para cada nombre de entrenador. McMillan permite elegir L3/L4/L5: se convierten sus duraciones publicadas a km usando tus ritmos estimados y los días elegidos, con la cuenta visible. Pfitzinger permite elegir niveles 2/3/4 con sus cifras de primera semana. Puedes personalizar el volumen si lo prefieres.
 

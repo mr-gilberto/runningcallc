@@ -20,6 +20,8 @@ test('last preferences and chosen week survive reload with legacy volume migrate
   assert.deepEqual(loadPreferences(), current);
   saveNavigation({ main: 'plan', pace: 'long', week: '9' });
   assert.deepEqual(loadNavigation(), { main: 'plan', pace: 'long', week: '9' });
+  saveNavigation({ main: 'paces', pace: 'tempo', week: '4' });
+  assert.deepEqual(loadNavigation(), { main: 'paces', pace: 'tempo', week: '4' });
 }));
 
 test('history keeps 20 recoverable snapshots and skips consecutive duplicates', () => withStorage(() => {

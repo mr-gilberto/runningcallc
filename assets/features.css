@@ -19,6 +19,20 @@
 .session-purpose { padding: 10px 12px; margin: 8px 0 12px; border-radius: 8px; background: #f1f6f3; font-size: .875rem; }
 .session-purpose > strong { color: var(--green); }
 .session-purpose > p { margin-top: 4px; }
+.intensity-reference { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
+.intensity-pace { display: grid; gap: 6px; margin: 14px 0; }
+.intensity-pace > span, .intensity-pace > small { font-size: .875rem; color: var(--ink-soft); }
+.intensity-pace > strong { font-size: 2rem; color: var(--green); font-variant-numeric: tabular-nums; }
+.series-conversions { margin-top: 18px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.series-conversions summary, .prescription-rules summary { cursor: pointer; min-height: 32px; font-size: .875rem; font-weight: 600; }
+.series-conversions .series-table { margin-top: 16px; }
+.series-conversions .field-help, .series-excluded { margin-top: 12px; }
+.series-excluded { font-size: .875rem; line-height: 1.65; color: var(--ink-soft); }
+.prescription-load { display: grid; gap: 5px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: .8125rem; line-height: 1.65; }
+.prescription-load strong { color: var(--green); }
+.prescription-rules { margin-top: 12px; font-size: .8125rem; line-height: 1.65; color: var(--ink-soft); }
+.prescription-rules p { margin-bottom: 8px; }
+.run-duration { color: var(--ink); font-weight: 600; }
 .week-progression { display: block; color: var(--ink-soft); font-size: .8125rem; max-width: 500px; margin-top: 7px; }
 .forecast-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .forecast-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 22px; border: 1px solid var(--line); background: #fff; border-radius: 15px; gap: 7px; }

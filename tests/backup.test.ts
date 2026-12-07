@@ -14,6 +14,7 @@ test('backup round-trips training, predictor and navigation without sharing anot
   first.storage.setItem('ritmo.preferences.v3', JSON.stringify({ ...defaults, currentWeeklyKm: '40', fitnessSeconds: '' }));
   first.storage.setItem('ritmo.predictor.v3', JSON.stringify({ distance: '5', minutes: '25', weeklyKm: '40', model: 'auto' }));
   first.storage.setItem('ritmo.tool.v1', 'predictor');
+  first.storage.setItem('ritmo.navigation.v1', JSON.stringify({ main: 'paces', pace: 'tempo', week: '4' }));
   first.storage.setItem('another-app-secret', 'excluded');
   const text = exportBackup(first.storage);
   assert.doesNotMatch(text, /another-app-secret|excluded/);
@@ -21,6 +22,7 @@ test('backup round-trips training, predictor and navigation without sharing anot
   assert.equal(JSON.parse(second.storage.getItem('ritmo.preferences.v3')!).currentWeeklyKm, '40');
   assert.equal(JSON.parse(second.storage.getItem('ritmo.predictor.v3')!).minutes, '25');
   assert.equal(second.storage.getItem('ritmo.tool.v1'), 'predictor');
+  assert.equal(JSON.parse(second.storage.getItem('ritmo.navigation.v1')!).pace, 'tempo');
 });
 
 test('a malformed category rejects the full restore without partially replacing valid settings', () => {

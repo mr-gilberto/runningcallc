@@ -131,7 +131,7 @@ function recalculate() {
       catch (error) { planError = error.message; }
     }
     calculator = createCalculator(input);
-    volume = getVolumeReference(preferences.methodId, Number(preferences.distance), { ...volumeOptions, paces: calculator.paces, paceBasis: calculator.paceBasis });
+    volume = getVolumeReference(preferences.methodId, Number(preferences.distance), { ...volumeOptions, paces: calculator.paces, paceBasis: calculator.paceBasis, currentWeeklyKm: input.currentWeeklyKm });
     try {
       if (planError) throw new Error(planError);
       const proposed = automaticVolume ? volume.weeklyKm : readNumber(preferences.weeklyKm, 'Kilómetros semanales', 8, 250, false);
@@ -165,7 +165,7 @@ function recalculate() {
   }
   for (const label of controls.querySelectorAll('.method-option')) label.classList.toggle('selected', label.querySelector('input').checked);
   document.getElementById('clear-fitness').hidden = !preferences.fitnessMinutes;
-  document.getElementById('sources').innerHTML = `<p>Esta preparación propia adapta principios de ${method.author} a tus ${preferences.daysPerWeek} días. No es un plan oficial ni una reproducción de sus tablas.</p><ul>${method.sources.map(source => `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${source.title}</a></li>`).join('')}</ul>`;
+  document.getElementById('sources').innerHTML = `<p>${method.id === 'ritmo' ? 'Ritmo es un método propio informado por evidencia. Las decisiones concretas del generador y sus límites están documentados; no se ha validado su eficacia deportiva en un ensayo propio.' : `Esta preparación propia adapta principios de ${method.author} a tus ${preferences.daysPerWeek} días. No es un plan oficial ni una reproducción de sus tablas.`}</p><ul>${method.sources.map(source => `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.title)}</a></li>`).join('')}</ul>`;
   document.getElementById('update-status').textContent = calculator ? `Ritmos actualizados. Método ${method.name}. Ritmo objetivo ${formatPace(calculator.target.pace)}.` : goalError;
   document.getElementById('storage-status').textContent = savePreferences(preferences) ? 'Ajustes guardados en este navegador. El historial permite recuperar cambios anteriores.' : 'Este navegador no permite guardar los ajustes. Puedes seguir calculando mientras mantengas la página abierta.';
   saveNavigation(navigation);
@@ -175,7 +175,7 @@ function recalculate() {
 }
 function renderResults() {
   const records = preparation ? loadTrainingLog().records.filter(record => record.planId === preparation.planId) : [];
-  const body = goalError ? renderError(fitnessError ? 'Revisa tu marca actual' : 'Falta ajustar un dato del objetivo', goalError) : navigation.main === 'paces' ? renderPaces(calculator, navigation.pace, Number(navigation.week), preparation?.weeks[Number(navigation.week) - 1]?.phase === 'race') : planError ? `${renderError('Falta ajustar un dato del plan', planError)}<p class="field-help">La calculadora sigue disponible en Ritmos.</p>` : renderPreparation(preparation, Number(navigation.week), records);
+  const body = goalError ? renderError(fitnessError ? 'Revisa tu marca actual' : 'Falta ajustar un dato del objetivo', goalError) : navigation.main === 'paces' ? renderPaces(preparation ?? calculator, navigation.pace, Number(navigation.week), preparation?.weeks[Number(navigation.week) - 1]?.phase === 'race', preparation?.weeks[Number(navigation.week) - 1] ?? null, records) : planError ? `${renderError('Falta ajustar un dato del plan', planError)}<p class="field-help">La calculadora sigue disponible en Ritmos.</p>` : renderPreparation(preparation, Number(navigation.week), records);
   results.innerHTML = `<div class="results-tabs"><div class="primary-tabs-list" role="tablist" aria-label="Ver ritmos o plan">${tabButton('main', 'paces', 'Ritmos', navigation.main === 'paces', 'primary-tab')}${tabButton('main', 'plan', 'Mi plan', navigation.main === 'plan', 'primary-tab')}</div><div class="main-tab-panel" id="main-panel" role="tabpanel" aria-labelledby="main-tab-${navigation.main}" tabindex="0">${body}</div></div>`;
 }
 

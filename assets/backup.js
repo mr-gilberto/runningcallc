@@ -43,7 +43,7 @@ export function importBackup(text, storage = globalThis.localStorage) {
       if (!['training', 'predictor', 'progress'].includes(value)) throw new Error('La vista guardada no es válida.');
       memory.setItem(key, value);
     } else if (key === 'ritmo.navigation.v1') {
-      if (!object(value) || !['paces', 'plan'].includes(value.main) || !['runs', 'short', 'long'].includes(value.pace) || !Number.isInteger(Number(value.week)) || Number(value.week) < 1 || Number(value.week) > 24) throw new Error('La navegación guardada no es válida.');
+      if (!object(value) || !['paces', 'plan'].includes(value.main) || !['runs', 'short', 'long', 'tempo'].includes(value.pace) || !Number.isInteger(Number(value.week)) || Number(value.week) < 1 || Number(value.week) > 24) throw new Error('La navegación guardada no es válida.');
       memory.setItem(key, JSON.stringify(value));
     } else {
       if (!object(value) || Object.entries(value).some(([name, item]) => !['cooperMeters', 'cs400', 'cs800', 'cs5000', 'courseDistance'].includes(name) || typeof item !== 'string' || item.length > 20)) throw new Error('Los datos de tests de campo no son válidos.');
