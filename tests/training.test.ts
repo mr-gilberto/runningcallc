@@ -85,7 +85,7 @@ test('four-week dates cross the year correctly and the next block continues', ()
 });
 
 test('validation rejects invalid dates, wrong units, missing values and incompatible schedules', () => {
-  for (const input of [null, {}, { ...base, distanceKm: 21097.5 }, { ...base, goalSeconds: 0 }, { ...base, weeklyKm: NaN }, { ...base, daysPerWeek: 3.5 }, { ...base, startDate: '2027-02-30' }, { ...base, methodId: 'unknown' }, { ...base, methodId: 'first', daysPerWeek: 6 }, { ...base, fitness: { distanceKm: 5, seconds: 0 } }, { ...base, blockOffset: 2 }]) {
+  for (const input of [null, {}, { ...base, distanceKm: 21097.5 }, { ...base, goalSeconds: 0 }, { ...base, weeklyKm: NaN }, { ...base, daysPerWeek: 3.5 }, { ...base, startDate: '2027-02-30' }, { ...base, methodId: 'unknown' }, { ...base, methodId: 'first', daysPerWeek: 7 }, { ...base, fitness: { distanceKm: 5, seconds: 0 } }, { ...base, blockOffset: 2 }]) {
     assert.throws(() => parsePlanInput(input));
   }
 });

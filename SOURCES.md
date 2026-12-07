@@ -27,3 +27,17 @@ The shared baseline was checked against three observed official V.O2 results; se
 ## Preparation length references
 
 The editable product defaults are 8 weeks for 5K/10K, 12 for half-marathon and 18 for marathon. Public intermediate programmes establish these useful reference lengths: https://www.halhigdon.com/training-programs/5k-training/intermediate-5k/ ; https://www.halhigdon.com/training-programs/10k-training/intermediate-10k/ ; https://www.halhigdon.com/training-programs/half-marathon-training/intermediate-2-half-marathon/ ; https://www.halhigdon.com/training-programs/marathon-training/intermediate-2-marathon/ . These lengths are not attributed to all seven authors or claimed to be ideal for every runner. The original progression and taper rules are documented in ARCHITECTURE.md; no published schedule was copied.
+
+## Automatic volume profiles
+
+The automatic volume selector distinguishes published facts from our own intermediate profiles. Pfitzinger level 2 publishes 48–55 km for the first half-marathon week and 48–56 km for the first marathon week: https://www.pfitzingercoaching.com/halfmarathonplans ; https://www.pfitzingercoaching.com/marathonplans . We select the published lower end, 48 km, and adapt the calendar to five or six run days. The original level 2 calendar differs.
+
+Other per-method and per-distance values in volume.js are original product profiles. They are labelled adapted, not claimed as an author's universal kilometre recommendation. In particular, McMillan explicitly notes that mileage depends on the athlete, rather than a single example: https://www.mcmillanrunning.com/mcmillans-six-step-training-system/ . Adding a sixth day redistributes the same total rather than prescribing a volume increase. Existing five-day adaptations now also allow a sixth easy Wednesday; Sunday remains off.
+
+## Independent race equivalences
+
+Daniels/Gilbert uses the already attributed MIT performance equations, not a new proprietary calculator integration. V.O2 explains that equivalents describe comparable physiological performances, not guaranteed predictions, and that training focus, volume, course and weather affect distance-specific results: https://support.vdoto2.com/2022/03/equivalent-performances/ . Its published 22:38 5K / 3:35:59 marathon example is checked with a three-second approximation tolerance.
+
+Riegel uses T2 = T1 × (D2/D1)^1.06. The exponent is an explicitly labelled common variant, not claimed as the universal or original 1981 fitted exponent. Primary research presents this default and explains why individual fatigue parameters vary: Drake, Finke and Ferguson, “Modelling human endurance: power laws vs critical power”, https://link.springer.com/article/10.1007/s00421-023-05274-5 . Riegel's original paper: https://www.rrtc.net/Articles/ARHE.pdf . A single 10K cannot calibrate an individual's fatigue exponent or establish marathon preparation.
+
+Goal benchmarks and predictor estimates share this pure domain module but have separate inputs. Neither coaching-method names nor proprietary McMillan/Tinman prediction formulas are invented. No copyrighted pace tables or published training schedules were copied.

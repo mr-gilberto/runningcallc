@@ -7,9 +7,13 @@ Ritmo is a buildless browser application. GitHub Pages serves `index.html`, `ass
 - `index.html`: semantic page shell and form controls. All asset URLs are relative, including the home link, so repository subpaths work.
 - `assets/app.js`: browser orchestration, input validation and independent calculator/preparation error states. It calls the engine and never duplicates formulas.
 - `assets/goal-controls.js`: native time/pace sliders, step buttons and focused-wheel behaviour. Finish time in whole seconds remains the source of truth; rendering a rounded pace never changes it. Empty time parts are zero. Pace edits round the resulting finish time once, using the exact race distance. Slider endpoints come from the engine's existing fitness limits.
-- `assets/views.js`: presentation of guides, repetition tables, one selected week and full session instructions.
+- `assets/views.js`: presentation exports only. `method-view.js`, `pace-view.js` and `plan-view.js` own their respective templates; `view-helpers.js` owns shared escaping and messages.
+- `assets/workspace.js`: accessible navigation between training and the independent predictor.
+- `assets/predictor.js`: independent best-10K input controller and versioned local state. It receives a read-only goal reference for comparison; it never writes training preferences, fitness, history or calculator state.
+- `assets/prediction-view.js`: goal-equivalence summary, four-distance comparison table and model explanation.
+- `lib/training/predictions.js`: shared pure race-equivalence calculations using the existing MIT vendor. Daniels/Gilbert and the explicitly named Riegel 1.06 variant are prediction models, separate from the seven coaching approaches. Internal seconds retain precision; presentation rounds them.
 - `assets/tabs.js`: shared native tab behaviour, arrow/Home/End keys, focus and horizontal week navigation.
-- `assets/preferences.js`: optional browser storage. Version 1 preferences migrate without retaining old dates or block offsets.
+- `assets/preferences.js`: versioned browser-local preferences, navigation and a bounded history of 20 snapshots. v1/v2 migrate to v3 with automatic method volume selected; the previous custom kilometres remain available in the stored preference. No cookies or server transmission are required.
 - `assets/styles.css`: complete native CSS and design tokens. No CSS preprocessor or Tailwind runtime is required.
 - `lib/training/types.ts` and adjacent `.d.ts` contracts: development-only types. They are not loaded by browsers.
 - `lib/training/calculator.js`: goal validation and pace overview, independent of weekly kilometres or preparation length.
@@ -23,7 +27,15 @@ Ritmo is a buildless browser application. GitHub Pages serves `index.html`, `ass
 
 Native `.js` files are the authoritative implementation. Do not add parallel TypeScript calculations, browser bundles, bare package imports, JSX or build requirements to the main application. Declaration contracts and optional tests may use TypeScript.
 
+The predictor owns `ritmo.predictor.v1`; its last selected model and 10K are independent of `ritmo.preferences.v3`. Tool navigation uses `ritmo.tool.v1`. Goal benchmarks always come from the requested goal, even when a recent performance controls training paces. The predictor continues working when training or goal inputs are invalid. Both prediction-table columns use its selected model. Equivalences are neither prerequisites nor guarantees; marathon endurance is not established by one 10K.
+
 Internal durations are seconds, distances kilometres, and paces seconds per kilometre. Repetition seconds equal pace multiplied by repetition distance. Never label seconds per repetition as seconds/km. Convert metres and per-mile adjustments at the domain boundary.
+
+## Volume and saved state
+
+`lib/training/volume.js` owns automatic per-method/per-distance starting profiles and their provenance. Pfitzinger half/marathon use the published 48 km lower end for level 2; the calendar remains adapted. Other profiles are explicit product adaptations for an already-trained intermediate runner, not universal numbers attributed to the author. Selecting six days redistributes the same profile rather than automatically raising it. Manual override remains available.
+
+`assets/history.js` records valid configurations after a 700 ms quiet period and flushes pending changes on page exit. It shows local timestamps in America/Mexico_City and restores sanitized preferences. Only training inputs create history entries; selected tabs/week persist separately. Browser storage failure leaves calculations usable and is reported in the save status.
 
 ## Preparation timeline
 
@@ -33,7 +45,7 @@ The public preparation contract contains only numbered weeks and weekday indices
 
 Building weeks use factors 1.00/1.04/1.08/0.85 within four-week cycles. The cycle baseline increases by 0.04, capped at 1.16. The penultimate week uses 0.85 of the original volume with 0.80 quality scale. Marathons also have a preceding 0.95-volume/0.90-quality week. Race week uses 0.65 volume/0.50 quality before replacing Saturday's long run with the goal race. Race distance and finish time are counted in totals. Product rules are original adaptations, not copied author schedules.
 
-Every training week has Monday/Thursday repetitions, Tuesday/Friday medium running, Saturday long running and Wednesday/Sunday rest. The final Saturday is the race. Reduced weeks may use shorter repetitions to keep at least two within the quality budget. Reject volume that cannot support this calendar rather than silently replacing required quality days.
+The default five-day week has Monday/Thursday repetitions, Tuesday/Friday medium running, Saturday long running and Wednesday/Sunday rest. Six days adds Wednesday easy recovery and keeps Sunday off. It redistributes 8% of the weekly distance from endurance days to Wednesday; quality-day allocations and the target weekly volume remain unchanged. The final Saturday is the race. Reduced weeks may use shorter repetitions to keep at least two within the quality budget. Reject volume that cannot support this calendar rather than silently replacing required quality days.
 
 ## Method fidelity and limits
 
@@ -41,7 +53,7 @@ McMillan alternates short sprint work (400 m, recovery about three times the wor
 
 80/20 was removed from the method catalogue and engine. Stored selections fall back to Daniels while retaining the goal, weekly volume and other preferences. The selector count and saved-method validation derive from the shared catalogue.
 
-The seven choices change work structure, recovery, volume allocation and supported pace rules. They are original adaptations, not official programmes or author endorsements. FIRST and Hansons explicitly disclose their adapted five-day calendars. Do not add names whose options merely relabel the same plan, or copy copyrighted schedules.
+The seven choices change work structure, recovery, volume allocation and supported pace rules. They are original adaptations, not official programmes or author endorsements. FIRST and Hansons explicitly disclose their adapted five-/six-day calendars. Do not add names whose options merely relabel the same plan, or copy copyrighted schedules.
 
 Without a recent performance, paces project the requested goal. A recent race controls training fitness independently of the visible goal. Completing an isolated interval does not update fitness automatically. Duration does not guarantee race readiness or the requested finish time.
 

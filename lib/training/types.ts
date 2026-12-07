@@ -117,6 +117,7 @@ export interface PreparationWeek extends Omit<PlanWeek, 'startDate' | 'endDate' 
   days: PreparationSession[];
 }
 export interface PreparationResult extends PaceCalculatorResult {
+  daysPerWeek: number;
   recommendedWeeks: number;
   weeks: PreparationWeek[];
   totalKm: number;
