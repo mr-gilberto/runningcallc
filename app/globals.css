@@ -119,7 +119,11 @@ h1 { font-size: clamp(1.75rem, 3vw, 2.4rem); letter-spacing: -.045em; font-weigh
 .method-description { margin-top: 15px; padding-top: 14px; border-top: 1px solid var(--line); }
 .method-description > strong { font-size: .8125rem; font-weight: 600; color: var(--green); }
 .method-description p { margin-top: 4px; font-size: .875rem; color: var(--ink-soft); line-height: 1.6; }
+.method-description > small { display: block; margin-top: 8px; color: var(--green); font-size: .8125rem; }
 .paired-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fixed-days { display: grid; align-content: start; gap: 3px; margin-top: 14px; padding-top: 1px; }
+.fixed-days > span, .fixed-days > small { color: var(--ink-soft); font-size: .875rem; }
+.fixed-days > strong { color: var(--ink); font-size: .9375rem; font-weight: 600; margin-top: 4px; }
 .base-card .section-heading { margin-bottom: 8px; }
 .recent-details { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 15px; }
 .recent-details summary, .plan-footer summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: .875rem; color: var(--green); font-weight: 550; }
@@ -148,6 +152,16 @@ h1 { font-size: clamp(1.75rem, 3vw, 2.4rem); letter-spacing: -.045em; font-weigh
 .block-switch button[aria-pressed=true] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px #142e2520; font-weight: 600; }
 .total-help { display: flex; align-items: flex-start; gap: 7px; margin: 16px 0 22px; color: var(--ink-soft); font-size: .875rem; }
 .total-help > svg { margin-top: 3px; flex-shrink: 0; }
+.weekly-calendar { margin: 20px 0 0; }
+.weekly-calendar > p { color: var(--ink-soft); font-size: .875rem; margin-bottom: 9px; }
+.weekly-calendar ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; padding: 0; margin: 0; list-style: none; }
+.weekly-calendar li { display: grid; gap: 5px; min-width: 0; padding: 10px 6px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 9px; }
+.weekly-calendar li > span { color: var(--ink-soft); font-size: .875rem; }
+.weekly-calendar li > strong { font-size: .875rem; font-weight: 550; color: var(--ink); }
+.weekly-calendar .calendar-quality, .weekly-calendar .calendar-long { background: var(--green-soft); }
+.weekly-calendar .calendar-quality > strong, .weekly-calendar .calendar-long > strong { color: var(--green); }
+.weekly-calendar .calendar-rest { background: transparent; }
+.weekly-calendar .calendar-rest > strong { color: var(--ink-soft); font-weight: 450; }
 .weeks-list { display: grid; gap: 28px; }
 .week-section { min-width: 0; }
 .week-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
@@ -231,11 +245,11 @@ h1 { font-size: clamp(1.75rem, 3vw, 2.4rem); letter-spacing: -.045em; font-weigh
   .base-card { display: block; }
   .goal-pace > span { max-width: none; }
   .goal-card .section-heading { margin-bottom: 13px; }
-  .method-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .method-option { padding: 10px 8px; }
-  .method-short { font-size: .875rem; }
-  .method-name { font-size: .875rem; gap: 2px; }
-  .method-name svg { width: 12px; height: 12px; }
+  .method-options { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .method-option { min-height: 44px; align-content: center; padding: 8px 5px; }
+  .method-short { display: none; }
+  .method-name { font-size: .875rem; gap: 0; justify-content: center; }
+  .method-name svg { display: none; }
   .method-description p { font-size: .875rem; }
   .results-heading { gap: 12px; }
   .results-heading h2 { font-size: 1.35rem; }
@@ -246,6 +260,8 @@ h1 { font-size: clamp(1.75rem, 3vw, 2.4rem); letter-spacing: -.045em; font-weigh
   .pace-item-name { font-size: .875rem; }
   .pace-example, .pace-per-km { font-size: .875rem; }
   .plan-top { display: grid; }
+  .weekly-calendar ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .weekly-calendar li { padding: 9px 3px; }
   .block-switch { justify-self: start; }
   .block-switch button { min-height: 40px; font-size: .8125rem; padding-left: 12px; padding-right: 12px; }
   .week-header > div:first-child { display: grid; gap: 2px; }
@@ -274,7 +290,7 @@ h1 { font-size: clamp(1.75rem, 3vw, 2.4rem); letter-spacing: -.045em; font-weigh
 }
 @media (max-width: 359px) {
   .ritmo-app { padding-left: 12px; padding-right: 12px; }
-  .method-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .method-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .live-label { font-size: .6875rem; }
   .pace-grid { grid-template-columns: 1fr; }
   .session-steps > div { flex-basis: 100%; }

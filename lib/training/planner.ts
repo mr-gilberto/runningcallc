@@ -16,7 +16,7 @@ export function parsePlanInput(raw: unknown): PlanInput {
   if (typeof value.distanceKm !== 'number' || !DISTANCES.includes(value.distanceKm)) throw new Error('Elige 5 km, 10 km, medio maratón o maratón. La distancia debe estar en kilómetros.');
   if (!validNumber(value.goalSeconds, 1, 86400)) throw new Error('Introduce un tiempo objetivo válido en segundos.');
   const method = getMethod(value.methodId as MethodId);
-  if (!validNumber(value.daysPerWeek, method.minDays, method.maxDays) || !Number.isInteger(value.daysPerWeek)) throw new Error(`${method.name} usa entre ${method.minDays} y ${method.maxDays} días de carrera en esta versión.`);
+  if (value.daysPerWeek !== 5) throw new Error('Este calendario usa cinco días: lunes, martes, jueves, viernes y sábado.');
   if (!validNumber(value.weeklyKm, 8, 250)) throw new Error('Introduce entre 8 y 250 km semanales como volumen de referencia.');
   if (typeof value.startDate !== 'string' || !/^20\d{2}-\d{2}-\d{2}$/.test(value.startDate) || !Number.isFinite(Date.parse(`${value.startDate}T12:00:00Z`)) || iso(new Date(`${value.startDate}T12:00:00Z`)) !== value.startDate) throw new Error('Introduce una fecha de inicio válida.');
   if (value.blockOffset !== undefined && value.blockOffset !== 0 && value.blockOffset !== 1) throw new Error('Elige el bloque actual o el siguiente.');
@@ -29,29 +29,10 @@ export function parsePlanInput(raw: unknown): PlanInput {
   return input;
 }
 
-function weekPattern(input: PlanInput, number: number): SessionType[] {
-  const pattern: SessionType[] = Array(7).fill('rest');
-  const runDays: Record<MethodId, number[]> = {
-    daniels: [1, 3, 6, 5, 2, 0, 4], higdon: [1, 2, 4, 6, 5, 0],
-    hansons: [0, 1, 3, 4, 5, 6], pfitzinger: [1, 3, 5, 6, 2, 0, 4],
-    '8020': [1, 3, 6, 5, 2, 0, 4], first: [1, 3, 6]
-  };
-  for (const day of runDays[input.methodId].slice(0, input.daysPerWeek)) pattern[day] = 'easy';
-  pattern[6] = 'long';
-  if (input.methodId === 'first') {
-    pattern[1] = 'intervals'; pattern[3] = 'tempo'; pattern[0] = 'cross'; pattern[4] = 'cross';
-  } else if (input.methodId === 'hansons') {
-    pattern[1] = 'intervals'; pattern[3] = 'tempo';
-  } else if (input.methodId === 'pfitzinger') {
-    pattern[1] = number % 2 === 0 ? 'tempo' : 'intervals'; pattern[3] = 'medium';
-  } else if (input.methodId === 'higdon') {
-    pattern[2] = number % 2 === 0 ? 'intervals' : 'tempo';
-  } else {
-    pattern[1] = number % 2 === 0 ? 'intervals' : 'tempo';
-    if (input.daysPerWeek >= 5) pattern[3] = pattern[1] === 'tempo' ? 'intervals' : 'tempo';
-    else pattern[3] = 'medium';
-  }
-  return pattern;
+function weekPattern(): SessionType[] {
+  // The athlete's calendar takes precedence over the original author schedule.
+  // Monday/Thursday quality, Tuesday/Friday medium, Saturday long.
+  return ['intervals', 'medium', 'rest', 'tempo', 'medium', 'long', 'rest'];
 }
 
 function segment(kind: Segment['kind'], label: string, km: number, pace: PaceRange): Segment {
@@ -98,23 +79,19 @@ function quality(date: string, type: 'intervals' | 'tempo', km: number, weeklyKm
   const minimumEasy = 2;
   if (km < 3.2 || workBudget < .4) return continuous(date, 'easy', km, paces, input);
 
-  if (type === 'tempo') {
-    const workKm = Math.min(Math.max(.5, km - minimumEasy), workBudget);
-    if (workKm < .5) return continuous(date, 'easy', km, paces, input);
-    const easyKm = Math.min(km - workKm, 2400 / paces.easy.slow);
-    const warmup = easyKm / 2;
-    const cooldown = easyKm / 2;
-    const atRace = input.methodId === 'hansons';
-    const title = atRace ? 'Practica tu ritmo de carrera' : 'Carrera sostenida exigente';
-    const instruction = `Tras calentar, corre ${formatKm(workKm)} km sin pausas a un esfuerzo controlado. Luego baja el ritmo para terminar.`;
-    return makeSession(date, type, title, instruction, [segment('warmup', 'Calienta suave', warmup, paces.easy), segment('run', atRace ? 'Mantén tu ritmo de carrera' : 'Corre a ritmo sostenido', workKm, workPace), segment('cooldown', 'Termina suave', cooldown, paces.easy)], workPace);
-  }
-
   // Intervals are timed per repetition; all pace calculations remain seconds/km.
-  let repKm = shortReps ? .4 : 1;
-  while (repKm * workMid > (shortReps ? 120 : 300) && repKm > .2) repKm = Math.round((repKm - .2) * 10) / 10;
-  if (repKm * workMid < 60 && !shortReps) repKm = Math.min(1.2, repKm + .2);
-  const recoverySeconds = input.methodId === 'first' ? 90 : shortReps ? Math.ceil(workMid * repKm * 2 / 30) * 30 : Math.min(180, Math.max(60, Math.round(workMid * repKm * .65 / 15) * 15));
+  let repKm = type === 'tempo' ? input.methodId === 'hansons' ? 2 : input.methodId === 'pfitzinger' ? 1.5 : 1 : shortReps ? .4 : 1;
+  if (type === 'tempo' && workBudget < 2 * repKm) repKm = .5;
+  if (type === 'intervals') {
+    while (repKm * workMid > (shortReps ? 120 : 300) && repKm > .2) repKm = Math.round((repKm - .2) * 10) / 10;
+    if (repKm * workMid < 60 && !shortReps) repKm = Math.min(1.2, repKm + .2);
+  }
+  const recoveryFor = (distance: number): number => type === 'tempo' ? input.methodId === 'hansons' ? 90 : 60 : input.methodId === 'first' ? 90 : shortReps ? Math.ceil(workMid * distance * 2 / 30) * 30 : Math.min(180, Math.max(60, Math.round(workMid * distance * .65 / 15) * 15));
+  let recoverySeconds = recoveryFor(repKm);
+  while (repKm > (type === 'tempo' ? .5 : .2) && repKm * 2 + recoverySeconds / easyMid + minimumEasy > km) {
+    repKm = type === 'tempo' ? repKm > 1 ? 1 : .5 : Math.round((repKm - .2) * 10) / 10;
+    recoverySeconds = recoveryFor(repKm);
+  }
   let count = Math.min(10, Math.floor(workBudget / repKm));
   while (count >= 2 && count * repKm + (count - 1) * recoverySeconds / easyMid + minimumEasy > km) count--;
   if (count < 2) return continuous(date, 'easy', km, paces, input);
@@ -136,8 +113,10 @@ function generateWeek(input: PlanInput, paces: PlanResult['paces'], index: numbe
   const number = index + (input.blockOffset ?? 0) * 4;
   const factor = [1, 1.04, 1.08, .85][index] * ((input.blockOffset ?? 0) ? 1.08 : 1);
   const weeklyKm = input.weeklyKm * factor;
-  const pattern = weekPattern(input, number);
-  const weights: Record<SessionType, number> = { rest: 0, cross: 0, easy: 1, medium: 1.5, long: 2.2, intervals: 1.1, tempo: 1.1 };
+  const pattern = weekPattern();
+  const methodWeights: Record<MethodId, [number, number, number, number]> = { daniels: [1.25, 1.15, 1.15, 2.2], higdon: [1.1, 1, 1.2, 2.3], hansons: [1.1, 1.5, 1, 2], pfitzinger: [.9, 1, 1.5, 2.2], '8020': [1.1, 1.1, 1.3, 2.2], first: [1.4, 1.4, .8, 2.5] };
+  const [intervalWeight, tempoWeight, mediumWeight, longWeight] = methodWeights[input.methodId];
+  const weights: Record<SessionType, number> = { rest: 0, cross: 0, easy: 1, medium: mediumWeight, long: longWeight, intervals: intervalWeight, tempo: tempoWeight };
   const weightSum = sum(pattern.map(type => weights[type]));
   const distances = pattern.map(type => weights[type] / weightSum * weeklyKm);
   const longIndex = pattern.indexOf('long');
@@ -175,6 +154,7 @@ export function createPlan(raw: PlanInput): PlanResult {
   const { paces, vdot } = calculatePaces(input);
   const weeks = Array.from({ length: 4 }, (_, index) => generateWeek(input, paces, index));
   const alerts: string[] = [];
+  if (weeks.some(week => week.days.some(day => [0, 3].includes((new Date(`${day.date}T12:00:00Z`).getUTCDay() + 6) % 7) && !day.repetitions))) throw new Error('Este volumen no permite dos sesiones de series dentro de los límites del bloque. Revisa los kilómetros semanales.');
   const requestedKm = input.weeklyKm * (input.blockOffset ? 1.08 : 1);
   if (weeks[0].totalKm < requestedKm * .8) throw new Error('Ese volumen no cabe en esta distribución sin sesiones demasiado largas. Reduce los kilómetros o elige más días de carrera.');
   if (weeks[0].totalKm < requestedKm - .5) alerts.push(`Este bloque programa ${formatKm(weeks[0].totalKm)} km en la primera semana para respetar los límites de duración de las sesiones.`);

@@ -1,0 +1,11 @@
+{
+  "source": "https://vdoto2.com/calculator",
+  "observedOn": "2026-12-07",
+  "method": "Manually entered each race and read the official Training tab; values are observations, not an official API integration.",
+  "units": "All pace values are seconds per kilometre; repetition400 is seconds per 400 metres.",
+  "cases": [
+    { "distanceKm": 5, "seconds": 1200, "vdot": 49.8, "easyFast": 308, "easySlow": 339, "threshold": 256, "interval": 236, "repetition400": 88 },
+    { "distanceKm": 10, "seconds": 3000, "vdot": 40.0, "easyFast": 367, "easySlow": 403, "threshold": 306, "interval": 282, "repetition400": 107 },
+    { "distanceKm": 21.0975, "seconds": 5340, "vdot": 51.6, "easyFast": 299, "easySlow": 330, "threshold": 249, "interval": 229, "repetition400": 86 }
+  ]
+}

@@ -21,14 +21,14 @@ npm run dev -- --port 5184
 
 - 5K, 10K, half-marathon at 21.0975 km, and marathon at 42.195 km.
 - Six selectable approaches: Daniels, Higdon, Hansons, Pfitzinger, 80/20 and FIRST.
-- Actual differences in run days, quality sessions, recovery, endurance allocation and supported pace rules.
+- Actual differences in repetitions, recovery, endurance allocation and supported pace rules, within a fixed five-day calendar.
 - A four-week block and the following four-week block, with explicit dates.
-- Editable weekly distance and training days.
+- Editable weekly distance and start date. Monday/Thursday repetitions, Tuesday/Friday medium runs, Saturday long run; Wednesday/Sunday rest.
 - Optional recent performance, kept separate from the race goal.
 - Browser-local preferences; no app account or database.
 - One deterministic domain engine shared by the browser and HTTP API.
 
-These are original blocks inspired by the cited principles, not official author schedules. Without a recent performance, paces are projections of the goal. They are approximate model outputs rather than a measurement of current fitness. The app does not infer a race date or promise that a four-week block prepares someone for the requested finish time.
+These are original blocks inspired by the cited principles, not official author schedules. All methods are adapted to this calendar, including FIRST and Hansons. Without a recent performance, paces are projections of the goal. They are approximate model outputs rather than a measurement of current fitness. The app does not infer a race date or promise that a four-week block prepares someone for the requested finish time.
 
 ## Server API
 
@@ -56,5 +56,7 @@ npm start
 Tests cover race-distance and pace units, time per repetition, recovery counts, total durations, method differences, FIRST's per-mile conversions, Daniels' quality caps, the 80/20 time budget, date transitions, invalid inputs and parity between browser and server calculations.
 
 The production build is a Cloudflare Worker produced by the included Vinext/Sites scaffold. Preserve `vite.config.ts`, the Sites plugin and `.openai/hosting.json` for hosting. The registered Site is private by default.
+
+See [VERIFICATION.md](VERIFICATION.md) for the three cases checked against the official V.O2 calculator.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for ownership and units, and [SOURCES.md](SOURCES.md) for scientific references, adaptations and licences. The reused MIT-licensed `vdot-runner` source and full upstream licence live in `lib/training/vendor/`.

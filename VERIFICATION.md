@@ -1,0 +1,17 @@
+# Pace verification
+
+On 7 December 2026, the official V.O2 calculator at https://vdoto2.com/calculator was opened in a browser. Each distance and finish time was entered, Calculate was pressed and the Training tab was inspected. The observations are stored in `tests/official-reference.json` and tested independently of our calculator implementation.
+
+| Race entered | Official VDOT | Official easy pace / km | Official threshold / km | Official interval / km | Official repetition / 400 m |
+| --- | --- | --- | --- | --- | --- |
+| 5K in 20:00 | 49.8 | 5:08–5:39 | 4:16 | 3:56 | 1:28 |
+| 10K in 50:00 | 40.0 | 6:07–6:43 | 5:06 | 4:42 | 1:47 |
+| Half-marathon in 1:29:00 | 51.6 | 4:59–5:30 | 4:09 | 3:49 | 1:26 |
+
+The original easy range's fast end and interval intensity were adjusted following this comparison. Current baseline easy, threshold and interval paces, and 400-metre repetition times, differ by at most one rounded second in these three cases. The half-marathon example agrees to the displayed second for all these fields. These observations do not certify every possible input or all six author approaches. Method-specific formulas such as FIRST's published per-mile increments are tested separately.
+
+The engine remains an approximate physiological model. It does not call the official calculator at runtime, copy its complete pace tables or imply endorsement. With only a desired finish time, it projects the training level associated with that goal. A recent result changes the training basis independently of the goal.
+
+## Requested weekly schedule
+
+Every method uses the athlete's fixed five-run calendar: Monday and Thursday repetitions, Tuesday and Friday medium running, Saturday long running, Wednesday and Sunday rest. The selected method changes pace rules, repetition length, recovery and workload allocation. This is an adaptation; it is not the original three-run FIRST or six-run Hansons schedule. Inputs that cannot fit two quality sessions within the block limits are rejected explicitly.

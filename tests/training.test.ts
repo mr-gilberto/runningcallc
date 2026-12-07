@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createPlan, parsePlanInput } from '../lib/training/planner.ts';
 import { calculatePaces, midPace } from '../lib/training/pacing.ts';
 import { METHODS } from '../lib/training/methods.ts';
@@ -48,17 +49,17 @@ test('repetition times, recovery count and total duration include every segment 
   assert.equal(session.segments.at(-1)?.kind, 'cooldown');
 });
 
-test('FIRST converts seconds per mile correctly and includes two cross-training days', () => {
-  const plan = createPlan({ ...base, methodId: 'first', daysPerWeek: 3 });
+test('FIRST keeps its published per-mile pace conversions in the five-day adaptation', () => {
+  const plan = createPlan({ ...base, methodId: 'first', daysPerWeek: 5 });
   close(plan.paces.threshold.fast - plan.paces.interval.fast, 40 / 1.609344);
   close(plan.paces.long.slow - plan.paces.interval.fast, 90 / 1.609344);
-  assert.equal(plan.weeks[0].days.filter(day => day.distanceKm > 0).length, 3);
-  assert.equal(plan.weeks[0].days.filter(day => day.type === 'cross').length, 2);
+  assert.equal(plan.weeks[0].days.filter(day => day.distanceKm > 0).length, 5);
+  assert.equal(plan.weeks[0].days.filter(day => day.type === 'medium').length, 2);
 });
 
-test('Hansons uses six run days and a distinct second-block strength prescription', () => {
-  const plan = createPlan({ ...base, methodId: 'hansons', daysPerWeek: 6, blockOffset: 1 });
-  assert.equal(plan.weeks[0].days.filter(day => day.distanceKm > 0).length, 6);
+test('Hansons adapts to five days while retaining a distinct second-block strength pace', () => {
+  const plan = createPlan({ ...base, methodId: 'hansons', daysPerWeek: 5, blockOffset: 1 });
+  assert.equal(plan.weeks[0].days.filter(day => day.distanceKm > 0).length, 5);
   assert.equal(plan.weeks[0].days[2].type, 'rest');
   const series = plan.weeks[0].days.find(day => day.repetitions)!;
   close(series.paceRange!.fast, plan.paces.race.fast - 10 / 1.609344);
@@ -94,7 +95,30 @@ test('extreme goals are rejected independently of a valid recent race', () => {
 });
 
 test('unallocatable volume cannot create multi-hour tempo runs or hundred-kilometre long runs', () => {
-  assert.throws(() => createPlan({ ...base, methodId: 'first', daysPerWeek: 3, weeklyKm: 250 }), /sesiones demasiado largas/);
+  assert.throws(() => createPlan({ ...base, methodId: 'first', daysPerWeek: 5, weeklyKm: 250 }), /sesiones demasiado largas/);
+});
+
+test('every method respects the requested weekdays and both quality sessions use explicit repetitions', () => {
+  for (const method of METHODS) for (const startDate of ['2026-12-07', '2026-12-09']) {
+    const plan = createPlan({ ...base, methodId: method.id, startDate });
+    for (const week of plan.weeks) for (const day of week.days) {
+      const weekday = new Date(`${day.date}T12:00:00Z`).getUTCDay();
+      if (weekday === 1 || weekday === 4) assert.ok(day.repetitions, `${method.id}: ${day.date} must have repetitions`);
+      else if (weekday === 2 || weekday === 5) assert.equal(day.type, 'medium');
+      else if (weekday === 6) assert.equal(day.type, 'long');
+      else assert.equal(day.type, 'rest');
+    }
+  }
+});
+
+test('Daniels baseline stays within one rounded second of three observed official V.O2 cases', () => {
+  const reference = JSON.parse(readFileSync(new URL('./official-reference.json', import.meta.url), 'utf8'));
+  for (const observed of reference.cases) {
+    const { paces, vdot } = calculatePaces({ ...base, distanceKm: observed.distanceKm, goalSeconds: observed.seconds });
+    close(vdot, observed.vdot, .05);
+    const actual = { easyFast: paces.easy.fast, easySlow: paces.easy.slow, threshold: paces.threshold.fast, interval: paces.interval.fast, repetition400: paces.repetition.fast * .4 };
+    for (const key of Object.keys(actual) as (keyof typeof actual)[]) close(Math.round(actual[key]), observed[key], 1);
+  }
 });
 
 test('method constraints, weekly totals, interval durations and 80/20 time budget across input combinations', () => {
@@ -103,7 +127,7 @@ test('method constraints, weekly totals, interval durations and 80/20 time budge
     for (const daysPerWeek of new Set([method.minDays, method.maxDays])) {
       let plan;
       try { plan = createPlan({ ...base, methodId: method.id, distanceKm, goalSeconds, weeklyKm, daysPerWeek }); }
-      catch (error) { assert.match((error as Error).message, /sesiones demasiado largas/); continue; }
+      catch (error) { assert.match((error as Error).message, /sesiones demasiado largas|dos sesiones de series/); continue; }
       assert.equal(plan.weeks.length, 4);
       for (const week of plan.weeks) {
         assert.equal(week.days.length, 7);
@@ -117,7 +141,7 @@ test('method constraints, weekly totals, interval durations and 80/20 time budge
             const workKm = day.segments.filter(segment => segment.kind === 'run').reduce((total, segment) => total + segment.distanceKm, 0);
             if (day.type === 'tempo') assert.ok(workKm <= week.totalKm * .1 + .00001);
             if (day.type === 'intervals') {
-              const short = day.repetitions!.distanceMeters === 400 || day.repetitions!.distanceMeters === 200;
+              const short = Math.abs(day.paceRange!.fast - plan.paces.repetition.fast) < .00001;
               assert.ok(workKm <= week.totalKm * (short ? .05 : .08) + .00001);
               assert.ok(day.repetitions!.workSeconds.slow <= (short ? 120 : 300) + .00001);
             }

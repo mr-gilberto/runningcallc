@@ -16,9 +16,9 @@ export function calculatePaces(input: PlanInput): { paces: Record<PaceKind, Pace
   const raceAt = (km: number): number => formulas.predictTimeDaniels(km * 1000, vdot) / km;
   const racePace = input.fitness ? raceAt(input.distanceKm) : input.goalSeconds / input.distanceKm;
   const paces: Record<PaceKind, PaceRange> = {
-    easy: range(at(.74), at(.62)), recovery: range(at(.65), at(.59)),
-    medium: range(at(.74), at(.67)), long: range(at(.74), at(.62)),
-    threshold: range(at(.88)), interval: range(at(.98)), repetition: range(at(1.05)), race: range(racePace)
+    easy: range(at(.70), at(.62)), recovery: range(at(.65), at(.59)),
+    medium: range(at(.70), at(.67)), long: range(at(.70), at(.62)),
+    threshold: range(at(.88)), interval: range(at(.975)), repetition: range(at(1.05)), race: range(racePace)
   };
   if (input.methodId === 'pfitzinger') {
     const sustainedFraction = (minutes: number): number => .8 + .1894393 * Math.exp(-.012778 * minutes) + .2989558 * Math.exp(-.1932605 * minutes);

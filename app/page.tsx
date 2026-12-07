@@ -9,17 +9,26 @@ import type { MethodId, PaceRange, PlanInput, TrainingSession } from '../lib/tra
 
 type Preferences = {
   distance: string; hours: string; minutes: string; seconds: string; methodId: MethodId;
-  startDate: string; weeklyKm: string; daysPerWeek: string; blockOffset: number;
+  startDate: string; weeklyKm: string; blockOffset: number;
   fitnessDistance: string; fitnessMinutes: string; fitnessSeconds: string;
 };
 
 const INITIAL: Preferences = {
   distance: '21.0975', hours: '1', minutes: '29', seconds: '00', methodId: 'daniels',
-  startDate: '2026-12-07', weeklyKm: '35', daysPerWeek: '5', blockOffset: 0,
+  startDate: '2026-12-07', weeklyKm: '35', blockOffset: 0,
   fitnessDistance: '10', fitnessMinutes: '', fitnessSeconds: '00',
 };
 const STORAGE_KEY = 'ritmo.preferences.v1';
 const DISTANCES = [{ value: '5', label: '5 km' }, { value: '10', label: '10 km' }, { value: '21.0975', label: 'Medio maratón' }, { value: '42.195', label: 'Maratón' }];
+const WEEK_SCHEDULE = [
+  { day: 'Lunes', short: 'Lun', session: 'Series', type: 'quality' },
+  { day: 'Martes', short: 'Mar', session: 'Medio', type: 'medium' },
+  { day: 'Miércoles', short: 'Mié', session: 'Descanso', type: 'rest' },
+  { day: 'Jueves', short: 'Jue', session: 'Series', type: 'quality' },
+  { day: 'Viernes', short: 'Vie', session: 'Medio', type: 'medium' },
+  { day: 'Sábado', short: 'Sáb', session: 'Largo', type: 'long' },
+  { day: 'Domingo', short: 'Dom', session: 'Descanso', type: 'rest' },
+];
 const weekday = (date: string) => new Intl.DateTimeFormat('es-MX', { weekday: 'short', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`)).replace('.', '');
 
 function readNumber(value: string, label: string, min: number, max: number, integer = true): number {
@@ -44,7 +53,7 @@ function readSaved(value: unknown): Partial<Preferences> {
   if (!value || typeof value !== 'object') return {};
   const raw = value as Record<string, unknown>;
   const saved: Partial<Preferences> = {};
-  const textKeys: (keyof Preferences)[] = ['distance', 'hours', 'minutes', 'seconds', 'startDate', 'weeklyKm', 'daysPerWeek', 'fitnessDistance', 'fitnessMinutes', 'fitnessSeconds'];
+  const textKeys: (keyof Preferences)[] = ['distance', 'hours', 'minutes', 'seconds', 'startDate', 'weeklyKm', 'fitnessDistance', 'fitnessMinutes', 'fitnessSeconds'];
   for (const key of textKeys) if (typeof raw[key] === 'string' && (raw[key] as string).length < 40) (saved as Record<string, unknown>)[key] = raw[key];
   if (DISTANCES.some(distance => distance.value === raw.distance)) saved.distance = raw.distance as string;
   else delete saved.distance;
@@ -95,9 +104,6 @@ export default function Home() {
     let saved: Partial<Preferences> = {};
     try { const value = localStorage.getItem(STORAGE_KEY); if (value) saved = readSaved(JSON.parse(value)); } catch { /* Browser storage is optional. */ }
     const next = { ...INITIAL, startDate: todayInMexico(), ...saved };
-    const chosen = getMethod(next.methodId);
-    const days = Number(next.daysPerWeek);
-    if (days < chosen.minDays || days > chosen.maxDays || !Number.isInteger(days)) next.daysPerWeek = String(chosen.defaultDays);
     setPreferences(next);
     setLoaded(true);
   }, []);
@@ -112,7 +118,7 @@ export default function Home() {
         distanceKm: Number(preferences.distance), goalSeconds: hours * 3600 + minutes * 60 + seconds,
         methodId: preferences.methodId, startDate: preferences.startDate,
         weeklyKm: readNumber(preferences.weeklyKm, 'Kilómetros semanales', 8, 250, false),
-        daysPerWeek: Number(preferences.daysPerWeek), blockOffset: preferences.blockOffset,
+        daysPerWeek: 5, blockOffset: preferences.blockOffset,
       };
       if (preferences.fitnessMinutes.trim()) input.fitness = {
         distanceKm: Number(preferences.fitnessDistance),
@@ -124,8 +130,7 @@ export default function Home() {
   const plan = result.plan;
 
   function chooseMethod(id: MethodId) {
-    const chosen = getMethod(id);
-    setPreferences(previous => ({ ...previous, methodId: id, daysPerWeek: String(chosen.defaultDays) }));
+    setPreferences(previous => ({ ...previous, methodId: id }));
   }
   function preset(distance: string, hours: string, minutes: string) { setPreferences(previous => ({ ...previous, distance, hours, minutes, seconds: '00' })); }
 
@@ -146,12 +151,12 @@ export default function Home() {
           <section className="control-card method-card" aria-labelledby="method-heading">
             <div className="section-heading"><Footprints size={19} aria-hidden="true" /><h2 id="method-heading">Elige tu método</h2><span className="quiet-count">6</span></div>
             <fieldset className="method-options"><legend className="sr-only">Método de entrenamiento</legend>{METHODS.map(item => <label className={`method-option ${item.id === method.id ? 'selected' : ''}`} key={item.id}><input type="radio" name="method" value={item.id} checked={item.id === method.id} onChange={() => chooseMethod(item.id)} /><span className="method-name">{item.name}{item.id === method.id && <Check size={14} aria-hidden="true" />}</span><span className="method-short">{item.summary}</span></label>)}</fieldset>
-            <div className="method-description" aria-live="polite"><strong>{method.author}</strong><p>{method.characteristic}</p></div>
+            <div className="method-description" aria-live="polite"><strong>{method.author}</strong><p>{method.characteristic}</p><small>Adaptación a tu calendario de 5 días.</small></div>
           </section>
 
           <section className="control-card base-card" aria-labelledby="base-heading">
             <div className="section-heading"><SlidersHorizontal size={18} aria-hidden="true" /><h2 id="base-heading">Tu punto de partida</h2></div>
-            <div className="paired-fields"><label className="field"><span>Km por semana</span><input type="number" min="8" max="250" step="1" inputMode="decimal" value={preferences.weeklyKm} onChange={event => update('weeklyKm', event.target.value)} /></label><label className="field"><span>Días de carrera</span><span className="select-wrap"><select value={preferences.daysPerWeek} onChange={event => update('daysPerWeek', event.target.value)}>{Array.from({ length: method.maxDays - method.minDays + 1 }, (_, i) => method.minDays + i).map(day => <option key={day} value={day}>{day} días</option>)}</select><ChevronDown size={16} aria-hidden="true" /></span></label></div>
+            <div className="paired-fields"><label className="field"><span>Km por semana</span><input type="number" min="8" max="250" step="1" inputMode="decimal" value={preferences.weeklyKm} onChange={event => update('weeklyKm', event.target.value)} /></label><div className="fixed-days"><span>Calendario fijo</span><strong>5 días de carrera</strong><small>2 días de descanso</small></div></div>
             <label className="field"><span>Comenzar el</span><input type="date" value={preferences.startDate} onChange={event => update('startDate', event.target.value)} /></label>
             <details className="recent-details"><summary><span>¿Tienes una marca reciente?</span><ChevronDown size={16} aria-hidden="true" /></summary><p className="field-help">Úsala para calcular los ritmos con tu condición actual. Es opcional.</p><label className="field"><span>Distancia de esa carrera</span><span className="select-wrap"><select value={preferences.fitnessDistance} onChange={event => update('fitnessDistance', event.target.value)}>{DISTANCES.map(distance => <option key={distance.value} value={distance.value}>{distance.label}</option>)}</select><ChevronDown size={16} aria-hidden="true" /></span></label><div className="paired-fields"><label className="field"><span>Minutos totales</span><input type="number" min="0" max="1440" inputMode="numeric" placeholder="Opcional" value={preferences.fitnessMinutes} onChange={event => update('fitnessMinutes', event.target.value)} /></label><label className="field"><span>Segundos</span><input type="number" min="0" max="59" inputMode="numeric" value={preferences.fitnessSeconds} onChange={event => update('fitnessSeconds', event.target.value)} /></label></div>{preferences.fitnessMinutes && <button className="text-button" type="button" onClick={() => update('fitnessMinutes', '')}>Quitar marca reciente</button>}</details>
           </section>
@@ -167,14 +172,15 @@ export default function Home() {
 
             <section className="plan-section" aria-labelledby="plan-heading">
               <div className="results-heading plan-top"><div><p className="eyebrow">QUÉ HACER, CUÁNTO Y A QUÉ RITMO</p><h2 id="plan-heading">Tus próximas cuatro semanas</h2><p className="plan-date"><CalendarDays size={15} aria-hidden="true" />{formatDate(plan.weeks[0].startDate)} – {formatDate(plan.weeks[plan.weeks.length - 1].endDate)} · {method.name}</p></div><div className="block-switch" role="group" aria-label="Bloque de entrenamiento"><button type="button" aria-pressed={preferences.blockOffset === 0} onClick={() => update('blockOffset', 0)}>Este bloque</button><button type="button" aria-pressed={preferences.blockOffset === 1} onClick={() => update('blockOffset', 1)}>4 semanas después</button></div></div>
+              <div className="weekly-calendar" aria-label="Calendario fijo de cinco días"><p>Tu semana, siempre con esta distribución</p><ol>{WEEK_SCHEDULE.map(day => <li key={day.day} className={`calendar-${day.type}`} aria-label={`${day.day}: ${day.session}`}><span>{day.short}</span><strong>{day.session}</strong></li>)}</ol></div>
               <p className="total-help"><Clock3 size={15} aria-hidden="true" />El tiempo total incluye calentamiento, recuperaciones y enfriamiento.</p>
               <div className="weeks-list">{plan.weeks.map(week => <section className="week-section" key={week.startDate} aria-labelledby={`week-${week.number}`}><header className="week-header"><div><span className="week-number">Semana {week.number}</span><h3 id={`week-${week.number}`}>{formatDate(week.startDate)} – {formatDate(week.endDate)}</h3></div><div className="week-totals"><strong>{formatKm(week.totalKm)} km</strong><span>{formatDuration(week.totalSeconds)}</span></div></header><div className="session-list">{week.days.map(session => <SessionCard key={session.id} session={session} />)}</div></section>)}</div>
             </section>
-            <footer className="plan-footer"><details><summary>Sobre este método y sus fuentes <ChevronDown size={15} aria-hidden="true" /></summary><p>Este es un plan orientativo propio, inspirado en {method.author}. No es un plan oficial ni una reproducción de sus tablas.</p><ul>{method.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></li>)}</ul></details><span>Tu objetivo y preferencias se guardan en este navegador.</span></footer>
+            <footer className="plan-footer"><details><summary>Sobre este método y sus fuentes <ChevronDown size={15} aria-hidden="true" /></summary><p>Este plan orientativo propio adapta principios de {method.author} a tu calendario de 5 días. No es un plan oficial ni una reproducción de sus tablas.</p><ul>{method.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></li>)}</ul></details><span>Tu objetivo y preferencias se guardan en este navegador.</span></footer>
           </>}
         </div>
       </div>
-      <div className="sr-only" role="status" aria-live="polite">{plan ? `Plan actualizado. Método ${method.name}. ${preferences.daysPerWeek} días de carrera por semana. Ritmo objetivo ${formatPace(plan.target.pace)}.` : ''}</div>
+      <div className="sr-only" role="status" aria-live="polite">{plan ? `Plan actualizado. Método ${method.name}, adaptado a 5 días de carrera por semana. Ritmo objetivo ${formatPace(plan.target.pace)}.` : ''}</div>
     </main>
   );
 }
