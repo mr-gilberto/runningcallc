@@ -24,12 +24,14 @@
           <div class="section-heading"><h2 id="goal-heading">Mi objetivo</h2></div>
           <label class="field"><span>Quiero correr</span><span class="select-wrap"><select name="distance" aria-label="Distancia objetivo"><option value="5">5 km</option><option value="10">10 km</option><option value="21.0975" selected>Medio maratón</option><option value="42.195">Maratón</option></select></span></label>
           <fieldset class="time-fieldset"><legend>En este tiempo</legend><div class="time-inputs">
-            <label><input name="hours" type="number" min="0" max="23" inputmode="numeric" value="1" aria-label="Horas objetivo"><span>horas</span></label>
-            <label><input name="minutes" type="number" min="0" max="59" inputmode="numeric" value="29" aria-label="Minutos objetivo"><span>minutos</span></label>
-            <label><input name="seconds" type="number" min="0" max="59" inputmode="numeric" value="00" aria-label="Segundos objetivo"><span>segundos</span></label>
-          </div></fieldset>
+            <label><input name="hours" type="number" min="0" max="23" inputmode="numeric" value="1" placeholder="0" aria-label="Horas objetivo"><span>horas</span></label>
+            <label><input name="minutes" type="number" min="0" max="59" inputmode="numeric" value="29" placeholder="0" aria-label="Minutos objetivo"><span>minutos</span></label>
+            <label><input name="seconds" type="number" min="0" max="59" inputmode="numeric" value="00" placeholder="0" aria-label="Segundos objetivo"><span>segundos</span></label>
+          </div>
+          <div class="goal-slider-row"><button type="button" class="goal-step" data-goal-adjust="time" data-step="-60" aria-label="Reducir tiempo 1 minuto">−</button><input id="goal-time-range" class="goal-slider" type="range" min="1" max="20000" step="1" value="5340" aria-label="Ajustar tiempo objetivo"><button type="button" class="goal-step" data-goal-adjust="time" data-step="60" aria-label="Aumentar tiempo 1 minuto">+</button></div>
+          <div class="slider-caption"><span>Menos tiempo</span><span>Más tiempo</span></div></fieldset>
+          <div class="goal-pace-control"><div class="goal-pace-heading"><label for="goal-pace-range">Ritmo por kilómetro</label><output id="goal-pace" for="goal-time-range goal-pace-range">4:13/km</output></div><div class="goal-slider-row"><button type="button" class="goal-step" data-goal-adjust="pace" data-step="-5" aria-label="Correr 5 segundos más rápido por kilómetro">−</button><input id="goal-pace-range" class="goal-slider" type="range" min="120" max="900" step="1" value="253" aria-label="Ajustar ritmo por kilómetro"><button type="button" class="goal-step" data-goal-adjust="pace" data-step="5" aria-label="Correr 5 segundos más lento por kilómetro">+</button></div><div class="slider-caption"><span>Más rápido</span><span>Más lento</span></div><p class="goal-control-help">Desliza o usa −/+. Tiempo y ritmo cambian juntos.</p></div>
           <div class="preset-row"><span>Prueba:</span><button type="button" data-preset="half">Medio en 1:29</button><button type="button" data-preset="ten">10 km en 50 min</button></div>
-          <div class="goal-pace" aria-live="polite"><span>Tu ritmo de competición</span><strong id="goal-pace">4:13<small>/km</small></strong></div>
         </section>
         <section class="control-card method-card" aria-labelledby="method-heading">
           <div class="section-heading"><h2 id="method-heading">Elige tu método</h2><span id="method-count" class="quiet-count">7</span></div>

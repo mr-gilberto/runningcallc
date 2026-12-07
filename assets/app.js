@@ -1,9 +1,10 @@
 import { METHODS, getMethod } from '../lib/training/methods.js';
 import { createCalculator } from '../lib/training/calculator.js';
 import { createPreparation, recommendedPreparationWeeks } from '../lib/training/preparation.js';
-import { formatClock, formatPace } from '../lib/training/format.js';
+import { formatPace } from '../lib/training/format.js';
 import { loadPreferences, savePreferences } from './preferences.js';
 import { connectTabs, tabButton } from './tabs.js';
+import { connectGoalControls, goalTimeFields, readGoalSeconds } from './goal-controls.js';
 import { escapeHtml, renderError, renderPaces, renderPreparation } from './views.js';
 
 const preferences = loadPreferences();
@@ -17,15 +18,23 @@ let planError = '';
 
 document.getElementById('method-options').insertAdjacentHTML('beforeend', METHODS.map(method => `<label class="method-option"><input type="radio" name="methodId" value="${method.id}"><span class="method-name">${method.name}</span><span class="method-short">${method.summary}</span></label>`).join(''));
 document.getElementById('method-count').textContent = String(METHODS.length);
+const goalControls = connectGoalControls(controls, preferences, seconds => {
+  Object.assign(preferences, goalTimeFields(seconds));
+  for (const key of ['hours', 'minutes', 'seconds']) controls.querySelector(`[name="${key}"]`).value = preferences[key];
+  recalculate();
+});
 syncInputs();
 recalculate();
 
 controls.addEventListener('input', event => {
   const field = event.target;
   if (!Object.hasOwn(preferences, field.name)) return;
-  preferences[field.name] = field.value;
+  preferences[field.name] = ['hours', 'minutes', 'seconds'].includes(field.name) && field.value === '' ? '0' : field.value;
   if (field.name === 'distance') syncWeeks();
   recalculate();
+});
+controls.addEventListener('focusout', event => {
+  if (['hours', 'minutes', 'seconds'].includes(event.target.name) && !event.target.value) event.target.value = '0';
 });
 controls.addEventListener('click', event => {
   const button = event.target.closest('button');
@@ -67,7 +76,7 @@ function recalculate() {
   try {
     const input = {
       distanceKm: Number(preferences.distance), methodId: preferences.methodId,
-      goalSeconds: readNumber(preferences.hours, 'Horas', 0, 23) * 3600 + readNumber(preferences.minutes, 'Minutos', 0, 59) * 60 + readNumber(preferences.seconds, 'Segundos', 0, 59),
+      goalSeconds: readGoalSeconds(preferences),
     };
     if (preferences.fitnessMinutes.trim()) input.fitness = { distanceKm: Number(preferences.fitnessDistance), seconds: readNumber(preferences.fitnessMinutes, 'Minutos de tu marca', 0, 1440) * 60 + readNumber(preferences.fitnessSeconds, 'Segundos de tu marca', 0, 59) };
     calculator = createCalculator(input);
@@ -76,7 +85,7 @@ function recalculate() {
       navigation.week = String(Math.min(Number(navigation.week), preparation.weeks.length));
     } catch (error) { planError = error.message; }
   } catch (error) { goalError = error.message; }
-  document.getElementById('goal-pace').innerHTML = `${calculator ? formatClock(calculator.target.pace) : '—'}<small>/km</small>`;
+  goalControls.sync();
   document.getElementById('method-description').innerHTML = `<strong>${method.author}</strong><p>${method.characteristic}</p><small>Adaptación a tu calendario de 5 días.</small>`;
   for (const label of controls.querySelectorAll('.method-option')) label.classList.toggle('selected', label.querySelector('input').checked);
   document.getElementById('clear-fitness').hidden = !preferences.fitnessMinutes;

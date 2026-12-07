@@ -6,6 +6,7 @@ Ritmo is a buildless browser application. GitHub Pages serves `index.html`, `ass
 
 - `index.html`: semantic page shell and form controls. All asset URLs are relative, including the home link, so repository subpaths work.
 - `assets/app.js`: browser orchestration, input validation and independent calculator/preparation error states. It calls the engine and never duplicates formulas.
+- `assets/goal-controls.js`: native time/pace sliders, step buttons and focused-wheel behaviour. Finish time in whole seconds remains the source of truth; rendering a rounded pace never changes it. Empty time parts are zero. Pace edits round the resulting finish time once, using the exact race distance. Slider endpoints come from the engine's existing fitness limits.
 - `assets/views.js`: presentation of guides, repetition tables, one selected week and full session instructions.
 - `assets/tabs.js`: shared native tab behaviour, arrow/Home/End keys, focus and horizontal week navigation.
 - `assets/preferences.js`: optional browser storage. Version 1 preferences migrate without retaining old dates or block offsets.

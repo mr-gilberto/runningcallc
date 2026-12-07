@@ -29,3 +29,7 @@ Domain tests cover 8/12/18-week defaults, custom 4–24-week lengths, every meth
 ## Author catalogue update
 
 80/20 was removed and replaced by Greg McMillan and Tom “Tinman” Schwartz, leaving seven choices. Checks cover method-specific repetition distances, recovery timing, Tinman’s 30–35-minute modelled effort and migration of an old saved 80/20 selection without losing goal or volume. Existing official Daniels comparisons remain unchanged.
+
+## Goal adjustment controls
+
+Time and pace/km now have native sliders, keyboard support and −/+ buttons. Time buttons change one minute; pace buttons change five seconds/km. Empty hour/minute/second parts count as zero, and empty fields display 0 after blur. A 10K in 50 minutes remains valid when hours are cleared. Browser checks verified changes in both directions, exact half-marathon distance conversion, plan updates and preference persistence. The 320-pixel layout has no page overflow; sliders have a 44-pixel interaction height. Focused sliders also accept wheel changes without intercepting page scrolling elsewhere. Automated regression checks cover empty input, hour/minute carry, pace units, finish-time rounding and the existing calculation limits at both slider endpoints.
