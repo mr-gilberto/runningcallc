@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createPlan } from '../lib/training/planner.js';
 import { calculatePaces, referencePace } from '../lib/training/pacing.js';
-import { buildSeriesCatalogue, splitReference } from '../lib/training/pace-guide.js';
+import { buildSeriesCatalogue, shorterSeriesReference, splitReference } from '../lib/training/pace-guide.js';
 import { formatClock, formatPace } from '../lib/training/format.js';
 import type { PlanInput } from '../lib/training/types.ts';
 
@@ -46,6 +46,23 @@ test('long repeats distinguish fast and controlled work at the same distance', (
   assert.match(mile.fast.durationNote!, /5 min/);
   assert.equal(mile.controlled.withinDuration, true);
   assert.throws(() => splitReference(paces.interval, 0));
+});
+
+test('overlong repetitions suggest a concrete shorter distance at the same pace', () => {
+  for (const [pace, distance, limit, expectedDistance, expectedTime] of [[312, 1000, 300, 800, '4:10'], [229, 1600, 300, 1200, '4:35'], [215, 600, 120, 500, '1:48'], [600, 600, 300, 500, '5:00']] as const) {
+    const row = splitReference({ fast: pace, slow: pace }, distance, limit);
+    const suggestion = shorterSeriesReference(row)!;
+    assert.equal(suggestion.distanceMeters, expectedDistance);
+    assert.equal(formatClock(suggestion.referenceSeconds), expectedTime);
+    assert.deepEqual(suggestion.pace, row.pace);
+    assert.ok(suggestion.distanceMeters < row.distanceMeters);
+    assert.ok(suggestion.seconds.slow <= limit);
+  }
+  const ranged = shorterSeriesReference(splitReference({ fast: 300, slow: 360 }, 1000, 300))!;
+  assert.equal(ranged.distanceMeters, 800); // The slow end must also fit.
+  assert.equal(shorterSeriesReference(splitReference({ fast: 312, slow: 312 }, 800, 300)), null);
+  assert.equal(shorterSeriesReference(splitReference({ fast: 312, slow: 312 }, 2000)), null);
+  assert.equal(shorterSeriesReference(splitReference({ fast: 900, slow: 900 }, 200, 120)), null);
 });
 
 test('guide durations and workout totals use the same reference pace', () => {

@@ -80,6 +80,7 @@ export interface SeriesReference {
   seconds: PaceRange;
   referenceSeconds: number;
   withinDuration: boolean;
+  durationLimitSeconds: number | null;
   durationNote: string | null;
 }
 export interface SeriesCatalogue {

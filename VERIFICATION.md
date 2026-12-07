@@ -37,3 +37,7 @@ Time and pace/km now have native sliders, keyboard support and −/+ buttons. Ti
 ## Method explanations
 
 Each of the seven methods now displays author priorities, the actual pace-estimation approach used here, runner profile and a reason to choose it. All have a primary-source link. Browser checks confirmed all four sections for every method, correct switching without goal errors, and no page overflow at 320 pixels. The descriptions distinguish published author principles from our own calculator estimates and calendar adaptations. Changing time or pace does not replace the explanation or repeatedly announce its full text.
+
+## Repetition notes and terminology
+
+The interface replaces the vague duration warning with a concrete shorter alternative at the same pace. A 1,000-metre fast repetition at 5:12/km suggests 800 metres in 4:10; a short 600-metre repetition at 3:35/km suggests 500 metres in 1:48. Linked asterisks explain each column and the suggestion below the table. Browser checks covered the link destination, long and short tables, preserved original reference times, Hansons race-pace wording, Tinman controlled-effort wording and mobile overflow. The duration caps remain transparent product references for these repetitions rather than limits on normal runs. A regression test checks shorter alternatives, unchanged pace and the full range's slow-end duration.

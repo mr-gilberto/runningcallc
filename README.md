@@ -14,6 +14,7 @@ Edita `index.html`, `assets/` o `lib/training/*.js` y sube los cambios. El naveg
 - Cada método explica su base, cómo se estiman aquí los ritmos, para quién está pensado y por qué elegirlo, con enlace a la fuente del autor.
 - Ajusta tiempo y ritmo/km con barras, teclado o botones −/+. Ambos controles permanecen sincronizados; las horas vacías cuentan como 0.
 - Rodajes, series cortas de 200/300/400/500/600 m y largas de 600/800/1000/1200/1600/2000 m tienen pestañas propias.
+- Los asteriscos explican cada tipo de serie. Cuando conviene acortar un tramo, la tabla propone una distancia y su tiempo al mismo ritmo.
 - El ritmo guía destaca una referencia dentro del rango original; no se presenta como un único ritmo ideal.
 - Mi plan tiene pestañas Semana 1…X. Solo muestra la semana elegida, sin fechas actuales.
 - Referencias editables para alguien que ya entrena: 8 semanas para 5K/10K, 12 para medio y 18 para maratón. Rango permitido: 4–24 semanas.

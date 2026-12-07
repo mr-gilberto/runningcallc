@@ -173,6 +173,15 @@ h1 { font-size: clamp(1.75rem, 3vw, 2.4rem); letter-spacing: -.045em; font-weigh
 .series-time .series-limit { color: #83512c; font-size: .875rem; line-height: 1.6; margin-top: 6px; }
 .series-plan-help { margin-top: 20px; font-size: .875rem; color: var(--ink-soft); }
 .series-plan-help > strong { color: var(--green); font-weight: 550; }
+.note-mark { color: var(--green); font-weight: 700; text-decoration: none; padding: 2px; white-space: nowrap; }
+.note-mark sup { font-size: .8em; vertical-align: super; }
+.note-term { white-space: nowrap; }
+.series-table th .note-mark { padding: 2px 0; }
+.series-explanations { margin-top: 18px; padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: var(--green-soft); color: var(--ink-soft); font-size: .875rem; line-height: 1.65; }
+.series-explanations h4 { font-size: .9375rem; color: var(--ink); margin-bottom: 10px; }
+.series-explanations p + p { margin-top: 12px; }
+.series-explanations strong { color: var(--ink); }
+.series-explanations p { scroll-margin-top: 20px; }
 .segment-pace { display: grid; gap: 2px; }
 .segment-pace > span:first-child { color: var(--green); }
 .session-total .session-pace-guide { display: block; color: var(--green); font-size: .8125rem; margin-top: 5px; text-align: right; }

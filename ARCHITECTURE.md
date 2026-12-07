@@ -49,6 +49,8 @@ Easy runs are capped at 90 minutes/20 km, medium runs at 120 minutes/24 km, and 
 
 Each range has one guide: midpoint rounded to five seconds/km and clamped inside the original range. Fixed intensities stay fixed. This reference is not a uniquely optimal pace. All session timings use the same guide. Short repetitions carry a two-minute reference limit; fast long repetitions five minutes. Longer rows are labelled, not recommended automatically. Controlled work uses a distinct threshold pace.
 
+Repetition comments use linked asterisks with visible explanations below each table. Overlong rows suggest a shorter distance and its computed time, keeping the same pace and fitting the slow end of the range. `shorterSeriesReference` owns this selection and reuses the same unit conversions. The UI explains one repetition versus a complete session; sustained work, race-pace practice for Hansons and controlled CV work for Tinman have explicit labels. Existing diagnostic `durationNote` text remains in the data contract, while the UI displays the actionable suggestion.
+
 ## Publishing and compatibility
 
 GitHub Pages publishes branch `main`, folder `/`. `.nojekyll` disables Jekyll processing. No Actions workflow or build is required: updating tracked HTML/CSS/JS updates the site.
