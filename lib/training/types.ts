@@ -19,12 +19,14 @@ export interface PaceCalculatorInput {
   goalSeconds: number;
   methodId: MethodId;
   fitness?: { distanceKm: number; seconds: number };
+  currentWeeklyKm?: number;
 }
 export interface PlanInput extends PaceCalculatorInput {
   startDate: string;
   weeklyKm: number;
   daysPerWeek: number;
   blockOffset?: number;
+  requestedWeeklyKm?: number;
 }
 export interface Segment {
   kind: 'warmup' | 'run' | 'recover' | 'cooldown' | 'cross';
@@ -54,7 +56,9 @@ export interface TrainingSession {
   };
   segments: Segment[];
   hardSeconds: number;
+  workout?: WorkProfile;
 }
+export interface WorkProfile { kind: string; pace: PaceRange; limitSeconds: number | null; label: string; purpose: string; feel: string; recovery: string; source: string; }
 export interface PlanWeek {
   number: number;
   startDate: string;
@@ -84,12 +88,16 @@ export interface SeriesReference {
   durationNote: string | null;
 }
 export interface SeriesCatalogue {
+  shortProfile: WorkProfile;
+  longProfile: WorkProfile;
   short: SeriesReference[];
   long: { distanceMeters: number; fast: SeriesReference; controlled: SeriesReference }[];
 }
 export interface PaceCalculatorResult {
   method: TrainingMethod;
   paceBasis: 'goal' | 'recent';
+  raceBasis: 'goal' | 'equivalence' | 'vickers';
+  fitnessReference: {distanceKm: number; seconds: number} | null;
   target: { distanceKm: number; seconds: number; pace: number };
   vdot: number;
   paces: Record<PaceKind, PaceRange>;

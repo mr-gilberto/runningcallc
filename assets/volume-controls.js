@@ -19,7 +19,7 @@ export function renderVolumeControls(controls, preferences, volume) {
   document.getElementById('volume-level-help').textContent = selected?.description ?? '';
   document.getElementById('volume-reference').innerHTML = automatic ? `<strong>${escapeHtml(volume.label)}</strong><p>${escapeHtml(volume.explanation)}</p><a href="${escapeHtml(volume.source.url)}" target="_blank" rel="noreferrer">Ver cómo lo define el autor</a>` : '<p>Kilómetros personalizados. Cambia a «Referencia del autor o estimación» para recuperar el volumen automático.</p>';
   document.getElementById('days-help').textContent = preferences.daysPerWeek === '6'
-    ? preferences.methodId === 'mcmillan' && automatic
+    ? preferences.methodId === 'mcmillan' && automatic && volume.attribution === 'derived'
       ? 'Miércoles suave y domingo libre. En McMillan, añadir un día aumenta la referencia calculada por duración; revisa los kilómetros antes de elegir.'
       : 'Miércoles suave y domingo libre. Se reparte el mismo volumen entre seis días.'
     : 'Miércoles y domingo de descanso.';

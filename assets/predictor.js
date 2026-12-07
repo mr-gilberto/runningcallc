@@ -1,17 +1,21 @@
-import { PREDICTION_MODELS, equivalentPerformances, calibratedExponent } from '../lib/training/predictions.js';
+import { PREDICTION_MODELS, equivalentPerformances, validatePerformance } from '../lib/training/predictions.js';
 import { goalTimeBounds } from '../lib/training/pacing.js';
 import { goalTimeFields, readGoalSeconds } from './goal-controls.js';
 import { formatClock } from '../lib/training/format.js';
-import { raceName, renderPredictionModel, renderPredictionTable } from './prediction-view.js';
+import { raceName, renderPredictionTable } from './prediction-view.js';
+import { forecastRaces } from '../lib/training/forecast.js';
+import { renderForecast, forecastModelHelp } from './forecast-view.js';
 
-const KEY = 'ritmo.predictor.v2';
-const defaults = { distance: '10', customDistance: '7.5', hours: '0', minutes: '', seconds: '0', secondEnabled: false, secondDistance: '5', secondHours: '0', secondMinutes: '', secondSeconds: '0' };
+const KEY = 'ritmo.predictor.v3';
+const defaults = { distance: '10', customDistance: '7.5', hours: '0', minutes: '', seconds: '0', secondEnabled: false, secondDistance: '5', secondHours: '0', secondMinutes: '', secondSeconds: '0', raceDate: '', secondDate: '', weeklyKm: '', sex: '', model: 'auto' };
 
 export function readPredictorState(raw) {
   const state = { ...defaults };
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return state;
-  for (const key of Object.keys(defaults)) if (typeof raw[key] === 'string' && raw[key].length < 12) state[key] = raw[key];
+  for (const key of Object.keys(defaults)) if (typeof raw[key] === 'string' && raw[key].length < 40) state[key] = raw[key];
   state.secondEnabled = raw.secondEnabled === true;
+  if (!['auto', 'vickers1', 'vickers2', 'valencia'].includes(state.model)) state.model = 'auto';
+  if (!['', 'female', 'male'].includes(state.sex)) state.sex = '';
   if (!['3', '5', '10', '15', '21.0975', '42.195', 'custom'].includes(state.distance)) state.distance = '10';
   if (!['3', '5', '10', '15', '21.0975', '42.195'].includes(state.secondDistance)) state.secondDistance = '5';
   for (const key of ['hours', 'seconds', 'secondHours', 'secondSeconds']) if (!state[key].trim()) state[key] = '0';
@@ -20,11 +24,11 @@ export function readPredictorState(raw) {
 
 export function connectPredictor(root) {
   let state;
-  try { state = readPredictorState(JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem('ritmo.predictor.v1') ?? '{}')); }
+  try { state = readPredictorState(JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem('ritmo.predictor.v2') ?? localStorage.getItem('ritmo.predictor.v1') ?? '{}')); }
   catch { state = { ...defaults }; }
   const form = root.querySelector('form');
   const slider = root.querySelector('[name=predictionSlider]');
-  root.querySelector('#prediction-model-help').innerHTML = PREDICTION_MODELS.map(model => `<h4>${model.name}</h4>${renderPredictionModel(model)}`).join('');
+  root.querySelector('#prediction-model-help').innerHTML = forecastModelHelp;
   syncInputs();
   update();
   form.addEventListener('submit', event => event.preventDefault());
@@ -52,6 +56,7 @@ export function connectPredictor(root) {
   function syncInputs() {
     for (const [key, value] of Object.entries(state)) {
       const field = form.querySelector(`[name="${key}"]`);
+      if (!field) continue;
       if (field.type === 'checkbox') field.checked = value;
       else field.value = value;
     }
@@ -70,7 +75,8 @@ export function connectPredictor(root) {
     let predictions = null;
     let error = validDistance ? '' : 'Usa una distancia entre 1.5 y 42.195 km.';
     let personalError = '';
-    let exponent = null;
+    let forecast = null;
+    let forecastInput = null;
     let performance = null;
     if (validDistance && (state.minutes.trim() || Number(state.hours) || Number(state.seconds))) {
       try {
@@ -83,19 +89,30 @@ export function connectPredictor(root) {
     if (state.secondEnabled && predictions) {
       try {
         const second = { distanceKm: Number(state.secondDistance), seconds: readGoalSeconds({ hours: state.secondHours, minutes: state.secondMinutes, seconds: state.secondSeconds }) };
-        exponent = calibratedExponent(performance, second);
-        predictions.personal = equivalentPerformances(performance, 'personal', second);
-      } catch (failure) { personalError = `Modelo personal: ${failure.message}`; }
+        validatePerformance(second);
+        if (second.distanceKm === performance.distanceKm) throw new Error('Usa una segunda distancia distinta. Las estimaciones de la marca principal siguen disponibles.');
+        if (state.secondDate) forecastRaces({ performance: second, raceDate: state.secondDate });
+        state._second = second;
+      } catch (failure) { personalError = failure.message; }
     }
+    if (performance && predictions) {
+      try {
+        forecastInput = { performance, secondPerformance: state.secondEnabled && !personalError ? state._second : undefined, raceDate: state.raceDate, secondDate: state.secondDate, weeklyKm: state.weeklyKm.trim() ? Number(state.weeklyKm) : undefined, sex: state.sex, model: state.model };
+        forecast = forecastRaces(forecastInput);
+      } catch (failure) { error = failure.message; }
+    }
+    delete state._second;
+
     root.querySelector('#prediction-error').textContent = error;
     root.querySelector('#prediction-error').hidden = !error;
     root.querySelector('#prediction-personal-error').textContent = personalError;
     root.querySelector('#prediction-personal-error').hidden = !personalError;
-    root.querySelector('#prediction-factor').textContent = exponent ? `Según tus dos marcas, duplicar la distancia aumenta aproximadamente ${((2 ** (exponent - 1) - 1) * 100).toFixed(1)}% el tiempo por kilómetro. La curva pasa por ambos resultados.` : '';
     root.querySelector('#prediction-empty').hidden = Boolean(predictions || error);
-    root.querySelector('#prediction-results').innerHTML = renderPredictionTable(predictions, { distanceKm, personal: state.secondEnabled });
-    root.querySelector('#prediction-status').textContent = predictions ? `Equivalencias actualizadas desde ${raceName(distanceKm)} en ${formatClock(performance.seconds)}.` : error;
+    root.querySelector('#prediction-results').innerHTML = renderForecast(error ? null : forecast);
+    root.querySelector('#prediction-equivalences').innerHTML = renderPredictionTable(predictions, { distanceKm });
+    root.dispatchEvent(new CustomEvent('forecast-updated', { detail: error ? null : {forecast, input: forecastInput} }));
+    root.querySelector('#prediction-status').textContent = predictions ? `Resultados actualizados desde ${raceName(distanceKm)} en ${formatClock(performance.seconds)}.` : error;
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
-    catch { /* Prediction remains usable when storage is unavailable. */ }
+    catch { root.querySelector('#prediction-error').textContent = [error, 'El navegador no permite guardar estos datos; puedes seguir calculando.'].filter(Boolean).join(' '); root.querySelector('#prediction-error').hidden = false; }
   }
 }

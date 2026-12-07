@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import ts from 'typescript';
 
 test('the shipped page and complete module graph work directly under a repository subpath', () => {
   const root = new URL('../', import.meta.url);
@@ -18,10 +19,14 @@ test('the shipped page and complete module graph work directly under a repositor
     assert.ok(existsSync(module), `Missing browser module: ${module}`);
     const source = readFileSync(module, 'utf8');
     assert.doesNotMatch(source, /\bfetch\s*\(/, 'The page must calculate without an API');
-    for (const match of source.matchAll(/\b(?:from\s+|import\s*)['"]([^'"]+)['"]/g)) {
-      assert.match(match[1], /^\.\.?\//, `Bare or external import: ${match[1]}`);
-      assert.match(match[1], /\.(?:m?js)$/, `Browser cannot execute this import: ${match[1]}`);
-      visit(new URL(match[1], module));
+    const parsed = ts.createSourceFile(module.pathname, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+    for (const statement of parsed.statements) {
+      if (!ts.isImportDeclaration(statement) && !ts.isExportDeclaration(statement)) continue;
+      const specifier = statement.moduleSpecifier;
+      if (!specifier || !ts.isStringLiteral(specifier)) continue;
+      assert.match(specifier.text, /^\.\.?\//, `Bare or external import: ${specifier.text}`);
+      assert.match(specifier.text, /\.(?:m?js)$/, `Browser cannot execute this import: ${specifier.text}`);
+      visit(new URL(specifier.text, module));
     }
   }
   visit(new URL('assets/app.js', root));

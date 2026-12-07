@@ -2,7 +2,7 @@ import { connectTabs } from './tabs.js';
 
 export function connectWorkspace(root) {
   let active = 'training';
-  try { if (localStorage.getItem('ritmo.tool.v1') === 'predictor') active = 'predictor'; }
+  try { if (['predictor', 'progress'].includes(localStorage.getItem('ritmo.tool.v1'))) active = localStorage.getItem('ritmo.tool.v1'); }
   catch { /* Tab persistence is optional. */ }
   const select = value => {
     active = value;

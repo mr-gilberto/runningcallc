@@ -5,4 +5,6 @@ export declare function goalTimeBounds(distanceKm: number): { minSeconds: number
 export declare function calculatePaces(input: PaceCalculatorInput): {
     paces: Record<PaceKind, PaceRange>;
     vdot: number;
+    raceBasis: 'goal' | 'equivalence' | 'vickers';
+    raceAlert: string;
 };

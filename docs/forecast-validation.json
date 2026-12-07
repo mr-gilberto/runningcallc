@@ -1,0 +1,1308 @@
+{
+  "schemaVersion": 1,
+  "version": "2026-12-07-v1",
+  "title": "Observed multiplicative residual references; not validated individual prediction intervals",
+  "ratioDefinition": "actual_finish_seconds / fixed_model_predicted_seconds",
+  "implementationSnapshot": {
+    "file": "/Users/gilberto/Documents/gitprojects/ritmo/lib/training/predictions.js",
+    "sha256": "38075ae45ab457907797b1aebcb89a4996d7d454bdb8f23c49ec1b67338ac03d"
+  },
+  "quantileMethod": "Hyndman-Fan type 7; linear interpolation at (n-1)*p",
+  "nominalCentralMass": 0.8,
+  "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+  "sources": {
+    "vickers2016": {
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5000509/",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/27570626/",
+      "inputSha256": "fb7db420e869484ef7a50e3af430b8231580d8d8de0680e1cc2beef14d667fc6",
+      "rawSupplementSha256": "dfc67561c0368b86a356e1643394134b304524d8755aa6ca4f2fc26f4a2607e2",
+      "dataType": "Published individual survey data, author-adjusted for reported race difficulty; no synthetic race records",
+      "originalXlsxSha256": "efee4d95613f10280082ebe4b44bbfce327594c0d7552b10995e51c39088ff22"
+    },
+    "valencia2026": {
+      "paper": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2025.1718298/full",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/41631237/",
+      "formulaSeconds": "T42=-701.85+2.28*T21+329.59*I(male)",
+      "note": "External residual ratios calculated on Vickers data, not on the mixed derivation/test Valencia dataset"
+    }
+  },
+  "protocols": {
+    "vickers-shorter-group3-nearest-source-adjusted": {
+      "filters": [
+        "adjusted==1",
+        "group==3",
+        "positive target *_ti_adj",
+        "at least one other positive adjusted race among 5,8.045,10,16.09,21.0975km; marathon excluded"
+      ],
+      "sourceSelection": "largest distance strictly below target if available; otherwise smallest distance strictly above target",
+      "noNewFitting": true
+    },
+    "vickers-paired-holdout-adjusted-156": {
+      "filters": [
+        "adjusted==1",
+        "group==3",
+        "cohort3==1"
+      ],
+      "sourceSelection": "longest available non-marathon race; second longest race used for Vickers2 exponent",
+      "n": 156,
+      "noNewFitting": true,
+      "weeklyVolumeUnits": "input typical miles/week converted to km/week with 1.609344; published model uses typical/10 in miles"
+    },
+    "valencia-on-vickers-paired-holdout-hm-adjusted-124": {
+      "filters": [
+        "all paired holdout filters",
+        "longest race distance==21.0975"
+      ],
+      "n": 124,
+      "noNewFitting": true,
+      "sexCoding": "male=1-female in Vickers raw data",
+      "note": "This is exploratory external point-model evaluation; band quantiles/coverage use the same 124 and are not an independently validated 80% PI"
+    },
+    "vickers-one-race-holdout-adjusted-310": {
+      "filters": [
+        "group==3",
+        "adjusted==1",
+        "cohort1==1"
+      ],
+      "sourceSelection": "Longest available positive non-marathon adjusted race from5,8.045,10,16.09,21.0975km",
+      "target": "mf_ti_adj seconds",
+      "volume": "typical in miles/week, converted to km/week with1.609344",
+      "modelFit": "Published coefficients only; no point-model fitting on validation runners",
+      "rangeFit": "Quantiles and observed coverage calculated on the same310 validation runners; no independent PI coverage validation"
+    }
+  },
+  "ranges": [
+    {
+      "id": "vickers2016-daniels-5",
+      "model": "daniels",
+      "targetKm": 5,
+      "n": 387,
+      "invalidCount": 0,
+      "ratioQuantiles": {
+        "q10": 0.8867268807989214,
+        "q50": 0.9707836541765613,
+        "q90": 1.0333017366117159
+      },
+      "empiricalCoverage": {
+        "included": 309,
+        "total": 387,
+        "fraction": 0.7984496124031008,
+        "lowerTail": 39,
+        "upperTail": 39
+      },
+      "sourceDistanceCounts": {
+        "10": 134,
+        "8.045": 55,
+        "16.09": 34,
+        "21.0975": 164
+      },
+      "sourceDistancesKm": [
+        8.045,
+        10,
+        16.09,
+        21.0975
+      ],
+      "pointEvaluation": "Fixed equivalence model, evaluated in reserved group 3; no model fitting in this reanalysis",
+      "rangeEvaluation": "Quantiles and displayed coverage calculated on the same cohort; no independent prediction-interval coverage validation",
+      "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+      "diagnostics": {
+        "biasPredMinusActualMin": 0.94129538993819,
+        "maeMin": 1.5352885564274328,
+        "mapePct": 6.30229926552916
+      },
+      "sourceId": "vickers2016",
+      "protocolId": "vickers-shorter-group3-nearest-source-adjusted",
+      "sourceSecondsBounds": {
+        "10": {
+          "min": 1852.4063720703125,
+          "max": 6420,
+          "n": 134
+        },
+        "21.0975": {
+          "min": 4205,
+          "max": 11762,
+          "n": 164
+        },
+        "16.09": {
+          "min": 3105,
+          "max": 7271.705078125,
+          "n": 34
+        },
+        "8.045": {
+          "min": 1496,
+          "max": 4401.0478515625,
+          "n": 55
+        }
+      }
+    },
+    {
+      "id": "vickers2016-riegel-5",
+      "model": "riegel",
+      "targetKm": 5,
+      "n": 387,
+      "invalidCount": 0,
+      "ratioQuantiles": {
+        "q10": 0.8879581532786631,
+        "q50": 0.9724899251605655,
+        "q90": 1.03616706911369
+      },
+      "empiricalCoverage": {
+        "included": 309,
+        "total": 387,
+        "fraction": 0.7984496124031008,
+        "lowerTail": 39,
+        "upperTail": 39
+      },
+      "sourceDistanceCounts": {
+        "10": 134,
+        "8.045": 55,
+        "16.09": 34,
+        "21.0975": 164
+      },
+      "sourceDistancesKm": [
+        8.045,
+        10,
+        16.09,
+        21.0975
+      ],
+      "pointEvaluation": "Fixed equivalence model, evaluated in reserved group 3; no model fitting in this reanalysis",
+      "rangeEvaluation": "Quantiles and displayed coverage calculated on the same cohort; no independent prediction-interval coverage validation",
+      "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+      "diagnostics": {
+        "biasPredMinusActualMin": 0.8886388675399585,
+        "maeMin": 1.5148646357264213,
+        "mapePct": 6.196207857908921
+      },
+      "sourceId": "vickers2016",
+      "protocolId": "vickers-shorter-group3-nearest-source-adjusted",
+      "sourceSecondsBounds": {
+        "10": {
+          "min": 1852.4063720703125,
+          "max": 6420,
+          "n": 134
+        },
+        "21.0975": {
+          "min": 4205,
+          "max": 11762,
+          "n": 164
+        },
+        "16.09": {
+          "min": 3105,
+          "max": 7271.705078125,
+          "n": 34
+        },
+        "8.045": {
+          "min": 1496,
+          "max": 4401.0478515625,
+          "n": 55
+        }
+      }
+    },
+    {
+      "id": "vickers2016-cameron-5",
+      "model": "cameron",
+      "targetKm": 5,
+      "n": 387,
+      "invalidCount": 0,
+      "ratioQuantiles": {
+        "q10": 0.8865074570226117,
+        "q50": 0.9715214814079113,
+        "q90": 1.0353821622530086
+      },
+      "empiricalCoverage": {
+        "included": 309,
+        "total": 387,
+        "fraction": 0.7984496124031008,
+        "lowerTail": 39,
+        "upperTail": 39
+      },
+      "sourceDistanceCounts": {
+        "10": 134,
+        "8.045": 55,
+        "16.09": 34,
+        "21.0975": 164
+      },
+      "sourceDistancesKm": [
+        8.045,
+        10,
+        16.09,
+        21.0975
+      ],
+      "pointEvaluation": "Fixed equivalence model, evaluated in reserved group 3; no model fitting in this reanalysis",
+      "rangeEvaluation": "Quantiles and displayed coverage calculated on the same cohort; no independent prediction-interval coverage validation",
+      "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+      "diagnostics": {
+        "biasPredMinusActualMin": 0.9184517655237667,
+        "maeMin": 1.5306857094018775,
+        "mapePct": 6.267071935075164
+      },
+      "sourceId": "vickers2016",
+      "protocolId": "vickers-shorter-group3-nearest-source-adjusted",
+      "sourceSecondsBounds": {
+        "10": {
+          "min": 1852.4063720703125,
+          "max": 6420,
+          "n": 134
+        },
+        "21.0975": {
+          "min": 4205,
+          "max": 11762,
+          "n": 164
+        },
+        "16.09": {
+          "min": 3105,
+          "max": 7271.705078125,
+          "n": 34
+        },
+        "8.045": {
+          "min": 1496,
+          "max": 4401.0478515625,
+          "n": 55
+        }
+      }
+    },
+    {
+      "id": "vickers2016-daniels-10",
+      "model": "daniels",
+      "targetKm": 10,
+      "n": 278,
+      "invalidCount": 0,
+      "ratioQuantiles": {
+        "q10": 0.9412768487908807,
+        "q50": 1.009148895990399,
+        "q90": 1.080681332603228
+      },
+      "empiricalCoverage": {
+        "included": 222,
+        "total": 278,
+        "fraction": 0.7985611510791367,
+        "lowerTail": 28,
+        "upperTail": 28
+      },
+      "sourceDistanceCounts": {
+        "5": 134,
+        "8.045": 24,
+        "16.09": 17,
+        "21.0975": 103
+      },
+      "sourceDistancesKm": [
+        5,
+        8.045,
+        16.09,
+        21.0975
+      ],
+      "pointEvaluation": "Fixed equivalence model, evaluated in reserved group 3; no model fitting in this reanalysis",
+      "rangeEvaluation": "Quantiles and displayed coverage calculated on the same cohort; no independent prediction-interval coverage validation",
+      "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+      "diagnostics": {
+        "biasPredMinusActualMin": -0.5677677375693856,
+        "maeMin": 2.7140870907388117,
+        "mapePct": 4.850592950765148
+      },
+      "sourceId": "vickers2016",
+      "protocolId": "vickers-shorter-group3-nearest-source-adjusted",
+      "sourceSecondsBounds": {
+        "5": {
+          "min": 888,
+          "max": 2460,
+          "n": 134
+        },
+        "21.0975": {
+          "min": 4015,
+          "max": 9900,
+          "n": 103
+        },
+        "8.045": {
+          "min": 1496,
+          "max": 3958.49951171875,
+          "n": 24
+        },
+        "16.09": {
+          "min": 3566,
+          "max": 7003,
+          "n": 17
+        }
+      }
+    },
+    {
+      "id": "vickers2016-riegel-10",
+      "model": "riegel",
+      "targetKm": 10,
+      "n": 278,
+      "invalidCount": 0,
+      "ratioQuantiles": {
+        "q10": 0.9389975383459098,
+        "q50": 1.0046404689707495,
+        "q90": 1.075259404919984
+      },
+      "empiricalCoverage": {
+        "included": 222,
+        "total": 278,
+        "fraction": 0.7985611510791367,
+        "lowerTail": 28,
+        "upperTail": 28
+      },
+      "sourceDistanceCounts": {
+        "5": 134,
+        "8.045": 24,
+        "16.09": 17,
+        "21.0975": 103
+      },
+      "sourceDistancesKm": [
+        5,
+        8.045,
+        16.09,
+        21.0975
+      ],
+      "pointEvaluation": "Fixed equivalence model, evaluated in reserved group 3; no model fitting in this reanalysis",
+      "rangeEvaluation": "Quantiles and displayed coverage calculated on the same cohort; no independent prediction-interval coverage validation",
+      "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+      "diagnostics": {
+        "biasPredMinusActualMin": -0.3917397225665667,
+        "maeMin": 2.689415636866549,
+        "mapePct": 4.8064254710945535
+      },
+      "sourceId": "vickers2016",
+      "protocolId": "vickers-shorter-group3-nearest-source-adjusted",
+      "sourceSecondsBounds": {
+        "5": {
+          "min": 888,
+          "max": 2460,
+          "n": 134
+        },
+        "21.0975": {
+          "min": 4015,
+          "max": 9900,
+          "n": 103
+        },
+        "8.045": {
+          "min": 1496,
+          "max": 3958.49951171875,
+          "n": 24
+        },
+        "16.09": {
+          "min": 3566,
+          "max": 7003,
+          "n": 17
+        }
+      }
+    },
+    {
+      "id": "vickers2016-cameron-10",
+      "model": "cameron",
+      "targetKm": 10,
+      "n": 278,
+      "invalidCount": 0,
+      "ratioQuantiles": {
+        "q10": 0.9384205228217828,
+        "q50": 1.00479325902735,
+        "q90": 1.0757008421710683
+      },
+      "empiricalCoverage": {
+        "included": 222,
+        "total": 278,
+        "fraction": 0.7985611510791367,
+        "lowerTail": 28,
+        "upperTail": 28
+      },
+      "sourceDistanceCounts": {
+        "5": 134,
+        "8.045": 24,
+        "16.09": 17,
+        "21.0975": 103
+      },
+      "sourceDistancesKm": [
+        5,
+        8.045,
+        16.09,
+        21.0975
+      ],
+      "pointEvaluation": "Fixed equivalence model, evaluated in reserved group 3; no model fitting in this reanalysis",
+      "rangeEvaluation": "Quantiles and displayed coverage calculated on the same cohort; no independent prediction-interval coverage validation",
+      "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+      "diagnostics": {
+        "biasPredMinusActualMin": -0.399959272563959,
+        "maeMin": 2.6981392944932883,
+        "mapePct": 4.825107560381261
+      },
+      "sourceId": "vickers2016",
+      "protocolId": "vickers-shorter-group3-nearest-source-adjusted",
+      "sourceSecondsBounds": {
+        "5": {
+          "min": 888,
+          "max": 2460,
+          "n": 134
+        },
+        "21.0975": {
+          "min": 4015,
+          "max": 9900,
+          "n": 103
+        },
+        "8.045": {
+          "min": 1496,
+          "max": 3958.49951171875,
+          "n": 24
+        },
+        "16.09": {
+          "min": 3566,
+          "max": 7003,
+          "n": 17
+        }
+      }
+    },
+    {
+      "id": "vickers2016-daniels-21.0975",
+      "model": "daniels",
+      "targetKm": 21.0975,
+      "n": 392,
+      "invalidCount": 0,
+      "ratioQuantiles": {
+        "q10": 0.9505145513600685,
+        "q50": 1.0188070798816344,
+        "q90": 1.117376114659853
+      },
+      "empiricalCoverage": {
+        "included": 312,
+        "total": 392,
+        "fraction": 0.7959183673469388,
+        "lowerTail": 40,
+        "upperTail": 40
+      },
+      "sourceDistanceCounts": {
+        "5": 164,
+        "10": 163,
+        "8.045": 23,
+        "16.09": 42
+      },
+      "sourceDistancesKm": [
+        5,
+        8.045,
+        10,
+        16.09
+      ],
+      "pointEvaluation": "Fixed equivalence model, evaluated in reserved group 3; no model fitting in this reanalysis",
+      "rangeEvaluation": "Quantiles and displayed coverage calculated on the same cohort; no independent prediction-interval coverage validation",
+      "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+      "diagnostics": {
+        "biasPredMinusActualMin": -2.621503049447856,
+        "maeMin": 6.442961297099777,
+        "mapePct": 5.507354679911137
+      },
+      "sourceId": "vickers2016",
+      "protocolId": "vickers-shorter-group3-nearest-source-adjusted",
+      "sourceSecondsBounds": {
+        "10": {
+          "min": 1839.029052734375,
+          "max": 5400,
+          "n": 163
+        },
+        "5": {
+          "min": 905.108642578125,
+          "max": 2489.1240234375,
+          "n": 164
+        },
+        "16.09": {
+          "min": 3389.26171875,
+          "max": 7917.0126953125,
+          "n": 42
+        },
+        "8.045": {
+          "min": 1460.99755859375,
+          "max": 4099.06396484375,
+          "n": 23
+        }
+      }
+    },
+    {
+      "id": "vickers2016-riegel-21.0975",
+      "model": "riegel",
+      "targetKm": 21.0975,
+      "n": 392,
+      "invalidCount": 0,
+      "ratioQuantiles": {
+        "q10": 0.9526476160744667,
+        "q50": 1.0194334389645057,
+        "q90": 1.1179768882602268
+      },
+      "empiricalCoverage": {
+        "included": 312,
+        "total": 392,
+        "fraction": 0.7959183673469388,
+        "lowerTail": 40,
+        "upperTail": 40
+      },
+      "sourceDistanceCounts": {
+        "5": 164,
+        "10": 163,
+        "8.045": 23,
+        "16.09": 42
+      },
+      "sourceDistancesKm": [
+        5,
+        8.045,
+        10,
+        16.09
+      ],
+      "pointEvaluation": "Fixed equivalence model, evaluated in reserved group 3; no model fitting in this reanalysis",
+      "rangeEvaluation": "Quantiles and displayed coverage calculated on the same cohort; no independent prediction-interval coverage validation",
+      "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+      "diagnostics": {
+        "biasPredMinusActualMin": -2.8045952899382676,
+        "maeMin": 6.4492998681400495,
+        "mapePct": 5.494873672341908
+      },
+      "sourceId": "vickers2016",
+      "protocolId": "vickers-shorter-group3-nearest-source-adjusted",
+      "sourceSecondsBounds": {
+        "10": {
+          "min": 1839.029052734375,
+          "max": 5400,
+          "n": 163
+        },
+        "5": {
+          "min": 905.108642578125,
+          "max": 2489.1240234375,
+          "n": 164
+        },
+        "16.09": {
+          "min": 3389.26171875,
+          "max": 7917.0126953125,
+          "n": 42
+        },
+        "8.045": {
+          "min": 1460.99755859375,
+          "max": 4099.06396484375,
+          "n": 23
+        }
+      }
+    },
+    {
+      "id": "vickers2016-cameron-21.0975",
+      "model": "cameron",
+      "targetKm": 21.0975,
+      "n": 392,
+      "invalidCount": 0,
+      "ratioQuantiles": {
+        "q10": 0.9541183966200797,
+        "q50": 1.020203406703656,
+        "q90": 1.1197054481958635
+      },
+      "empiricalCoverage": {
+        "included": 312,
+        "total": 392,
+        "fraction": 0.7959183673469388,
+        "lowerTail": 40,
+        "upperTail": 40
+      },
+      "sourceDistanceCounts": {
+        "5": 164,
+        "10": 163,
+        "8.045": 23,
+        "16.09": 42
+      },
+      "sourceDistancesKm": [
+        5,
+        8.045,
+        10,
+        16.09
+      ],
+      "pointEvaluation": "Fixed equivalence model, evaluated in reserved group 3; no model fitting in this reanalysis",
+      "rangeEvaluation": "Quantiles and displayed coverage calculated on the same cohort; no independent prediction-interval coverage validation",
+      "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+      "diagnostics": {
+        "biasPredMinusActualMin": -2.9111776795841986,
+        "maeMin": 6.498136427614437,
+        "mapePct": 5.5355528104800165
+      },
+      "sourceId": "vickers2016",
+      "protocolId": "vickers-shorter-group3-nearest-source-adjusted",
+      "sourceSecondsBounds": {
+        "10": {
+          "min": 1839.029052734375,
+          "max": 5400,
+          "n": 163
+        },
+        "5": {
+          "min": 905.108642578125,
+          "max": 2489.1240234375,
+          "n": 164
+        },
+        "16.09": {
+          "min": 3389.26171875,
+          "max": 7917.0126953125,
+          "n": 42
+        },
+        "8.045": {
+          "min": 1460.99755859375,
+          "max": 4099.06396484375,
+          "n": 23
+        }
+      }
+    },
+    {
+      "id": "vickers2016-daniels-42.195",
+      "model": "daniels",
+      "targetKm": 42.195,
+      "n": 156,
+      "invalidCount": 0,
+      "ratioQuantiles": {
+        "q10": 0.9862398298530349,
+        "q50": 1.0644898243135983,
+        "q90": 1.1461713003314002
+      },
+      "empiricalCoverage": {
+        "included": 124,
+        "total": 156,
+        "fraction": 0.7948717948717948,
+        "lowerTail": 16,
+        "upperTail": 16
+      },
+      "sourceDistanceCounts": {
+        "10": 11,
+        "8.045": 5,
+        "16.09": 16,
+        "21.0975": 124
+      },
+      "sourceDistancesKm": [
+        8.045,
+        10,
+        16.09,
+        21.0975
+      ],
+      "pointEvaluation": "Fixed equivalence model evaluated in original reserved group 3 cohort 3",
+      "rangeEvaluation": "Quantiles and displayed coverage calculated on the same cohort; no independent prediction-interval coverage validation",
+      "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+      "diagnostics": {
+        "biasPredMinusActualMin": -13.917823012356799,
+        "maeMin": 15.981403862820311,
+        "mapePct": 6.749339412092338
+      },
+      "sourceId": "vickers2016",
+      "protocolId": "vickers-paired-holdout-adjusted-156",
+      "observedCalibrationInputs": {
+        "sourceTimeSeconds": {
+          "min": 1826.9998779296875,
+          "max": 9688.1865234375
+        }
+      },
+      "sourceSecondsBounds": {
+        "21.0975": {
+          "min": 4205,
+          "max": 9688.1865234375,
+          "n": 124
+        },
+        "10": {
+          "min": 2076.112548828125,
+          "max": 2932.72509765625,
+          "n": 11
+        },
+        "8.045": {
+          "min": 1826.9998779296875,
+          "max": 2278,
+          "n": 5
+        },
+        "16.09": {
+          "min": 3105,
+          "max": 6382,
+          "n": 16
+        }
+      }
+    },
+    {
+      "id": "vickers2016-riegel-42.195",
+      "model": "riegel",
+      "targetKm": 42.195,
+      "n": 156,
+      "invalidCount": 0,
+      "ratioQuantiles": {
+        "q10": 0.9883202695799549,
+        "q50": 1.0605624751759208,
+        "q90": 1.1455172984559692
+      },
+      "empiricalCoverage": {
+        "included": 124,
+        "total": 156,
+        "fraction": 0.7948717948717948,
+        "lowerTail": 16,
+        "upperTail": 16
+      },
+      "sourceDistanceCounts": {
+        "10": 11,
+        "8.045": 5,
+        "16.09": 16,
+        "21.0975": 124
+      },
+      "sourceDistancesKm": [
+        8.045,
+        10,
+        16.09,
+        21.0975
+      ],
+      "pointEvaluation": "Fixed equivalence model evaluated in original reserved group 3 cohort 3",
+      "rangeEvaluation": "Quantiles and displayed coverage calculated on the same cohort; no independent prediction-interval coverage validation",
+      "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+      "diagnostics": {
+        "biasPredMinusActualMin": -13.010305736698482,
+        "maeMin": 15.281710149982251,
+        "mapePct": 6.514121712744662
+      },
+      "sourceId": "vickers2016",
+      "protocolId": "vickers-paired-holdout-adjusted-156",
+      "observedCalibrationInputs": {
+        "sourceTimeSeconds": {
+          "min": 1826.9998779296875,
+          "max": 9688.1865234375
+        }
+      },
+      "sourceSecondsBounds": {
+        "21.0975": {
+          "min": 4205,
+          "max": 9688.1865234375,
+          "n": 124
+        },
+        "10": {
+          "min": 2076.112548828125,
+          "max": 2932.72509765625,
+          "n": 11
+        },
+        "8.045": {
+          "min": 1826.9998779296875,
+          "max": 2278,
+          "n": 5
+        },
+        "16.09": {
+          "min": 3105,
+          "max": 6382,
+          "n": 16
+        }
+      }
+    },
+    {
+      "id": "vickers2016-cameron-42.195",
+      "model": "cameron",
+      "targetKm": 42.195,
+      "n": 156,
+      "invalidCount": 0,
+      "ratioQuantiles": {
+        "q10": 0.9696744355711048,
+        "q50": 1.0405537062810466,
+        "q90": 1.123905756065612
+      },
+      "empiricalCoverage": {
+        "included": 124,
+        "total": 156,
+        "fraction": 0.7948717948717948,
+        "lowerTail": 16,
+        "upperTail": 16
+      },
+      "sourceDistanceCounts": {
+        "10": 11,
+        "8.045": 5,
+        "16.09": 16,
+        "21.0975": 124
+      },
+      "sourceDistancesKm": [
+        8.045,
+        10,
+        16.09,
+        21.0975
+      ],
+      "pointEvaluation": "Fixed equivalence model evaluated in original reserved group 3 cohort 3",
+      "rangeEvaluation": "Quantiles and displayed coverage calculated on the same cohort; no independent prediction-interval coverage validation",
+      "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+      "diagnostics": {
+        "biasPredMinusActualMin": -8.980388066527276,
+        "maeMin": 12.605998722226737,
+        "mapePct": 5.367828850295227
+      },
+      "sourceId": "vickers2016",
+      "protocolId": "vickers-paired-holdout-adjusted-156",
+      "observedCalibrationInputs": {
+        "sourceTimeSeconds": {
+          "min": 1826.9998779296875,
+          "max": 9688.1865234375
+        }
+      },
+      "sourceSecondsBounds": {
+        "21.0975": {
+          "min": 4205,
+          "max": 9688.1865234375,
+          "n": 124
+        },
+        "10": {
+          "min": 2076.112548828125,
+          "max": 2932.72509765625,
+          "n": 11
+        },
+        "8.045": {
+          "min": 1826.9998779296875,
+          "max": 2278,
+          "n": 5
+        },
+        "16.09": {
+          "min": 3105,
+          "max": 6382,
+          "n": 16
+        }
+      }
+    },
+    {
+      "id": "vickers2016-vickers1-42.195",
+      "model": "vickers1",
+      "targetKm": 42.195,
+      "n": 310,
+      "invalidCount": 0,
+      "ratioQuantiles": {
+        "q10": 0.9355100626751882,
+        "q50": 1.0031208395964266,
+        "q90": 1.0780344265132054
+      },
+      "empiricalCoverage": {
+        "included": 248,
+        "total": 310,
+        "fraction": 0.8,
+        "lowerTail": 31,
+        "upperTail": 31
+      },
+      "sourceDistanceCounts": {
+        "5": 38,
+        "8.045": 10,
+        "10": 29,
+        "16.09": 21,
+        "21.0975": 212
+      },
+      "sourceDistancesKm": [
+        5.0,
+        8.045,
+        10.0,
+        16.09,
+        21.0975
+      ],
+      "pointEvaluation": "Published one-race model evaluated in original reserved group3 cohort1; point model was not fitted on these310 runners",
+      "rangeEvaluation": "Quantiles and displayed coverage calculated on the same cohort; no independent prediction-interval coverage validation",
+      "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+      "diagnostics": {
+        "biasPredMinusActualMin": -2.421298793421549,
+        "maeMin": 10.504472409686857,
+        "mapePct": 4.571808584468391
+      },
+      "sourceId": "vickers2016",
+      "protocolId": "vickers-one-race-holdout-adjusted-310",
+      "observedCalibrationInputs": {
+        "sourceTimeSeconds": {
+          "min": 1826.9998779296875,
+          "max": 9688.1865234375
+        },
+        "weeklyKm": {
+          "min": 19.312128,
+          "max": 160.9344
+        }
+      },
+      "sourceSecondsBounds": {
+        "5": {
+          "min": 951.2847900390625,
+          "max": 1710,
+          "n": 38
+        },
+        "8.045": {
+          "min": 1826.9998779296875,
+          "max": 3433,
+          "n": 10
+        },
+        "10": {
+          "min": 2076.112548828125,
+          "max": 3450.51171875,
+          "n": 29
+        },
+        "16.09": {
+          "min": 3105,
+          "max": 6653.82421875,
+          "n": 21
+        },
+        "21.0975": {
+          "min": 3957,
+          "max": 9746.34375,
+          "n": 212
+        }
+      },
+      "sourceWeeklyKmBounds": {
+        "5": {
+          "min": 19.312128,
+          "max": 165.76243200000002
+        },
+        "8.045": {
+          "min": 32.18688,
+          "max": 104.60736
+        },
+        "10": {
+          "min": 16.09344,
+          "max": 152.88768000000002
+        },
+        "16.09": {
+          "min": 24.14016,
+          "max": 112.65408000000001
+        },
+        "21.0975": {
+          "min": 16.09344,
+          "max": 160.9344
+        }
+      }
+    },
+    {
+      "id": "vickers2016-vickers2-42.195",
+      "model": "vickers2",
+      "targetKm": 42.195,
+      "n": 156,
+      "invalidCount": 0,
+      "ratioQuantiles": {
+        "q10": 0.9378341912304264,
+        "q50": 0.998222303969429,
+        "q90": 1.0694173756730745
+      },
+      "empiricalCoverage": {
+        "included": 124,
+        "total": 156,
+        "fraction": 0.7948717948717948,
+        "lowerTail": 16,
+        "upperTail": 16
+      },
+      "sourceDistanceCounts": {
+        "10": 11,
+        "8.045": 5,
+        "16.09": 16,
+        "21.0975": 124
+      },
+      "sourceDistancesKm": [
+        8.045,
+        10,
+        16.09,
+        21.0975
+      ],
+      "pointEvaluation": "Published model evaluated in original reserved group 3 cohort 3; point model was not fitted on these 156 runners",
+      "rangeEvaluation": "Quantiles and displayed coverage calculated on the same cohort; no independent prediction-interval coverage validation",
+      "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+      "diagnostics": {
+        "biasPredMinusActualMin": -0.16191728253739074,
+        "maeMin": 10.035162281838874,
+        "mapePct": 4.4313284146745495
+      },
+      "sourceId": "vickers2016",
+      "protocolId": "vickers-paired-holdout-adjusted-156",
+      "observedCalibrationInputs": {
+        "sourceTimeSeconds": {
+          "min": 1826.9998779296875,
+          "max": 9688.1865234375
+        },
+        "weeklyKm": {
+          "min": 19.312128,
+          "max": 160.9344
+        },
+        "exponent": {
+          "min": 0.8607930991004172,
+          "max": 1.5635366603068797
+        }
+      },
+      "secondarySourceDistanceCounts": {
+        "5": 84,
+        "10": 55,
+        "8.045": 8,
+        "16.09": 9
+      },
+      "sourceSecondsBounds": {
+        "21.0975": {
+          "min": 4205,
+          "max": 9688.1865234375,
+          "n": 124
+        },
+        "10": {
+          "min": 2076.112548828125,
+          "max": 2932.72509765625,
+          "n": 11
+        },
+        "8.045": {
+          "min": 1826.9998779296875,
+          "max": 2278,
+          "n": 5
+        },
+        "16.09": {
+          "min": 3105,
+          "max": 6382,
+          "n": 16
+        }
+      }
+    },
+    {
+      "id": "vickers2016-valencia2026-42.195",
+      "model": "valencia2026",
+      "targetKm": 42.195,
+      "n": 124,
+      "invalidCount": 0,
+      "ratioQuantiles": {
+        "q10": 0.9522121692971234,
+        "q50": 1.0034910518991906,
+        "q90": 1.0870841165365959
+      },
+      "empiricalCoverage": {
+        "included": 98,
+        "total": 124,
+        "fraction": 0.7903225806451613,
+        "lowerTail": 13,
+        "upperTail": 13
+      },
+      "sourceDistanceCounts": {
+        "21.0975": 124
+      },
+      "sourceDistancesKm": [
+        21.0975
+      ],
+      "pointEvaluation": "Exploratory external point-model evaluation in 124 Vickers holdout runners with adjusted independent HM; original Valencia model not fitted to this dataset",
+      "rangeEvaluation": "Quantiles and displayed coverage calculated on the same cohort; no independent prediction-interval coverage validation",
+      "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+      "diagnostics": {
+        "biasPredMinusActualMin": -1.8476255355342945,
+        "maeMin": 10.659444818968419,
+        "mapePct": 4.571381681077334
+      },
+      "sourceId": "vickers2016",
+      "protocolId": "valencia-on-vickers-paired-holdout-hm-adjusted-124",
+      "modelSourceId": "valencia2026",
+      "observedCalibrationInputs": {
+        "sourceTimeSeconds": {
+          "min": 4205,
+          "max": 9688.1865234375
+        }
+      },
+      "sourceSecondsBounds": {
+        "21.0975": {
+          "min": 4205,
+          "max": 9688.1865234375,
+          "n": 124
+        }
+      }
+    }
+  ],
+  "lowWeeklyVolume": {
+    "thresholdKm": 40,
+    "n": 13,
+    "cohortN": 156,
+    "label": "En la cohorte de maratón solo 13 corredores declararon menos de 40km/semana; el rango global puede representar mal tu preparación. No hay un rango por volumen suficientemente respaldado.",
+    "policy": "Do not publish low-volume subgroup quantiles as a validated interval; retain global reference only with explicit low-n warning",
+    "byModel": {
+      "vickers1": {
+        "maeMin": 21.711372625678532,
+        "mapePct": 7.781201258113992
+      },
+      "vickers2": {
+        "maeMin": 20.46428351730932,
+        "mapePct": 7.2898075138840985
+      }
+    }
+  },
+  "applicationPolicy": {
+    "multiply": "lowerSeconds=pointSeconds*q10; upperSeconds=pointSeconds*q90",
+    "applyOnly": "Exact model, target distance and source-distance domain matching the cohort metadata; never transfer a Vickers marathon ratio to another target",
+    "unsupported": "interval=null with reason; known target race should be returned as supplied without an inferred uncertainty band",
+    "sameDatasetCoverageIsNotNewRunnerProbability": true,
+    "noFutureFitnessImprovement": true,
+    "terrain": "No transport of these ratios to trail or changed elevation/weather conditions has been validated"
+  },
+  "cooper2020": {
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/32000136/",
+    "fullText": "https://ruc.udc.es/rest/api/core/bitstreams/02956c4c-7dee-467f-9b96-5d26be16077e/content",
+    "targetKm": 21.0975,
+    "equation": "T21_minutes=205.6272-0.0356*D_metres",
+    "n": 198,
+    "observedDistanceMinM": null,
+    "observedDistanceMaxM": null,
+    "distanceSummary": {
+      "women": {
+        "n": 21,
+        "meanM": 2698.4,
+        "sdM": 300
+      },
+      "men": {
+        "n": 177,
+        "meanM": 2943.8,
+        "sdM": 309
+      }
+    },
+    "observedHmMinutes": {
+      "min": 70,
+      "max": 141
+    },
+    "range": null,
+    "rangeUnavailableReason": "No individual residuals available in audit; published SEE/PRESS error is not an empirical 10th/90th quantile. Numerical min/max Cooper distances not reported in table.",
+    "caution": "Author reports bias at HM times below80 and above120min; do not infer observed Cooper distance limits by inverting HM outcome extremes"
+  },
+  "criticalSpeed2020": {
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/32472926/",
+    "fullText": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7664951/",
+    "equation": "distance_metres=Dprime_metres+CS_m_per_s*time_seconds",
+    "method": "OLS regression of distance on time for at least three best efforts from published target distances; CS=slope, Dprime=intercept",
+    "publishedTargetDistancesM": [
+      400,
+      800,
+      1000,
+      1500,
+      3000,
+      5000
+    ],
+    "bestThreeDistanceModelM": [
+      400,
+      800,
+      5000
+    ],
+    "marathonCoefficient": null,
+    "marathonPrediction": null,
+    "reason": "Text describes leave-one-runner-out marathon regressions from CS and Dprime but does not supply reusable coefficients. 84.8%CS is a cohort average and must not become an individual predictor."
+  },
+  "vickers1Reference310": {
+    "schemaVersion": 1,
+    "version": "2026-12-07-vickers1-one-race-310-v1",
+    "model": "vickers1",
+    "targetKm": 42.195,
+    "n": 310,
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5000509/",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/27570626/",
+    "inputSha256": "fb7db420e869484ef7a50e3af430b8231580d8d8de0680e1cc2beef14d667fc6",
+    "protocol": {
+      "filters": [
+        "group==3",
+        "adjusted==1",
+        "cohort1==1"
+      ],
+      "sourceSelection": "Longest available positive non-marathon adjusted race from5,8.045,10,16.09,21.0975km",
+      "target": "mf_ti_adj seconds",
+      "volume": "typical in miles/week, converted to km/week with1.609344",
+      "modelFit": "Published coefficients only; no point-model fitting on validation runners",
+      "rangeFit": "Quantiles and observed coverage calculated on the same310 validation runners; no independent PI coverage validation"
+    },
+    "equation": {
+      "riegelSeconds": "sourceSeconds*(42.195/sourceKm)^1.07",
+      "marathonSeconds": "42195/(0.16018617+0.83076202*(42195/riegelSeconds)+0.06423826*(weeklyMiles/10))"
+    },
+    "ratioDefinition": "actualSeconds/predictedSeconds",
+    "quantileMethod": "Hyndman-Fan type7; linear interpolation at(n-1)*p",
+    "q10": 0.9355100626751882,
+    "q50": 1.0031208395964266,
+    "q90": 1.0780344265132054,
+    "empiricalCoverage": {
+      "included": 248,
+      "total": 310,
+      "fraction": 0.8,
+      "lowerTail": 31,
+      "upperTail": 31
+    },
+    "sourceSecondsBounds": {
+      "min": 951.2847900390625,
+      "max": 9746.34375
+    },
+    "sourceDistanceCounts": {
+      "5": 38,
+      "8.045": 10,
+      "10": 29,
+      "16.09": 21,
+      "21.0975": 212
+    },
+    "weeklyKmBounds": {
+      "min": 16.09344,
+      "max": 165.76243200000002
+    },
+    "weeklyMilesBounds": {
+      "min": 10,
+      "max": 103
+    },
+    "bySourceDistance": {
+      "5": {
+        "n": 38,
+        "sourceSecondsBounds": {
+          "min": 951.2847900390625,
+          "max": 1710
+        },
+        "weeklyKmBounds": {
+          "min": 19.312128,
+          "max": 165.76243200000002
+        },
+        "weeklyMilesBounds": {
+          "min": 12,
+          "max": 103
+        }
+      },
+      "8.045": {
+        "n": 10,
+        "sourceSecondsBounds": {
+          "min": 1826.9998779296875,
+          "max": 3433
+        },
+        "weeklyKmBounds": {
+          "min": 32.18688,
+          "max": 104.60736
+        },
+        "weeklyMilesBounds": {
+          "min": 20,
+          "max": 65
+        }
+      },
+      "10": {
+        "n": 29,
+        "sourceSecondsBounds": {
+          "min": 2076.112548828125,
+          "max": 3450.51171875
+        },
+        "weeklyKmBounds": {
+          "min": 16.09344,
+          "max": 152.88768000000002
+        },
+        "weeklyMilesBounds": {
+          "min": 10,
+          "max": 95
+        }
+      },
+      "16.09": {
+        "n": 21,
+        "sourceSecondsBounds": {
+          "min": 3105,
+          "max": 6653.82421875
+        },
+        "weeklyKmBounds": {
+          "min": 24.14016,
+          "max": 112.65408000000001
+        },
+        "weeklyMilesBounds": {
+          "min": 15,
+          "max": 70
+        }
+      },
+      "21.0975": {
+        "n": 212,
+        "sourceSecondsBounds": {
+          "min": 3957,
+          "max": 9746.34375
+        },
+        "weeklyKmBounds": {
+          "min": 16.09344,
+          "max": 160.9344
+        },
+        "weeklyMilesBounds": {
+          "min": 10,
+          "max": 100
+        }
+      }
+    },
+    "diagnostics": {
+      "maeMin": 11.219799404541684,
+      "biasPredMinusActualMin": -1.642787561473505,
+      "rmseMin": 16.504652723160724,
+      "mapePct": 4.804689487363158,
+      "maxAbsRecomputedMinusPublishedSeconds": 0.002092731556331273
+    },
+    "label": "80% central de errores observados del estudio; no probabilidad individual validada",
+    "application": "lowerSeconds=pointSeconds*q10; upperSeconds=pointSeconds*q90. Match model,target and observed source/volume domain; do not treat this descriptive range as an individually validated prediction interval.",
+    "comparisonNote": "The156paired-race holdout comparison remains unchanged in earlier audit reports; this310runner reference uses all reserved one-race cases for Vickers1.",
+    "lowWeeklyVolume": {
+      "thresholdKm": 40,
+      "n": 31,
+      "note": "Small subgroup; no separate low-volume prediction-interval claim."
+    }
+  }
+}

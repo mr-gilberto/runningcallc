@@ -1,0 +1,44 @@
+[
+  {
+    "sourceRowId": 26,
+    "first": {
+      "distanceKm": 21.0975,
+      "seconds": 7177.0234375
+    },
+    "second": {
+      "distanceKm": 5,
+      "seconds": 1457
+    },
+    "weeklyKm": 56.327040000000004,
+    "publishedOneSeconds": 15561.747436523438,
+    "publishedTwoSeconds": 15796.631469726562
+  },
+  {
+    "sourceRowId": 37,
+    "first": {
+      "distanceKm": 21.0975,
+      "seconds": 7153
+    },
+    "second": {
+      "distanceKm": 5,
+      "seconds": 1583.8421630859375
+    },
+    "weeklyKm": 80.4672,
+    "publishedOneSeconds": 14986.004333496094,
+    "publishedTwoSeconds": 15669.744873046875
+  },
+  {
+    "sourceRowId": 39,
+    "first": {
+      "distanceKm": 21.0975,
+      "seconds": 5687
+    },
+    "second": {
+      "distanceKm": 10,
+      "seconds": 2625
+    },
+    "weeklyKm": 72.42048,
+    "publishedOneSeconds": 12464.429626464844,
+    "publishedTwoSeconds": 12543.389282226562
+  }
+]
