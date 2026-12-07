@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { METHODS } from '../lib/training/methods.js';
 import { getVolumeReference } from '../lib/training/volume.js';
 import { createPreparation } from '../lib/training/preparation.js';
-import { createPlan } from '../lib/training/planner.js';
+import { createPlan, isQualitySession } from '../lib/training/planner.js';
 
 test('automatic volume profiles run for every method, distance and five/six-day choice', () => {
   for (const method of METHODS) for (const distanceKm of [5, 10, 21.0975, 42.195]) for (const daysPerWeek of [5, 6]) {
@@ -13,7 +13,7 @@ test('automatic volume profiles run for every method, distance and five/six-day 
     const plan = createPreparation({ methodId: method.id, distanceKm, goalSeconds: distanceKm * 300, weeklyKm: volume.weeklyKm, daysPerWeek });
     for (const week of plan.weeks) {
       assert.equal(week.days.filter(day => day.distanceKm > 0).length, daysPerWeek);
-      assert.ok(week.days[0].repetitions && week.days[3].repetitions);
+      assert.ok(isQualitySession(week.days[0]) && isQualitySession(week.days[3]));
       assert.equal(week.days[1].type, 'medium');
       assert.equal(week.days[4].type, 'medium');
       assert.equal(week.days[2].type, daysPerWeek === 6 ? 'easy' : 'rest');
@@ -41,7 +41,7 @@ test('six days redistribute weekly volume while preserving quality at moderate l
 test('volume provenance distinguishes published values from app adaptations', () => {
   assert.equal(getVolumeReference('pfitzinger', 21.0975).weeklyKm, 48);
   assert.equal(getVolumeReference('pfitzinger', 42.195).attribution, 'published');
-  for (const method of METHODS.filter(method => method.id !== 'pfitzinger')) assert.equal(getVolumeReference(method.id, 21.0975).attribution, 'adapted');
+  for (const method of METHODS.filter(method => !['pfitzinger', 'hansons'].includes(method.id))) assert.equal(getVolumeReference(method.id, 21.0975).attribution, 'adapted');
   assert.notEqual(getVolumeReference('daniels', 5).weeklyKm, getVolumeReference('daniels', 42.195).weeklyKm);
   assert.throws(() => getVolumeReference('daniels', 123));
 });

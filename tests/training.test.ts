@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createPlan, parsePlanInput } from '../lib/training/planner.js';
+import { createPlan, parsePlanInput, isQualitySession } from '../lib/training/planner.js';
 import { calculatePaces, midPace } from '../lib/training/pacing.js';
 import { METHODS } from '../lib/training/methods.js';
 import { formatClock, formatPace } from '../lib/training/format.js';
@@ -57,12 +57,11 @@ test('FIRST keeps its published per-mile pace conversions in the five-day adapta
   assert.equal(plan.weeks[0].days.filter(day => day.type === 'medium').length, 2);
 });
 
-test('Hansons adapts to five days while retaining a distinct second-block strength pace', () => {
+test('Hansons does not invent early HMP-minus-10 work in the half-marathon plan', () => {
   const plan = createPlan({ ...base, methodId: 'hansons', daysPerWeek: 5, blockOffset: 1 });
   assert.equal(plan.weeks[0].days.filter(day => day.distanceKm > 0).length, 5);
-  assert.equal(plan.weeks[0].days[2].type, 'rest');
   const series = plan.weeks[0].days.find(day => day.repetitions)!;
-  close(series.paceRange!.fast, plan.paces.race.fast - 10 / 1.609344);
+  assert.deepEqual(series.paceRange, plan.paces.interval);
 });
 
 test('seven choices produce distinct week structures rather than renamed copies', () => {
@@ -98,12 +97,12 @@ test('unallocatable volume cannot create multi-hour tempo runs or hundred-kilome
   assert.throws(() => createPlan({ ...base, methodId: 'first', daysPerWeek: 5, weeklyKm: 250 }), /sesiones demasiado largas/);
 });
 
-test('every method respects the requested weekdays and both quality sessions use explicit repetitions', () => {
+test('every method respects the requested weekdays and both quality sessions retain explicit work', () => {
   for (const method of METHODS) for (const startDate of ['2026-12-07', '2026-12-09']) {
     const plan = createPlan({ ...base, methodId: method.id, startDate });
     for (const week of plan.weeks) for (const day of week.days) {
       const weekday = new Date(`${day.date}T12:00:00Z`).getUTCDay();
-      if (weekday === 1 || weekday === 4) assert.ok(day.repetitions, `${method.id}: ${day.date} must have repetitions`);
+      if (weekday === 1 || weekday === 4) assert.ok(isQualitySession(day), `${method.id}: ${day.date} must have quality work`);
       else if (weekday === 2 || weekday === 5) assert.equal(day.type, 'medium');
       else if (weekday === 6) assert.equal(day.type, 'long');
       else assert.equal(day.type, 'rest');

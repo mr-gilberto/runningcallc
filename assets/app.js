@@ -21,7 +21,7 @@ let calculator;
 let preparation;
 let goalError = '';
 let planError = '';
-const predictor = connectPredictor(document.getElementById('tool-panel-predictor'));
+connectPredictor(document.getElementById('tool-panel-predictor'));
 connectWorkspace(document.querySelector('.ritmo-app'));
 
 document.getElementById('method-options').insertAdjacentHTML('beforeend', METHODS.map(method => `<label class="method-option"><input type="radio" name="methodId" value="${method.id}"><span class="method-name">${method.name}</span><span class="method-short">${method.summary}</span></label>`).join(''));
@@ -45,7 +45,7 @@ controls.addEventListener('input', event => {
   if (!Object.hasOwn(preferences, field.name)) return;
   if (field.name === 'volumeMode' && field.value === 'manual' && !preferences.weeklyKm.trim()) preferences.weeklyKm = controls.querySelector('[name=weeklyKm]').value;
   preferences[field.name] = ['hours', 'minutes', 'seconds'].includes(field.name) && field.value === '' ? '0' : field.value;
-  if (field.name === 'distance') syncWeeks();
+  if (field.name === 'distance' || field.name === 'methodId') syncWeeks();
   recalculate();
 });
 controls.addEventListener('focusout', event => {
@@ -78,7 +78,7 @@ function syncInputs() {
   syncWeeks();
 }
 function syncWeeks() {
-  const recommended = recommendedPreparationWeeks(Number(preferences.distance));
+  const recommended = recommendedPreparationWeeks(Number(preferences.distance), preferences.methodId);
   controls.querySelector('[name="weeks"]').value = preferences.weeks ?? recommended;
   document.getElementById('weeks-help').textContent = `Referencia: ${recommended} semanas para quien ya entrena. Puedes cambiarla.`;
 }
@@ -116,7 +116,6 @@ function recalculate() {
     goalTarget = target;
   } catch { /* Invalid goals never block the independent 10K predictor. */ }
   document.getElementById('goal-equivalents').innerHTML = renderGoalEquivalents(goalTarget);
-  predictor.setGoal(goalTarget);
   const description = document.getElementById('method-description');
   if (description.dataset.method !== `${method.id}-${preferences.daysPerWeek}`) {
     description.innerHTML = renderMethodExplanation(method, Number(preferences.daysPerWeek));

@@ -17,18 +17,18 @@ Edita `index.html`, `assets/` o `lib/training/*.js` y sube los cambios. El naveg
 - Los asteriscos explican cada tipo de serie. Cuando conviene acortar un tramo, la tabla propone una distancia y su tiempo al mismo ritmo.
 - La referencia calculada destaca el centro del rango original; no se presenta como un ritmo ideal del entrenador.
 - Mi plan tiene pestañas Semana 1…X. Solo muestra la semana elegida, sin fechas actuales.
-- Referencias editables para alguien que ya entrena: 8 semanas para 5K/10K, 12 para medio y 18 para maratón. Rango permitido: 4–24 semanas.
-- Cinco o seis días: lunes/jueves series, martes/viernes medio y sábado largo. Con cinco días descansas miércoles/domingo; con seis, el miércoles es suave y descansas domingo. El último sábado es la carrera.
+- Duración editable según método y distancia. Cuando la fuente permite verificarla se usa esa referencia; por ejemplo, Hansons medio: 18 semanas; Pfitzinger medio: 11. Los demás casos mantienen valores generales de la app. Rango permitido: 4–24 semanas.
+- Cinco o seis días: lunes/jueves trabajo de calidad (series o tempo), martes/viernes medio y sábado largo. Con cinco días descansas miércoles/domingo; con seis, el miércoles es suave y descansas domingo. El último sábado es la carrera.
 - Calentamiento, repeticiones, recuperaciones, enfriamiento y total siempre visibles.
 - Marca reciente opcional para separar condición actual del objetivo.
-- «Predecir marcas» tiene sus propios datos: tu mejor 10K y el modelo Daniels/Gilbert o Riegel 1.06. Compara 5K, 10K, medio y maratón con las equivalencias de tu objetivo, sin cambiar los ritmos ni el plan.
+- «Predecir marcas» tiene sus propios datos: tu mejor 10K. Compara al momento Daniels/Gilbert y Riegel 1.06 para 5K, 10K, medio y maratón. No usa información del objetivo ni del entrenamiento.
 - «Mi objetivo» muestra la marca equivalente más cercana con ambos modelos. El asterisco aclara que orienta, no impone un requisito ni garantiza el resultado.
 - «Cómo leer tu entrenamiento» explica ritmo/km, repetición, recuperación, referencia calculada y descarga.
 - Preferencias y pestañas guardadas, con historial local de hasta 20 ajustes recuperables; sin cuenta, base de datos ni llamadas a una API.
 
 Daniels, Higdon, Hansons, Pfitzinger, McMillan, Tinman y FIRST cambian las reglas y estructura. Todos son adaptaciones propias al calendario solicitado de cinco o seis días. No reproducen planes oficiales ni garantizan alcanzar el objetivo.
 
-El volumen semanal se selecciona automáticamente por método y distancia. La interfaz indica si procede de una referencia publicada o de un perfil intermedio adaptado por esta app. Pfitzinger usa los 48 km iniciales publicados para su nivel 2 en medio maratón y maratón. Los demás valores automáticos son adaptaciones explícitas, no prescripciones oficiales universales. Puedes personalizar el volumen si lo prefieres.
+El volumen semanal se selecciona automáticamente por método y distancia. La interfaz indica si procede de una referencia publicada o de un perfil intermedio adaptado por esta app. Pfitzinger usa los 48 km iniciales publicados para su nivel 2 en medio maratón y maratón. Hansons usa referencias de sus PDFs Advanced; Higdon 10K, el centro de su rango de entrada. Sin una cifra aplicable verificada se usa una base general por distancia, identificada como propia de la app. No se inventan kilometrajes distintos para cada nombre de entrenador. Puedes personalizar el volumen si lo prefieres.
 
 El almacenamiento local conserva ajustes e historial al cerrar y abrir la página. No usa cookies ni envía estos registros al servidor. Los cambios rápidos de una barra se agrupan en un registro cuando dejas de moverla.
 
@@ -68,3 +68,5 @@ npm run typecheck
 El scaffold histórico de Sites permanece para compatibilidad. Su publicación estática usa `node scripts/package-static.mjs`: solo copia archivos a `dist`, sin compilación. GitHub Pages sirve los originales y no necesita esa copia. Los adaptadores históricos de `app/api/` se conservan como ejemplos comprobados; no son endpoints activos en la versión estática.
 
 Consulta [ARCHITECTURE.md](ARCHITECTURE.md), [SOURCES.md](SOURCES.md) y [VERIFICATION.md](VERIFICATION.md). La fuente MIT reutilizada de `vdot-runner`, su procedencia y licencia completa están en `lib/training/vendor/`.
+
+La revisión de autores y sus límites está en [AUTHOR-AUDIT.md](AUTHOR-AUDIT.md). El plan muestra «Reglas verificadas» y «Qué cambia aquí», con enlace directo a la fuente original. Mantiene tus días solicitados y declara las adaptaciones; no se presenta como copia exacta de un programa oficial.

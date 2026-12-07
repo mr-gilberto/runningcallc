@@ -18,7 +18,7 @@ For half-marathon 1:29:00, the full easy range remains 4:59–5:30/km, a differe
 
 ## Requested weekly schedule
 
-The default five-day option uses the athlete's calendar: Monday and Thursday repetitions, Tuesday and Friday medium running, Saturday long running, Wednesday and Sunday rest. The selected method changes pace rules, repetition length, recovery and workload allocation. This is an adaptation; it is not the original three-run FIRST or six-run Hansons schedule. Inputs that cannot fit two quality sessions within the block limits are rejected explicitly.
+The default five-day option uses the athlete's calendar: Monday and Thursday quality work, Tuesday and Friday medium running, Saturday long running, Wednesday and Sunday rest. The selected method changes pace rules, repetition length, recovery and workload allocation. This is an adaptation; it is not the original three-run FIRST or six-run Hansons schedule. Inputs that cannot fit two quality sessions within the block limits are rejected explicitly.
 
 ## Buildless page and relative preparation
 
@@ -58,13 +58,13 @@ The interface replaces the vague duration warning with a concrete shorter altern
 | Clear distinction between calculated reference and ideal | Same midpoint mathematics retained; browser text explicitly says it is not an author-prescribed ideal | Passed |
 | Mobile usability | Browser at 320 pixels: no page overflow, readable history and restore controls, 44-pixel sliders | Passed |
 
-The automatic volume is not universally an official coach prescription. Pfitzinger half/marathon profiles use the published level 2 lower bound. Other authors' values are explicitly labelled original intermediate adaptations, because a single mileage number cannot be inferred from their general principles. The same distinction appears next to the automatic field, with its source. Six days redistribute 8% of the original endurance allocation rather than adding weekly kilometres or quality work.
+The automatic volume is not universally an official coach prescription. Pfitzinger half/marathon profiles use the published level 2 lower bound. Hansons and Higdon 10K now also use explicit published references. All unverified method-specific numbers were removed in favour of a neutral app baseline, labelled as such. The same distinction appears next to the automatic field, with its source. Six days redistribute 8% of the original endurance allocation rather than adding weekly kilometres or quality work.
 
 Storage uses localStorage, not cookies. Last values save immediately; a valid changed configuration is added to history after 700 ms without changes or on page exit. Selected tabs and week persist separately. Records stay in that browser and site origin. No training-log or cross-device account sync is implied. Manual kilometre values are retained when switching back to automatic volume and can be recovered by selecting manual mode again.
 
 ## Independent predictor and goal benchmarks
 
-The predictor has its own top-level tab, best-10K fields, model selector and localStorage key. Browser QA confirmed a 45-minute 10K changes only its prediction column while the 50-minute goal, selected Pfitzinger method and selected plan week remain unchanged. Changing models updates both comparison columns. An invalid zero-time goal leaves valid 10K predictions usable. Invalid 60-minute input shows an explicit field error. Example input restores a valid 50:00 result. Reload preserves the best 10K, selected model and active tool.
+The predictor has its own top-level tab, best-10K fields and localStorage key. The initial goal-comparison column was removed at the athlete's request. Both remaining columns predict from that same 10K using Daniels/Gilbert and Riegel; neither reads the goal, coach or plan. Invalid input reports an explicit field error. Empty hours/seconds normalize to 0 and save on blur. Reload preserves the 10K and active tool.
 
 Goal benchmarks were checked for 10K 50:00 (5K 24:06 Daniels/Gilbert; 23:59 Riegel) and marathon 3:00:00 (half 1:26:16 and 1:26:20). These are equivalences, not prerequisites. The predictor table shows all four distances, total finish time and pace/km. Numerical tests cover the disclosed Riegel exponent, the published V.O2 example, same-distance identity, unrounded round trips, invalid input, and unchanged training results.
 
@@ -72,4 +72,12 @@ The frontend presentation was split by screen, retaining native browser ES modul
 
 UI work preserved existing green tokens, native controls, live updates and numbered weeks. Added visible equivalence notes, model-specific primary links and a training glossary. Mobbin redesign/search skills were read and invoked, but the connector refused access because a paid plan is required. No Mobbin references or claims about other products were fabricated; the final layout is our own design judgement for the requested tasks.
 
-Current verification: 49 automated tests, type checking, native JavaScript syntax checks and the browser checks above.
+Current verification: 56 automated tests, type checking, native JavaScript syntax checks and the browser checks above.
+
+## Bug and author audit follow-up
+
+Fixed the mixed-session total label: work pace is now explicitly named «Ritmo de los tramos» or «Ritmo de trabajo», rather than appearing to be the average of warm-up, recoveries and work. Fixed zero-field persistence in predictor. Removed the training-goal column from predictor. Author regression tests independently check Higdon per-mile conversion and 400-metre work, Hansons half/marathon phase distinctions, McMillan endurance paces, continuous FIRST/Hansons tempo, published duration defaults and calculator-table alignment with actual short work (including Pfitzinger activation).
+
+A separate reviewer swept 2,800 method/distance/pace/volume/day inputs after the core fixes: 1,129 valid plans and 1,671 explicit expected rejections; no negative distances, invalid durations or exceeded work limits. All 56 default profiles (7 methods × 4 distances × 2 day choices) remained usable. This is structural and numerical validation, not a claim that seven proprietary calculators agree or that complete official schedules are reproduced. The athlete explicitly chose the fixed 5/6-day adaptation.
+
+Final native-browser checks used a separate localhost origin to preserve the athlete's saved inputs. Confirmed the two predictor columns, 50→45-minute live updates, hours cleared→blur→0→reload, unchanged training goal, Hansons 18-week default and continuous Thursday tempo, Higdon 32.2-km reference with 400-metre work, six run days and Wednesday recovery, Pfitzinger 11-week half default, visible source/adaptation panel and explicit work-pace labels. Both predictor and plan stayed within a 320-pixel viewport. No console errors were captured.

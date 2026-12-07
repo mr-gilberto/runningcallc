@@ -5,13 +5,13 @@ import { formatClock } from '../lib/training/format.js';
 import { renderPredictionModel, renderPredictionTable } from './prediction-view.js';
 
 const KEY = 'ritmo.predictor.v1';
-const defaults = { hours: '0', minutes: '', seconds: '0', modelId: 'daniels' };
+const defaults = { hours: '0', minutes: '', seconds: '0' };
 
 export function readPredictorState(raw) {
   const state = { ...defaults };
   if (!raw || typeof raw !== 'object') return state;
   for (const key of ['hours', 'minutes', 'seconds']) if (typeof raw[key] === 'string' && raw[key].length < 10) state[key] = raw[key];
-  if (PREDICTION_MODELS.some(model => model.id === raw.modelId)) state.modelId = raw.modelId;
+  for (const key of ['hours', 'seconds']) if (!state[key].trim()) state[key] = '0';
   return state;
 }
 
@@ -19,13 +19,12 @@ export function connectPredictor(root) {
   let state;
   try { state = readPredictorState(JSON.parse(localStorage.getItem(KEY) ?? '{}')); }
   catch { state = { ...defaults }; }
-  let target = null;
   const form = root.querySelector('form');
   const slider = root.querySelector('[name=predictionSlider]');
   const bounds = goalTimeBounds(10);
   slider.min = bounds.minSeconds;
   slider.max = bounds.maxSeconds;
-  root.querySelector('[name=modelId]').innerHTML = PREDICTION_MODELS.map(model => `<option value="${model.id}">${model.name}</option>`).join('');
+  root.querySelector('#prediction-model-help').innerHTML = PREDICTION_MODELS.map(model => `<h4>${model.name}</h4>${renderPredictionModel(model)}`).join('');
   syncInputs();
   update();
   form.addEventListener('submit', event => event.preventDefault());
@@ -41,6 +40,7 @@ export function connectPredictor(root) {
     if (['hours', 'seconds'].includes(event.target.name) && !event.target.value) {
       state[event.target.name] = '0';
       event.target.value = '0';
+      update();
     }
   });
   form.addEventListener('click', event => {
@@ -58,7 +58,7 @@ export function connectPredictor(root) {
     if (state.minutes.trim() || Number(state.hours) || Number(state.seconds)) {
       try {
         const seconds = readGoalSeconds(state);
-        predictions = predictFrom10K(seconds, state.modelId);
+        predictions = Object.fromEntries(PREDICTION_MODELS.map(model => [model.id, predictFrom10K(seconds, model.id)]));
         slider.value = seconds;
         slider.setAttribute('aria-valuetext', formatClock(seconds));
       } catch (failure) { error = failure.message; }
@@ -66,12 +66,9 @@ export function connectPredictor(root) {
     root.querySelector('#prediction-error').textContent = error;
     root.querySelector('#prediction-error').hidden = !error;
     root.querySelector('#prediction-empty').hidden = Boolean(predictions || error);
-    const model = PREDICTION_MODELS.find(item => item.id === state.modelId);
-    root.querySelector('#prediction-model-help').innerHTML = renderPredictionModel(model);
-    root.querySelector('#prediction-results').innerHTML = renderPredictionTable(predictions, target, state.modelId);
-    root.querySelector('#prediction-status').textContent = predictions ? `Equivalencias actualizadas desde tu 10K en ${formatClock(predictions[1].seconds)}. Modelo ${model.name}.` : error;
+    root.querySelector('#prediction-results').innerHTML = renderPredictionTable(predictions);
+    root.querySelector('#prediction-status').textContent = predictions ? `Equivalencias actualizadas desde tu 10K en ${formatClock(predictions.daniels[1].seconds)}. Modelos Daniels/Gilbert y Riegel.` : error;
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
     catch { /* Prediction remains usable when storage is unavailable. */ }
   }
-  return { setGoal(value) { target = value; update(); } };
 }

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createPreparation } from '../lib/training/preparation.js';
+import { isQualitySession } from '../lib/training/planner.js';
 import { METHODS } from '../lib/training/methods.js';
 import type { PreparationInput } from '../lib/training/types.ts';
 
@@ -27,12 +28,12 @@ test('preparation has relative weeks, a reduced lead-in and exactly one race at 
   }
 });
 
-test('every approach retains five days and two explicit series across the complete preparation', () => {
+test('every approach retains five days and two explicit quality sessions across the complete preparation', () => {
   for (const method of METHODS) for (const weeks of [4, 12, 24]) {
     const plan = createPreparation({ ...base, methodId: method.id, weeks });
     for (const week of plan.weeks) {
       assert.equal(week.days.filter(day => day.distanceKm > 0).length, 5);
-      for (const day of [0, 3]) assert.ok(week.days[day].repetitions, `${method.id} week ${week.number}`);
+      for (const day of [0, 3]) assert.ok(isQualitySession(week.days[day]), `${method.id} week ${week.number}`);
       for (const day of [1, 4]) assert.equal(week.days[day].type, 'medium');
       for (const day of [2, 6]) assert.equal(week.days[day].type, 'rest');
       assert.equal(week.days[5].type, week.number === weeks ? 'race' : 'long');

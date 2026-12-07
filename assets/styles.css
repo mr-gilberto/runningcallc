@@ -430,3 +430,11 @@ fieldset { margin-inline: 0; }
 .session-race h4 { color: var(--green); }
 #sources > p { margin-top: 13px; font-size: .875rem; }
 @media (max-width: 700px) { .week-header > div:first-child { display: grid; gap: 2px; } }
+
+.method-evidence { margin-top: 18px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--green-soft); font-size: .875rem; color: var(--ink-soft); }
+.method-evidence h3 { font-size: .9375rem; color: var(--ink); }
+.method-evidence p { margin-top: 10px; }
+.method-evidence strong { color: var(--ink); }
+.method-evidence a { display: inline-block; margin-top: 12px; color: var(--green); text-underline-offset: 3px; }
+.prediction-model-heading { margin-top: 22px; }
+#prediction-model-help h4 { font-size: .875rem; color: var(--ink); margin: 16px 0 5px; }

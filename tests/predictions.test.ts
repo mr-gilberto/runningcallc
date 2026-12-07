@@ -54,6 +54,6 @@ test('invalid performances and unsupported models fail explicitly', () => {
 });
 
 test('predictor preferences stay limited to its own fields and do not inherit a training goal', () => {
-  assert.deepEqual(readPredictorState({ distance: '42.195', methodId: 'hansons', modelId: 'unknown', minutes: '50' }), { hours: '0', minutes: '50', seconds: '0', modelId: 'daniels' });
-  assert.deepEqual(readPredictorState(null), { hours: '0', minutes: '', seconds: '0', modelId: 'daniels' });
+  assert.deepEqual(readPredictorState({ distance: '42.195', methodId: 'hansons', modelId: 'unknown', minutes: '50' }), { hours: '0', minutes: '50', seconds: '0' });
+  assert.deepEqual(readPredictorState(null), { hours: '0', minutes: '', seconds: '0' });
 });
