@@ -16,6 +16,7 @@ Ritmo is a buildless browser application. GitHub Pages serves `index.html`, `ass
 - `lib/training/pacing.js`: fitness estimates, pace ranges and method-specific unit conversions.
 - `lib/training/pace-guide.js`: short/long repetition tables and work-duration notes.
 - `lib/training/methods.js`: method metadata and primary sources.
+- Each method's `rationale` distinguishes author priorities, the pace rules actually implemented, intended runner profile and a reason to choose it. The selected method shows all four explanations and a primary-source link. Explanations update on method changes, not on every slider movement.
 - `lib/training/planner.js`: shared workout construction, duration/quality limits and the compatible dated four-week engine.
 - `lib/training/preparation.js`: complete race-relative timeline, adjustable length, workload progression, recovery, taper and final race.
 - `lib/training/format.js`: output formatting only.

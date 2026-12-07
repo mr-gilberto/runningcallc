@@ -33,3 +33,7 @@ Domain tests cover 8/12/18-week defaults, custom 4–24-week lengths, every meth
 ## Goal adjustment controls
 
 Time and pace/km now have native sliders, keyboard support and −/+ buttons. Time buttons change one minute; pace buttons change five seconds/km. Empty hour/minute/second parts count as zero, and empty fields display 0 after blur. A 10K in 50 minutes remains valid when hours are cleared. Browser checks verified changes in both directions, exact half-marathon distance conversion, plan updates and preference persistence. The 320-pixel layout has no page overflow; sliders have a 44-pixel interaction height. Focused sliders also accept wheel changes without intercepting page scrolling elsewhere. Automated regression checks cover empty input, hour/minute carry, pace units, finish-time rounding and the existing calculation limits at both slider endpoints.
+
+## Method explanations
+
+Each of the seven methods now displays author priorities, the actual pace-estimation approach used here, runner profile and a reason to choose it. All have a primary-source link. Browser checks confirmed all four sections for every method, correct switching without goal errors, and no page overflow at 320 pixels. The descriptions distinguish published author principles from our own calculator estimates and calendar adaptations. Changing time or pace does not replace the explanation or repeatedly announce its full text.

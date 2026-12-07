@@ -8,6 +8,7 @@ export interface TrainingMethod {
   author: string;
   summary: string;
   characteristic: string;
+  rationale: { basis: string; paces: string; audience: string; chooseWhen: string };
   minDays: number;
   maxDays: number;
   defaultDays: number;

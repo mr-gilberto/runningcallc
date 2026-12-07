@@ -11,6 +11,7 @@ Edita `index.html`, `assets/` o `lib/training/*.js` y sube los cambios. El naveg
 ## Uso
 
 - Cambia distancia, tiempo o uno de siete métodos y consulta los ritmos al momento.
+- Cada método explica su base, cómo se estiman aquí los ritmos, para quién está pensado y por qué elegirlo, con enlace a la fuente del autor.
 - Ajusta tiempo y ritmo/km con barras, teclado o botones −/+. Ambos controles permanecen sincronizados; las horas vacías cuentan como 0.
 - Rodajes, series cortas de 200/300/400/500/600 m y largas de 600/800/1000/1200/1600/2000 m tienen pestañas propias.
 - El ritmo guía destaca una referencia dentro del rango original; no se presenta como un único ritmo ideal.

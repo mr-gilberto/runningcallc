@@ -12,6 +12,11 @@ const step = (label, content, hint = '', className = '') => `<div class="${class
 export const renderNotes = alerts => alerts.length ? `<div class="plan-notes"><div>${alerts.map(alert => `<p>${escapeHtml(alert)}</p>`).join('')}</div></div>` : '';
 export const renderError = (title, error) => `<section class="input-error" role="alert"><div><h2>${title}</h2><p>${escapeHtml(error)}</p></div></section>`;
 
+export function renderMethodExplanation(method) {
+  const labels = [['basis', 'En qué se basa'], ['paces', 'Cómo salen tus ritmos'], ['audience', 'Para quién'], ['chooseWhen', 'Por qué elegirlo']];
+  return `<strong>${escapeHtml(method.author)}</strong><dl class="method-rationale">${labels.map(([key, label]) => `<div><dt>${label}</dt><dd>${escapeHtml(method.rationale[key])}</dd></div>`).join('')}</dl><p class="method-basis-note">Con una marca reciente calculamos según ese rendimiento. Sin ella, los ritmos son una proyección de tu meta.</p><a class="method-source" href="${escapeHtml(method.sources[0].url)}" target="_blank" rel="noreferrer">Ver fuente del autor</a><small>Adaptación propia a tus 5 días. No es un plan oficial.</small>`;
+}
+
 export function renderPaces(calculator, selected) {
   let content;
   if (selected === 'runs') content = `<div class="pace-grid">${calculator.examples.filter(example => example.unit === 'en total').map(example => `<article class="pace-item guide-card"><h3 class="pace-item-name">${example.label}</h3><span class="guide-label">Ritmo guía</span><strong class="guide-value">${formatPace(example.referencePace)}</strong><span class="pace-range">Rango ${formatPaceRange(example.pace)}</span><span class="pace-example">${example.example}<strong>≈ ${formatDuration(example.referenceTime)}</strong></span></article>`).join('')}</div>`;

@@ -5,7 +5,7 @@ import { formatPace } from '../lib/training/format.js';
 import { loadPreferences, savePreferences } from './preferences.js';
 import { connectTabs, tabButton } from './tabs.js';
 import { connectGoalControls, goalTimeFields, readGoalSeconds } from './goal-controls.js';
-import { escapeHtml, renderError, renderPaces, renderPreparation } from './views.js';
+import { escapeHtml, renderError, renderMethodExplanation, renderPaces, renderPreparation } from './views.js';
 
 const preferences = loadPreferences();
 const navigation = { main: 'paces', pace: 'runs', week: '1' };
@@ -86,7 +86,11 @@ function recalculate() {
     } catch (error) { planError = error.message; }
   } catch (error) { goalError = error.message; }
   goalControls.sync();
-  document.getElementById('method-description').innerHTML = `<strong>${method.author}</strong><p>${method.characteristic}</p><small>Adaptación a tu calendario de 5 días.</small>`;
+  const description = document.getElementById('method-description');
+  if (description.dataset.method !== method.id) {
+    description.innerHTML = renderMethodExplanation(method);
+    description.dataset.method = method.id;
+  }
   for (const label of controls.querySelectorAll('.method-option')) label.classList.toggle('selected', label.querySelector('input').checked);
   document.getElementById('clear-fitness').hidden = !preferences.fitnessMinutes;
   document.getElementById('sources').innerHTML = `<p>Esta preparación propia adapta principios de ${method.author}. No es un plan oficial ni una reproducción de sus tablas.</p><ul>${method.sources.map(source => `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${source.title}</a></li>`).join('')}</ul>`;
