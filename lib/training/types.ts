@@ -1,6 +1,6 @@
 export type MethodId = 'daniels' | 'higdon' | 'hansons' | 'pfitzinger' | '8020' | 'first';
 export type PaceKind = 'easy' | 'recovery' | 'medium' | 'long' | 'threshold' | 'interval' | 'repetition' | 'race';
-export type SessionType = 'easy' | 'medium' | 'long' | 'intervals' | 'tempo' | 'rest' | 'cross';
+export type SessionType = 'easy' | 'medium' | 'long' | 'intervals' | 'tempo' | 'rest' | 'cross' | 'race';
 export interface PaceRange { fast: number; slow: number }
 export interface TrainingMethod {
   id: MethodId;
@@ -13,15 +13,17 @@ export interface TrainingMethod {
   defaultDays: number;
   sources: { title: string; url: string }[];
 }
-export interface PlanInput {
+export interface PaceCalculatorInput {
   distanceKm: number;
   goalSeconds: number;
   methodId: MethodId;
+  fitness?: { distanceKm: number; seconds: number };
+}
+export interface PlanInput extends PaceCalculatorInput {
   startDate: string;
   weeklyKm: number;
   daysPerWeek: number;
   blockOffset?: number;
-  fitness?: { distanceKm: number; seconds: number };
 }
 export interface Segment {
   kind: 'warmup' | 'run' | 'recover' | 'cooldown' | 'cross';
@@ -29,6 +31,7 @@ export interface Segment {
   durationSeconds: number;
   distanceKm: number;
   pace?: PaceRange;
+  referencePace?: number;
 }
 export interface TrainingSession {
   id: string;
@@ -40,10 +43,12 @@ export interface TrainingSession {
   durationSeconds: number;
   durationRange: { min: number; max: number };
   paceRange?: PaceRange;
+  referencePace?: number;
   repetitions?: {
     count: number;
     distanceMeters: number;
     workSeconds: PaceRange;
+    referenceWorkSeconds: number;
     recoverySeconds: number;
   };
   segments: Segment[];
@@ -64,16 +69,54 @@ export interface PaceExample {
   example: string;
   time: PaceRange;
   unit: 'por tramo' | 'en total';
+  referencePace: number;
+  referenceTime: number;
 }
-export interface PlanResult {
+export interface SeriesReference {
+  distanceMeters: number;
+  pace: PaceRange;
+  referencePace: number;
+  seconds: PaceRange;
+  referenceSeconds: number;
+  withinDuration: boolean;
+  durationNote: string | null;
+}
+export interface SeriesCatalogue {
+  short: SeriesReference[];
+  long: { distanceMeters: number; fast: SeriesReference; controlled: SeriesReference }[];
+}
+export interface PaceCalculatorResult {
   method: TrainingMethod;
   paceBasis: 'goal' | 'recent';
   target: { distanceKm: number; seconds: number; pace: number };
   vdot: number;
   paces: Record<PaceKind, PaceRange>;
-  weeks: PlanWeek[];
   examples: PaceExample[];
+  series: SeriesCatalogue;
+  alerts: string[];
+}
+export interface PlanResult extends PaceCalculatorResult {
+  weeks: PlanWeek[];
   totalKm: number;
   totalSeconds: number;
-  alerts: string[];
+}
+export interface PreparationInput extends PaceCalculatorInput {
+  weeklyKm: number;
+  daysPerWeek: number;
+  weeks?: number;
+}
+export type PreparationPhase = 'build' | 'recovery' | 'taper' | 'race';
+export interface PreparationSession extends Omit<TrainingSession, 'date'> {
+  weekday: number;
+}
+export interface PreparationWeek extends Omit<PlanWeek, 'startDate' | 'endDate' | 'days'> {
+  weeksToRace: number;
+  phase: PreparationPhase;
+  days: PreparationSession[];
+}
+export interface PreparationResult extends PaceCalculatorResult {
+  recommendedWeeks: number;
+  weeks: PreparationWeek[];
+  totalKm: number;
+  totalSeconds: number;
 }

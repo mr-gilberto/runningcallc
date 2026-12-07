@@ -1,0 +1,90 @@
+import { METHODS, getMethod } from '../lib/training/methods.js';
+import { createCalculator } from '../lib/training/calculator.js';
+import { createPreparation, recommendedPreparationWeeks } from '../lib/training/preparation.js';
+import { formatClock, formatPace } from '../lib/training/format.js';
+import { loadPreferences, savePreferences } from './preferences.js';
+import { connectTabs, tabButton } from './tabs.js';
+import { escapeHtml, renderError, renderPaces, renderPreparation } from './views.js';
+
+const preferences = loadPreferences();
+const navigation = { main: 'paces', pace: 'runs', week: '1' };
+const results = document.getElementById('results');
+const controls = document.querySelector('.controls-column');
+let calculator;
+let preparation;
+let goalError = '';
+let planError = '';
+
+document.getElementById('method-options').insertAdjacentHTML('beforeend', METHODS.map(method => `<label class="method-option"><input type="radio" name="methodId" value="${method.id}"><span class="method-name">${method.name}</span><span class="method-short">${method.summary}</span></label>`).join(''));
+syncInputs();
+recalculate();
+
+controls.addEventListener('input', event => {
+  const field = event.target;
+  if (!Object.hasOwn(preferences, field.name)) return;
+  preferences[field.name] = field.value;
+  if (field.name === 'distance') syncWeeks();
+  recalculate();
+});
+controls.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.preset) {
+    Object.assign(preferences, button.dataset.preset === 'half' ? { distance: '21.0975', hours: '1', minutes: '29', seconds: '00' } : { distance: '10', hours: '0', minutes: '50', seconds: '00' });
+    preferences.weeks = null;
+  } else if (button.id === 'recommended-weeks') preferences.weeks = null;
+  else if (button.id === 'clear-fitness') preferences.fitnessMinutes = '';
+  else return;
+  syncInputs();
+  recalculate();
+});
+connectTabs(results, (group, value) => { navigation[group] = value; renderResults(); });
+
+function readNumber(value, label, min, max, integer = true) {
+  const number = Number(value);
+  if (value === null || !String(value).trim() || !Number.isFinite(number) || number < min || number > max || integer && !Number.isInteger(number)) throw new Error(`${label}: introduce un valor entre ${min} y ${max}.`);
+  return number;
+}
+function syncInputs() {
+  for (const field of controls.querySelectorAll('input[name], select[name]')) {
+    if (field.type === 'radio') field.checked = field.value === preferences[field.name];
+    else if (field.name !== 'weeks') field.value = preferences[field.name];
+  }
+  syncWeeks();
+}
+function syncWeeks() {
+  const recommended = recommendedPreparationWeeks(Number(preferences.distance));
+  controls.querySelector('[name="weeks"]').value = preferences.weeks ?? recommended;
+  document.getElementById('weeks-help').textContent = `Referencia: ${recommended} semanas para quien ya entrena. Puedes cambiarla.`;
+}
+function recalculate() {
+  calculator = null;
+  preparation = null;
+  goalError = '';
+  planError = '';
+  const method = getMethod(preferences.methodId);
+  try {
+    const input = {
+      distanceKm: Number(preferences.distance), methodId: preferences.methodId,
+      goalSeconds: readNumber(preferences.hours, 'Horas', 0, 23) * 3600 + readNumber(preferences.minutes, 'Minutos', 0, 59) * 60 + readNumber(preferences.seconds, 'Segundos', 0, 59),
+    };
+    if (preferences.fitnessMinutes.trim()) input.fitness = { distanceKm: Number(preferences.fitnessDistance), seconds: readNumber(preferences.fitnessMinutes, 'Minutos de tu marca', 0, 1440) * 60 + readNumber(preferences.fitnessSeconds, 'Segundos de tu marca', 0, 59) };
+    calculator = createCalculator(input);
+    try {
+      preparation = createPreparation({ ...input, weeklyKm: readNumber(preferences.weeklyKm, 'Kilómetros semanales', 8, 250, false), daysPerWeek: 5, weeks: preferences.weeks === null ? undefined : readNumber(preferences.weeks, 'Semanas de preparación', 4, 24) });
+      navigation.week = String(Math.min(Number(navigation.week), preparation.weeks.length));
+    } catch (error) { planError = error.message; }
+  } catch (error) { goalError = error.message; }
+  document.getElementById('goal-pace').innerHTML = `${calculator ? formatClock(calculator.target.pace) : '—'}<small>/km</small>`;
+  document.getElementById('method-description').innerHTML = `<strong>${method.author}</strong><p>${method.characteristic}</p><small>Adaptación a tu calendario de 5 días.</small>`;
+  for (const label of controls.querySelectorAll('.method-option')) label.classList.toggle('selected', label.querySelector('input').checked);
+  document.getElementById('clear-fitness').hidden = !preferences.fitnessMinutes;
+  document.getElementById('sources').innerHTML = `<p>Esta preparación propia adapta principios de ${method.author}. No es un plan oficial ni una reproducción de sus tablas.</p><ul>${method.sources.map(source => `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${source.title}</a></li>`).join('')}</ul>`;
+  document.getElementById('update-status').textContent = calculator ? `Ritmos actualizados. Método ${method.name}. Ritmo objetivo ${formatPace(calculator.target.pace)}.` : goalError;
+  savePreferences(preferences);
+  renderResults();
+}
+function renderResults() {
+  const body = goalError ? renderError('Falta ajustar un dato del objetivo', goalError) : navigation.main === 'paces' ? renderPaces(calculator, navigation.pace) : planError ? `${renderError('Falta ajustar un dato del plan', planError)}<p class="field-help">La calculadora sigue disponible en Ritmos.</p>` : renderPreparation(preparation, Number(navigation.week));
+  results.innerHTML = `<div class="results-tabs"><div class="primary-tabs-list" role="tablist" aria-label="Ver ritmos o plan">${tabButton('main', 'paces', 'Ritmos', navigation.main === 'paces', 'primary-tab')}${tabButton('main', 'plan', 'Mi plan', navigation.main === 'plan', 'primary-tab')}</div><div class="main-tab-panel" id="main-panel" role="tabpanel" aria-labelledby="main-tab-${navigation.main}" tabindex="0">${body}</div></div>`;
+}

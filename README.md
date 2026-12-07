@@ -1,62 +1,60 @@
 # Ritmo
 
-A running pace calculator and four-week training explorer in Spanish. Change distance, finish time or training method and see the results immediately, without a calculation button. Each session distinguishes the time for one repetition from the total session, including warm-up, active recovery and cooldown.
+Calculadora reactiva de ritmos y preparación hasta la carrera. HTML, CSS y JavaScript nativos: funciona en GitHub Pages sin instalar dependencias, compilar ni levantar un backend.
 
-## Run locally
+## GitHub Pages
 
-Requires Node.js 22.13 or later for the application; the test command uses Node's TypeScript stripping and is verified with Node.js 24.
+Publica la rama `main`, carpeta `/`, en Settings → Pages → Deploy from a branch. La página empieza en `index.html`; `.nojekyll` y las rutas relativas permiten servirla en `/runningcallc/`. No necesita GitHub Actions ni comandos de build.
 
-```sh
-npm install
-npm run dev
-```
+Edita `index.html`, `assets/` o `lib/training/*.js` y sube los cambios. El navegador carga los módulos directamente. No abras el HTML con `file://`: los módulos necesitan HTTP, como el que ofrece GitHub Pages.
 
-Open the URL printed by the development server. To select a port:
+## Uso
 
-```sh
-npm run dev -- --port 5184
-```
+- Cambia distancia, tiempo o uno de seis métodos y consulta los ritmos al momento.
+- Rodajes, series cortas de 200/300/400/500/600 m y largas de 600/800/1000/1200/1600/2000 m tienen pestañas propias.
+- El ritmo guía destaca una referencia dentro del rango original; no se presenta como un único ritmo ideal.
+- Mi plan tiene pestañas Semana 1…X. Solo muestra la semana elegida, sin fechas actuales.
+- Referencias editables para alguien que ya entrena: 8 semanas para 5K/10K, 12 para medio y 18 para maratón. Rango permitido: 4–24 semanas.
+- Lunes/jueves series; martes/viernes rodaje medio; sábado largo; miércoles/domingo descanso. El último sábado es la carrera.
+- Calentamiento, repeticiones, recuperaciones, enfriamiento y total siempre visibles.
+- Marca reciente opcional para separar condición actual del objetivo.
+- Preferencias locales; sin cuenta, base de datos, llamadas a una API ni servicios externos.
 
-## Included behaviour
+Daniels, Higdon, Hansons, Pfitzinger, 80/20 y FIRST cambian las reglas y estructura. Todos son adaptaciones propias al calendario solicitado. No reproducen planes oficiales ni garantizan alcanzar el objetivo.
 
-- 5K, 10K, half-marathon at 21.0975 km, and marathon at 42.195 km.
-- Six selectable approaches: Daniels, Higdon, Hansons, Pfitzinger, 80/20 and FIRST.
-- Actual differences in repetitions, recovery, endurance allocation and supported pace rules, within a fixed five-day calendar.
-- A four-week block and the following four-week block, with explicit dates.
-- Editable weekly distance and start date. Monday/Thursday repetitions, Tuesday/Friday medium runs, Saturday long run; Wednesday/Sunday rest.
-- Optional recent performance, kept separate from the race goal.
-- Browser-local preferences; no app account or database.
-- One deterministic domain engine shared by the browser and HTTP API.
+## Arquitectura
 
-These are original blocks inspired by the cited principles, not official author schedules. All methods are adapted to this calendar, including FIRST and Hansons. Without a recent performance, paces are projections of the goal. They are approximate model outputs rather than a measurement of current fitness. The app does not infer a race date or promise that a four-week block prepares someone for the requested finish time.
+El motor es JavaScript independiente del DOM en `lib/training/`. `assets/app.js` coordina los datos, `assets/views.js` presenta los resultados y `assets/tabs.js` controla las pestañas accesibles. No se necesita un framework ni clases adicionales para esta separación. Las declaraciones `.d.ts` y `types.ts` solo ayudan durante el desarrollo.
 
-## Server API
+## Vista local opcional
 
-`GET /api/methods` returns the six methods and their sources.
-
-`POST /api/plan` returns a structured plan. Durations are seconds, paces are seconds per kilometre and distances are kilometres, except an explicitly named `distanceMeters` repetition field.
+Con Python, sin instalar nada del proyecto:
 
 ```sh
-curl http://localhost:5184/api/plan \
-  -H 'Content-Type: application/json' \
-  -d '{"distanceKm":21.0975,"goalSeconds":5340,"methodId":"daniels","startDate":"2026-12-07","weeklyKm":35,"daysPerWeek":5,"blockOffset":0}'
+python3 -m http.server 5173 --bind 127.0.0.1
 ```
 
-To base training on a recent race, add `"fitness":{"distanceKm":10,"seconds":3000}`. The original goal remains in `target`; training paces use the recent performance.
+O con Node, sin npm install:
 
-## Checks and production
+```sh
+node scripts/serve-static.mjs --port 5173
+```
+
+Para comprobar el subdirectorio de GitHub Pages:
+
+```sh
+node scripts/serve-static.mjs --port 5173 --base /runningcallc/
+```
+
+## Pruebas opcionales de desarrollo
+
+La publicación no ejecuta estas herramientas. Con Node 24 y las dependencias de desarrollo disponibles:
 
 ```sh
 npm test
 npm run typecheck
-npm run build
-npm start
 ```
 
-Tests cover race-distance and pace units, time per repetition, recovery counts, total durations, method differences, FIRST's per-mile conversions, Daniels' quality caps, the 80/20 time budget, date transitions, invalid inputs and parity between browser and server calculations.
+El scaffold histórico de Sites permanece para compatibilidad. Su publicación estática usa `node scripts/package-static.mjs`: solo copia archivos a `dist`, sin compilación. GitHub Pages sirve los originales y no necesita esa copia. Los adaptadores históricos de `app/api/` se conservan como ejemplos comprobados; no son endpoints activos en la versión estática.
 
-The production build is a Cloudflare Worker produced by the included Vinext/Sites scaffold. Preserve `vite.config.ts`, the Sites plugin and `.openai/hosting.json` for hosting. The registered Site is private by default.
-
-See [VERIFICATION.md](VERIFICATION.md) for the three cases checked against the official V.O2 calculator.
-
-See [ARCHITECTURE.md](ARCHITECTURE.md) for ownership and units, and [SOURCES.md](SOURCES.md) for scientific references, adaptations and licences. The reused MIT-licensed `vdot-runner` source and full upstream licence live in `lib/training/vendor/`.
+Consulta [ARCHITECTURE.md](ARCHITECTURE.md), [SOURCES.md](SOURCES.md) y [VERIFICATION.md](VERIFICATION.md). La fuente MIT reutilizada de `vdot-runner`, su procedencia y licencia completa están en `lib/training/vendor/`.

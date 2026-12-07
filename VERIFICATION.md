@@ -12,6 +12,16 @@ The original easy range's fast end and interval intensity were adjusted followin
 
 The engine remains an approximate physiological model. It does not call the official calculator at runtime, copy its complete pace tables or imply endorsement. With only a desired finish time, it projects the training level associated with that goal. A recent result changes the training basis independently of the goal.
 
+The same official Training tab also displayed repetition times for 200 and 300 metres: 44/66 seconds for 5K 20:00, 53/80 seconds for 10K 50:00, and 43/64 seconds for half-marathon 1:29:00. These observed values are tested with the same one-rounded-second tolerance. The distance tables do not extrapolate a per-400-metre time as though it were seconds per kilometre.
+
+For half-marathon 1:29:00, the full easy range remains 4:59–5:30/km, a difference of 31 seconds/km. The interface now highlights 5:15/km as a convenient reference derived from that range. That reference is a display and planning choice, not a new official or uniquely optimal easy pace.
+
 ## Requested weekly schedule
 
 Every method uses the athlete's fixed five-run calendar: Monday and Thursday repetitions, Tuesday and Friday medium running, Saturday long running, Wednesday and Sunday rest. The selected method changes pace rules, repetition length, recovery and workload allocation. This is an adaptation; it is not the original three-run FIRST or six-run Hansons schedule. Inputs that cannot fit two quality sessions within the block limits are rejected explicitly.
+
+## Buildless page and relative preparation
+
+The active frontend loads native ES modules with no React, Vite, CDN or API requests. Browser QA ran at `/runningcallc/`, the same repository subpath used by GitHub Pages. Checked live goal changes, short/long repetition tabs, independent pace calculation with missing weekly kilometres, all-week tab generation, custom length, selected-week clamping, arrow/Home navigation, method selection and stored preferences after reload. A 320-pixel viewport had no page overflow; the week strip scrolls inside its own container. Race week replaces the last Saturday long run with the goal distance and time. No calendar dates appear.
+
+Domain tests cover 8/12/18-week defaults, custom 4–24-week lengths, every method's two quality sessions and five-day schedule, race placement, taper, 80/20 training time excluding the race, unchanged pace units and legacy API parity. Native module references and static package contents are checked independently.

@@ -1,4 +1,4 @@
-import { createPlan } from '../../../lib/training/planner.ts';
+import { createPlan } from '../../../lib/training/planner.js';
 
 const MAX_BODY_BYTES = 16384;
 

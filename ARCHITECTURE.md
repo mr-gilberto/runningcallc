@@ -1,35 +1,54 @@
 # Architecture
 
-Ritmo is a reactive running calculator and a four-week training block explorer. The interface and HTTP API use the same deterministic domain engine. Changing an input recalculates locally; it does not wait for a network request or require a calculation button.
+Ritmo is a buildless browser application. GitHub Pages serves `index.html`, `assets/` and the shared native JavaScript engine directly. There is no runtime framework, CDN dependency, server, compilation step or API request in the main application.
 
 ## Ownership
 
-- `lib/training/types.ts` defines the public domain contract.
-- `lib/training/pacing.ts` owns fitness estimates, pace ranges and method-specific unit conversions.
-- `lib/training/methods.ts` owns method metadata, supported weekly schedules and primary references.
-- `lib/training/planner.ts` validates inputs and creates dated sessions with explicit work, recovery, warm-up and cooldown segments.
-- `lib/training/format.ts` formats output. It never changes training values.
-- `app/page.tsx` owns browser preferences and presentation. It must not implement a second pace calculator.
-- `app/api/plan/route.ts` exposes the shared engine as JSON. `app/api/methods/route.ts` exposes method metadata.
+- `index.html`: semantic page shell and form controls. All asset URLs are relative, including the home link, so repository subpaths work.
+- `assets/app.js`: browser orchestration, input validation and independent calculator/preparation error states. It calls the engine and never duplicates formulas.
+- `assets/views.js`: presentation of guides, repetition tables, one selected week and full session instructions.
+- `assets/tabs.js`: shared native tab behaviour, arrow/Home/End keys, focus and horizontal week navigation.
+- `assets/preferences.js`: optional browser storage. Version 1 preferences migrate without retaining old dates or block offsets.
+- `assets/styles.css`: complete native CSS and design tokens. No CSS preprocessor or Tailwind runtime is required.
+- `lib/training/types.ts` and adjacent `.d.ts` contracts: development-only types. They are not loaded by browsers.
+- `lib/training/calculator.js`: goal validation and pace overview, independent of weekly kilometres or preparation length.
+- `lib/training/pacing.js`: fitness estimates, pace ranges and method-specific unit conversions.
+- `lib/training/pace-guide.js`: short/long repetition tables and work-duration notes.
+- `lib/training/methods.js`: method metadata and primary sources.
+- `lib/training/planner.js`: shared workout construction, duration/quality limits and the compatible dated four-week engine.
+- `lib/training/preparation.js`: complete race-relative timeline, adjustable length, workload progression, recovery, taper and final race.
+- `lib/training/format.js`: output formatting only.
 
-All internal durations are seconds, distances are kilometres, and paces are seconds per kilometre. Convert metre repetitions and per-mile adjustments at the domain boundary. A repetition time is pace multiplied by repetition distance, not the pace displayed under a different label.
+Native `.js` files are the authoritative implementation. Do not add parallel TypeScript calculations, browser bundles, bare package imports, JSX or build requirements to the main application. Declaration contracts and optional tests may use TypeScript.
 
-## Method fidelity
+Internal durations are seconds, distances kilometres, and paces seconds per kilometre. Repetition seconds equal pace multiplied by repetition distance. Never label seconds per repetition as seconds/km. Convert metres and per-mile adjustments at the domain boundary.
 
-The app builds original blocks inspired by the cited principles. It does not reproduce book schedules or claim author endorsement. Method choice changes quality-work structure, recovery, volume allocation and, where supported by a public primary source, pace rules. Unverified author pace tables must not be added as purported official data.
+## Preparation timeline
 
-The athlete explicitly requested five run days: Monday and Thursday repetitions, Tuesday and Friday medium running, Saturday long running, Wednesday and Sunday rest. This calendar overrides native author schedules for every method. FIRST and Hansons are identified as adaptations; author names must never imply their original three-/six-run calendars are being followed. Method choice changes work/recovery structure, pace rules and volume allocation within the fixed calendar.
+The runner already has a regular training base at the entered weekly volume. Default lengths are 8 weeks for 5K/10K, 12 for half-marathon and 18 for marathon. They are editable between 4 and 24 weeks. These product defaults use published intermediate programme lengths as references, not a uniquely ideal duration for every athlete or author.
 
-With no recent performance, paces are projections of the requested goal. With a recent performance, training paces use that performance while the race goal remains visible separately. Completing an isolated interval does not automatically update fitness.
+The public preparation contract contains only numbered weeks and weekday indices (Monday=0). No current date, start date or calendar date appears in the UI. A fixed internal Monday is used only to reuse the compatible dated workout constructor; it is removed from every relative session, ID and week.
 
-The first three weeks develop the supplied volume modestly; the fourth reduces it. The following block continues from the same baseline. These are explicit product rules, not a claim that every author's full programme uses this progression. No race date or taper is inferred from the selected month.
+Building weeks use factors 1.00/1.04/1.08/0.85 within four-week cycles. The cycle baseline increases by 0.04, capped at 1.16. The penultimate week uses 0.85 of the original volume with 0.80 quality scale. Marathons also have a preceding 0.95-volume/0.90-quality week. Race week uses 0.65 volume/0.50 quality before replacing Saturday's long run with the goal race. Race distance and finish time are counted in totals; the 80/20 training share excludes the race. Product rules are original adaptations, not copied author schedules.
 
-Product guardrails limit easy runs to 90 minutes/20 km, medium runs to 120 minutes/24 km, and long runs to 150 minutes for Daniels or 180 minutes otherwise. Long-distance ceilings are 16/22/28/35 km for 5K/10K/half/marathon respectively. Sustained work is capped at 40 minutes, or 60 minutes for Hansons race-pace practice; warm-up and cooldown each have a 20-minute ceiling. Caps use the slow end of the pace range. These conservative product limits are not presented as universal author rules. A workload reduced by more than 20% is rejected explicitly; smaller adjustments are disclosed.
+Every training week has Monday/Thursday repetitions, Tuesday/Friday medium running, Saturday long running and Wednesday/Sunday rest. The final Saturday is the race. Reduced weeks may use shorter repetitions to keep at least two within the quality budget. Reject volume that cannot support this calendar rather than silently replacing required quality days.
 
-Baseline pace reference observations and their limits are documented in `VERIFICATION.md`. Quality days must have explicit repetitions; when the supplied volume cannot support both sessions, return a clear input error instead of silently replacing them with a different weekday type.
+## Method fidelity and limits
 
-## Boundaries
+The six choices change work structure, recovery, volume allocation and supported pace rules. They are original adaptations, not official programmes or author endorsements. FIRST and Hansons explicitly disclose their adapted five-day calendars. Do not add names whose options merely relabel the same plan, or copy copyrighted schedules.
 
-This version has no accounts, activity sync, AI coaching, injury prediction or automatic training-history adaptation. Preferences remain in browser storage. Private hosting authentication is provided by Sites, not custom app authentication.
+Without a recent performance, paces project the requested goal. A recent race controls training fitness independently of the visible goal. Completing an isolated interval does not update fitness automatically. Duration does not guarantee race readiness or the requested finish time.
 
-Preserve the shared engine, clear instructions, readable mobile layout and instant updates. Before shipping domain changes, run the tests, type check and production build.
+Easy runs are capped at 90 minutes/20 km, medium runs at 120 minutes/24 km, and long runs at 150 minutes for Daniels or 180 minutes otherwise. Long-distance ceilings are 16/22/28/35 km for 5K/10K/half/marathon. Sustained work is capped at 40 minutes, or 60 for Hansons; warm-up and cooldown each have a 20-minute ceiling. Caps use the slow end of the range. These are explicit conservative product limits. A first-week reduction over 20% is rejected; smaller reductions are disclosed. Race distance is not capped as a long training run.
+
+Each range has one guide: midpoint rounded to five seconds/km and clamped inside the original range. Fixed intensities stay fixed. This reference is not a uniquely optimal pace. All session timings use the same guide. Short repetitions carry a two-minute reference limit; fast long repetitions five minutes. Longer rows are labelled, not recommended automatically. Controlled work uses a distinct threshold pace.
+
+## Publishing and compatibility
+
+GitHub Pages publishes branch `main`, folder `/`. `.nojekyll` disables Jekyll processing. No Actions workflow or build is required: updating tracked HTML/CSS/JS updates the site.
+
+The existing Sites identity and scaffold integration remain for compatibility. Sites now uses a static manifest. `scripts/package-static.mjs` only copies deployable files into `dist`; it does not transpile or bundle. This packaging step is specific to Sites, not GitHub Pages. `scripts/serve-static.mjs` is an optional local HTTP preview using Node built-ins, with a repository-subpath option.
+
+Legacy `app/api/` adapters remain as compatibility examples and regression tests. They are not deployed endpoints on GitHub Pages or the static Site. The previous React page was removed; the native UI is the single active frontend. Existing scaffold packages are not runtime dependencies of the native page.
+
+Rollback is a Git revert to the prior Worker manifest and React entry; the shared engine's historical API remains covered. No accounts, database, sync or training-history adaptation are introduced. Run `npm test`, `npm run typecheck`, native browser QA and static packaging checks after relevant changes. Preserve upstream licences and official comparison fixtures.

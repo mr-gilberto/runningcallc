@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { POST } from '../app/api/plan/route.ts';
 import { GET } from '../app/api/methods/route.ts';
-import { createPlan } from '../lib/training/planner.ts';
+import { createPlan } from '../lib/training/planner.js';
 import type { PlanInput } from '../lib/training/types.ts';
 
 const input: PlanInput = { distanceKm: 21.0975, goalSeconds: 5340, methodId: 'daniels', startDate: '2026-12-07', weeklyKm: 35, daysPerWeek: 5 };

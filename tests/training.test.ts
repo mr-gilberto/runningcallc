@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createPlan, parsePlanInput } from '../lib/training/planner.ts';
-import { calculatePaces, midPace } from '../lib/training/pacing.ts';
-import { METHODS } from '../lib/training/methods.ts';
-import { formatClock, formatPace } from '../lib/training/format.ts';
+import { createPlan, parsePlanInput } from '../lib/training/planner.js';
+import { calculatePaces, midPace } from '../lib/training/pacing.js';
+import { METHODS } from '../lib/training/methods.js';
+import { formatClock, formatPace } from '../lib/training/format.js';
 import type { PlanInput } from '../lib/training/types.ts';
 
 const base: PlanInput = { distanceKm: 21.0975, goalSeconds: 5340, methodId: 'daniels', startDate: '2026-12-07', weeklyKm: 35, daysPerWeek: 5 };
