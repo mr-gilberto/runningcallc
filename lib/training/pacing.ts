@@ -1,0 +1,61 @@
+import formulas from './vendor/vdot-runner.mjs';
+import type { MethodId, PaceKind, PaceRange, PlanInput } from './types.ts';
+
+export const midPace = (range: PaceRange): number => (range.fast + range.slow) / 2;
+const range = (fast: number, slow = fast): PaceRange => ({ fast: Math.min(fast, slow), slow: Math.max(fast, slow) });
+const slowerBy = (pace: number, fast: number, slow: number): PaceRange => range(pace + fast, pace + slow);
+const MILE_KM = 1.609344;
+
+export function calculatePaces(input: PlanInput): { paces: Record<PaceKind, PaceRange>; vdot: number } {
+  const goalVdot = formulas.vdotFromRace(input.distanceKm * 1000, input.goalSeconds);
+  if (!Number.isFinite(goalVdot) || goalVdot < 15 || goalVdot > 100) throw new Error('El tiempo objetivo queda fuera del rango de cálculo. Revisa horas, minutos y segundos.');
+  const performance = input.fitness ?? { distanceKm: input.distanceKm, seconds: input.goalSeconds };
+  const vdot = formulas.vdotFromRace(performance.distanceKm * 1000, performance.seconds);
+  if (!Number.isFinite(vdot) || vdot < 15 || vdot > 100) throw new Error('El tiempo introducido queda fuera del rango de cálculo (nivel equivalente entre 15 y 100).');
+  const at = (fraction: number): number => 60000 / formulas.velocityAtPct(vdot, fraction);
+  const raceAt = (km: number): number => formulas.predictTimeDaniels(km * 1000, vdot) / km;
+  const racePace = input.fitness ? raceAt(input.distanceKm) : input.goalSeconds / input.distanceKm;
+  const paces: Record<PaceKind, PaceRange> = {
+    easy: range(at(.74), at(.62)), recovery: range(at(.65), at(.59)),
+    medium: range(at(.74), at(.67)), long: range(at(.74), at(.62)),
+    threshold: range(at(.88)), interval: range(at(.98)), repetition: range(at(1.05)), race: range(racePace)
+  };
+  if (input.methodId === 'pfitzinger') {
+    const sustainedFraction = (minutes: number): number => .8 + .1894393 * Math.exp(-.012778 * minutes) + .2989558 * Math.exp(-.1932605 * minutes);
+    paces.threshold = range(at(sustainedFraction(45)), at(sustainedFraction(60)));
+  }
+  applyMethodPaces(input.methodId, paces, raceAt);
+  return { paces, vdot };
+}
+
+function applyMethodPaces(method: MethodId, paces: Record<PaceKind, PaceRange>, raceAt: (km: number) => number): void {
+  // FIRST's public simplified guide adds seconds PER MILE to current 5K pace.
+  // Convert the increment, not the entire pace, to seconds per kilometre.
+  if (method === 'first') {
+    const fiveKm = raceAt(5);
+    paces.interval = range(fiveKm);
+    paces.threshold = slowerBy(fiveKm, 40 / MILE_KM, 50 / MILE_KM);
+    paces.long = slowerBy(fiveKm, 75 / MILE_KM, 90 / MILE_KM);
+  }
+  if (method === 'higdon') paces.interval = range(raceAt(5));
+  if (method === 'hansons') {
+    paces.interval = range(raceAt(5), raceAt(10));
+    // Speed/strength and race-pace work are separate session types in the planner.
+    paces.threshold = range(paces.race.fast);
+  }
+  if (method === 'pfitzinger') {
+    // A 45–60 minute performance is the published reference for estimating LT.
+    // All other ranges stay explicit physiological estimates, not copied tables.
+    paces.interval = range(raceAt(5));
+  }
+  if (method === '8020') {
+    // Official 80/20 percentages are speeds, so time/km must be divided.
+    const threshold = midPace(paces.threshold);
+    paces.easy = range(threshold / .87, threshold / .76);
+    paces.medium = { ...paces.easy };
+    paces.long = { ...paces.easy };
+    paces.recovery = range(threshold / .76, threshold / .70);
+    paces.threshold = range(threshold, threshold / .93);
+    paces.interval = range(threshold / 1.15, threshold / 1.02);
+  }
+}

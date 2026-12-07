@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/dortaldt/vdot-runner.git",
+  "commit": "2875ac0b15a1b6c1ae472b4ba95c3f4deb323691",
+  "license": "MIT",
+  "files": [
+    "index.js",
+    "LICENSE"
+  ]
+}
