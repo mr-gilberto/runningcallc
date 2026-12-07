@@ -65,7 +65,7 @@ test('Hansons adapts to five days while retaining a distinct second-block streng
   close(series.paceRange!.fast, plan.paces.race.fast - 10 / 1.609344);
 });
 
-test('six choices produce distinct week structures rather than renamed copies', () => {
+test('seven choices produce distinct week structures rather than renamed copies', () => {
   const signatures = METHODS.map(method => {
     const plan = createPlan({ ...base, methodId: method.id, daysPerWeek: method.defaultDays });
     return JSON.stringify(plan.weeks.slice(0, 2).map(week => week.days.map(day => [day.type, day.title, day.paceRange])));
@@ -121,7 +121,7 @@ test('Daniels baseline stays within one rounded second of three observed officia
   }
 });
 
-test('method constraints, weekly totals, interval durations and 80/20 time budget across input combinations', () => {
+test('method constraints, weekly totals and interval durations across input combinations', () => {
   for (const method of METHODS) for (const distanceKm of [5, 10, 21.0975, 42.195]) for (const weeklyKm of [8, 20, 35, 70, 150]) {
     const goalSeconds = distanceKm * 300;
     for (const daysPerWeek of new Set([method.minDays, method.maxDays])) {
@@ -133,7 +133,6 @@ test('method constraints, weekly totals, interval durations and 80/20 time budge
         assert.equal(week.days.length, 7);
         assert.equal(week.days.filter(day => day.distanceKm > 0).length, daysPerWeek);
         assert.ok(Number.isFinite(week.totalSeconds) && week.totalSeconds > 0);
-        if (method.id === '8020') assert.ok(week.qualityPercent <= 20 + .0001);
         for (const day of week.days) {
           assert.ok(day.durationRange.min <= day.durationSeconds + .00001);
           assert.ok(day.durationRange.max + .00001 >= day.durationSeconds);

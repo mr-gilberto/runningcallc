@@ -29,13 +29,17 @@ The runner already has a regular training base at the entered weekly volume. Def
 
 The public preparation contract contains only numbered weeks and weekday indices (Monday=0). No current date, start date or calendar date appears in the UI. A fixed internal Monday is used only to reuse the compatible dated workout constructor; it is removed from every relative session, ID and week.
 
-Building weeks use factors 1.00/1.04/1.08/0.85 within four-week cycles. The cycle baseline increases by 0.04, capped at 1.16. The penultimate week uses 0.85 of the original volume with 0.80 quality scale. Marathons also have a preceding 0.95-volume/0.90-quality week. Race week uses 0.65 volume/0.50 quality before replacing Saturday's long run with the goal race. Race distance and finish time are counted in totals; the 80/20 training share excludes the race. Product rules are original adaptations, not copied author schedules.
+Building weeks use factors 1.00/1.04/1.08/0.85 within four-week cycles. The cycle baseline increases by 0.04, capped at 1.16. The penultimate week uses 0.85 of the original volume with 0.80 quality scale. Marathons also have a preceding 0.95-volume/0.90-quality week. Race week uses 0.65 volume/0.50 quality before replacing Saturday's long run with the goal race. Race distance and finish time are counted in totals. Product rules are original adaptations, not copied author schedules.
 
 Every training week has Monday/Thursday repetitions, Tuesday/Friday medium running, Saturday long running and Wednesday/Sunday rest. The final Saturday is the race. Reduced weeks may use shorter repetitions to keep at least two within the quality budget. Reject volume that cannot support this calendar rather than silently replacing required quality days.
 
 ## Method fidelity and limits
 
-The six choices change work structure, recovery, volume allocation and supported pace rules. They are original adaptations, not official programmes or author endorsements. FIRST and Hansons explicitly disclose their adapted five-day calendars. Do not add names whose options merely relabel the same plan, or copy copyrighted schedules.
+McMillan alternates short sprint work (400 m, recovery about three times the work) and speed work (800 m, recovery about equal to work), with resistance intervals on Thursday. Tinman estimates critical-velocity effort from a modelled 30–35-minute race duration; Monday repetitions progress through 800/1000/1200 m with 90/75/60-second recovery cycles, within the common quality and session limits. Both shorten work during taper and race week. These are original adaptations, not complete official programmes or proprietary calculator reproductions.
+
+80/20 was removed from the method catalogue and engine. Stored selections fall back to Daniels while retaining the goal, weekly volume and other preferences. The selector count and saved-method validation derive from the shared catalogue.
+
+The seven choices change work structure, recovery, volume allocation and supported pace rules. They are original adaptations, not official programmes or author endorsements. FIRST and Hansons explicitly disclose their adapted five-day calendars. Do not add names whose options merely relabel the same plan, or copy copyrighted schedules.
 
 Without a recent performance, paces project the requested goal. A recent race controls training fitness independently of the visible goal. Completing an isolated interval does not update fitness automatically. Duration does not guarantee race readiness or the requested finish time.
 

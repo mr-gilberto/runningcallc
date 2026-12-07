@@ -1,4 +1,4 @@
-export type MethodId = 'daniels' | 'higdon' | 'hansons' | 'pfitzinger' | '8020' | 'first';
+export type MethodId = 'daniels' | 'higdon' | 'hansons' | 'pfitzinger' | 'mcmillan' | 'tinman' | 'first';
 export type PaceKind = 'easy' | 'recovery' | 'medium' | 'long' | 'threshold' | 'interval' | 'repetition' | 'race';
 export type SessionType = 'easy' | 'medium' | 'long' | 'intervals' | 'tempo' | 'rest' | 'cross' | 'race';
 export interface PaceRange { fast: number; slow: number }

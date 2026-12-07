@@ -10,7 +10,7 @@ Edita `index.html`, `assets/` o `lib/training/*.js` y sube los cambios. El naveg
 
 ## Uso
 
-- Cambia distancia, tiempo o uno de seis métodos y consulta los ritmos al momento.
+- Cambia distancia, tiempo o uno de siete métodos y consulta los ritmos al momento.
 - Rodajes, series cortas de 200/300/400/500/600 m y largas de 600/800/1000/1200/1600/2000 m tienen pestañas propias.
 - El ritmo guía destaca una referencia dentro del rango original; no se presenta como un único ritmo ideal.
 - Mi plan tiene pestañas Semana 1…X. Solo muestra la semana elegida, sin fechas actuales.
@@ -20,7 +20,7 @@ Edita `index.html`, `assets/` o `lib/training/*.js` y sube los cambios. El naveg
 - Marca reciente opcional para separar condición actual del objetivo.
 - Preferencias locales; sin cuenta, base de datos, llamadas a una API ni servicios externos.
 
-Daniels, Higdon, Hansons, Pfitzinger, 80/20 y FIRST cambian las reglas y estructura. Todos son adaptaciones propias al calendario solicitado. No reproducen planes oficiales ni garantizan alcanzar el objetivo.
+Daniels, Higdon, Hansons, Pfitzinger, McMillan, Tinman y FIRST cambian las reglas y estructura. Todos son adaptaciones propias al calendario solicitado. No reproducen planes oficiales ni garantizan alcanzar el objetivo.
 
 ## Arquitectura
 

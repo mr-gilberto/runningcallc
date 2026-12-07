@@ -36,7 +36,6 @@ test('every approach retains five days and two explicit series across the comple
       for (const day of [1, 4]) assert.equal(week.days[day].type, 'medium');
       for (const day of [2, 6]) assert.equal(week.days[day].type, 'rest');
       assert.equal(week.days[5].type, week.number === weeks ? 'race' : 'long');
-      if (method.id === '8020') assert.ok(week.qualityPercent <= 20.00001);
       for (const session of week.days) {
         assert.ok(Math.abs(session.durationSeconds - session.segments.reduce((sum, part) => sum + part.durationSeconds, 0)) < .00001);
         if (session.repetitions) assert.ok(Math.abs(session.repetitions.referenceWorkSeconds - session.referencePace! * session.repetitions.distanceMeters / 1000) < .00001);

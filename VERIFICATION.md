@@ -8,7 +8,7 @@ On 7 December 2026, the official V.O2 calculator at https://vdoto2.com/calculato
 | 10K in 50:00 | 40.0 | 6:07–6:43 | 5:06 | 4:42 | 1:47 |
 | Half-marathon in 1:29:00 | 51.6 | 4:59–5:30 | 4:09 | 3:49 | 1:26 |
 
-The original easy range's fast end and interval intensity were adjusted following this comparison. Current baseline easy, threshold and interval paces, and 400-metre repetition times, differ by at most one rounded second in these three cases. The half-marathon example agrees to the displayed second for all these fields. These observations do not certify every possible input or all six author approaches. Method-specific formulas such as FIRST's published per-mile increments are tested separately.
+The original easy range's fast end and interval intensity were adjusted following this comparison. Current baseline easy, threshold and interval paces, and 400-metre repetition times, differ by at most one rounded second in these three cases. The half-marathon example agrees to the displayed second for all these fields. These observations do not certify every possible input or all supported author approaches. Method-specific formulas such as FIRST's published per-mile increments are tested separately.
 
 The engine remains an approximate physiological model. It does not call the official calculator at runtime, copy its complete pace tables or imply endorsement. With only a desired finish time, it projects the training level associated with that goal. A recent result changes the training basis independently of the goal.
 
@@ -24,4 +24,8 @@ Every method uses the athlete's fixed five-run calendar: Monday and Thursday rep
 
 The active frontend loads native ES modules with no React, Vite, CDN or API requests. Browser QA ran at `/runningcallc/`, the same repository subpath used by GitHub Pages. Checked live goal changes, short/long repetition tabs, independent pace calculation with missing weekly kilometres, all-week tab generation, custom length, selected-week clamping, arrow/Home navigation, method selection and stored preferences after reload. A 320-pixel viewport had no page overflow; the week strip scrolls inside its own container. Race week replaces the last Saturday long run with the goal distance and time. No calendar dates appear.
 
-Domain tests cover 8/12/18-week defaults, custom 4–24-week lengths, every method's two quality sessions and five-day schedule, race placement, taper, 80/20 training time excluding the race, unchanged pace units and legacy API parity. Native module references and static package contents are checked independently.
+Domain tests cover 8/12/18-week defaults, custom 4–24-week lengths, every method's two quality sessions and five-day schedule, race placement, taper, unchanged pace units and legacy API parity. Native module references and static package contents are checked independently.
+
+## Author catalogue update
+
+80/20 was removed and replaced by Greg McMillan and Tom “Tinman” Schwartz, leaving seven choices. Checks cover method-specific repetition distances, recovery timing, Tinman’s 30–35-minute modelled effort and migration of an old saved 80/20 selection without losing goal or volume. Existing official Daniels comparisons remain unchanged.

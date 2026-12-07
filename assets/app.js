@@ -16,6 +16,7 @@ let goalError = '';
 let planError = '';
 
 document.getElementById('method-options').insertAdjacentHTML('beforeend', METHODS.map(method => `<label class="method-option"><input type="radio" name="methodId" value="${method.id}"><span class="method-name">${method.name}</span><span class="method-short">${method.summary}</span></label>`).join(''));
+document.getElementById('method-count').textContent = String(METHODS.length);
 syncInputs();
 recalculate();
 
