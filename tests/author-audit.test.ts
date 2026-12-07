@@ -67,11 +67,11 @@ test('mixed-session presentation names work pace explicitly beside the total', (
 test('predictor shows both models from one 10K and contains no training-goal column', () => {
   const html = renderPredictionTable({ daniels: predictFrom10K(3000), riegel: predictFrom10K(3000, 'riegel') });
   assert.match(html, /Daniels \/ Gilbert/);
-  assert.match(html, /Riegel 1.06/);
+  assert.match(html, /Riegel · variante 1.06/);
   assert.match(html, /24:06/);
   assert.match(html, /23:59/);
   assert.doesNotMatch(html, /Para tu objetivo|Tu meta/);
-  assert.deepEqual(readPredictorState({ hours: '', minutes: '50', seconds: '' }), { hours: '0', minutes: '50', seconds: '0' });
+  assert.equal(readPredictorState({ hours: '', minutes: '50', seconds: '' }).hours, '0');
 });
 
 

@@ -72,7 +72,7 @@ The frontend presentation was split by screen, retaining native browser ES modul
 
 UI work preserved existing green tokens, native controls, live updates and numbered weeks. Added visible equivalence notes, model-specific primary links and a training glossary. Mobbin redesign/search skills were read and invoked, but the connector refused access because a paid plan is required. No Mobbin references or claims about other products were fabricated; the final layout is our own design judgement for the requested tasks.
 
-Current verification: 56 automated tests, type checking, native JavaScript syntax checks and the browser checks above.
+Current verification: 63 automated tests, type checking, native JavaScript syntax checks and the browser checks above.
 
 ## Bug and author audit follow-up
 
@@ -81,3 +81,11 @@ Fixed the mixed-session total label: work pace is now explicitly named «Ritmo d
 A separate reviewer swept 2,800 method/distance/pace/volume/day inputs after the core fixes: 1,129 valid plans and 1,671 explicit expected rejections; no negative distances, invalid durations or exceeded work limits. All 56 default profiles (7 methods × 4 distances × 2 day choices) remained usable. This is structural and numerical validation, not a claim that seven proprietary calculators agree or that complete official schedules are reproduced. The athlete explicitly chose the fixed 5/6-day adaptation.
 
 Final native-browser checks used a separate localhost origin to preserve the athlete's saved inputs. Confirmed the two predictor columns, 50→45-minute live updates, hours cleared→blur→0→reload, unchanged training goal, Hansons 18-week default and continuous Thursday tempo, Higdon 32.2-km reference with 400-metre work, six run days and Wednesday recovery, Pfitzinger 11-week half default, visible source/adaptation panel and explicit work-pace labels. Both predictor and plan stayed within a 320-pixel viewport. No console errors were captured.
+
+## Expanded predictor and volume profiles
+
+The predictor now accepts 3/5/10/15K, half/marathon and custom 1.5–42.195 km. It compares three fixed models and an optional personal Riegel fit from two actual races. State migrates from v1 (10K) to v2 without touching training preferences. Independent Cameron fixture: 5K 20:00 to 10K 2499.661372648436 s, matched within 1e-9 seconds. New tests cover custom-distance validation, order/units, calibration through both records, published Pfitzinger level bounds, McMillan duration conversion and 24 usable profile/day combinations for the reviewed intermediate goals.
+
+The read-only reviewer found no new reproducible issues: 90 distance/model/boundary combinations produced finite ordered outputs; 180 profile/pace/day combinations yielded 167 valid plans and 13 explicit existing-limit rejections. Manual kilometres remain independent of profile selection. Both profile and expanded predictor data save and restore. Source details and scope are recorded in SECOND-EVALUATION.md.
+
+Browser QA for this expansion used a separate localhost origin. Confirmed 5K 20:00, custom 7.5K, three-model updates, optional personal fit, invalid custom distance and incompatible second marks, reload of both races, unchanged training goal, McMillan L3→L4 kilometre recalculation, preserved manual 62 km on profile change, and Pfitzinger level 3 restored at 68 km. A 320-pixel viewport has no page overflow; the comparison region scrolls internally and visually exposes Cameron/personal columns. Model explanations now follow results in a collapsed source section. No console errors were captured.

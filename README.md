@@ -21,14 +21,14 @@ Edita `index.html`, `assets/` o `lib/training/*.js` y sube los cambios. El naveg
 - Cinco o seis días: lunes/jueves trabajo de calidad (series o tempo), martes/viernes medio y sábado largo. Con cinco días descansas miércoles/domingo; con seis, el miércoles es suave y descansas domingo. El último sábado es la carrera.
 - Calentamiento, repeticiones, recuperaciones, enfriamiento y total siempre visibles.
 - Marca reciente opcional para separar condición actual del objetivo.
-- «Predecir marcas» tiene sus propios datos: tu mejor 10K. Compara al momento Daniels/Gilbert y Riegel 1.06 para 5K, 10K, medio y maratón. No usa información del objetivo ni del entrenamiento.
+- «Predecir marcas» tiene sus propios datos: tu marca reciente de 3/5/10/15 km, medio, maratón u otra distancia entre 1.5 y 42.195 km. Compara al momento Daniels/Gilbert, Riegel 1.06 y Cameron para 5K, 10K, medio y maratón. Puedes añadir una segunda carrera para ajustar Riegel a tus dos resultados. No usa información del objetivo ni del entrenamiento.
 - «Mi objetivo» muestra la marca equivalente más cercana con ambos modelos. El asterisco aclara que orienta, no impone un requisito ni garantiza el resultado.
 - «Cómo leer tu entrenamiento» explica ritmo/km, repetición, recuperación, referencia calculada y descarga.
 - Preferencias y pestañas guardadas, con historial local de hasta 20 ajustes recuperables; sin cuenta, base de datos ni llamadas a una API.
 
 Daniels, Higdon, Hansons, Pfitzinger, McMillan, Tinman y FIRST cambian las reglas y estructura. Todos son adaptaciones propias al calendario solicitado de cinco o seis días. No reproducen planes oficiales ni garantizan alcanzar el objetivo.
 
-El volumen semanal se selecciona automáticamente por método y distancia. La interfaz indica si procede de una referencia publicada o de un perfil intermedio adaptado por esta app. Pfitzinger usa los 48 km iniciales publicados para su nivel 2 en medio maratón y maratón. Hansons usa referencias de sus PDFs Advanced; Higdon 10K, el centro de su rango de entrada. Sin una cifra aplicable verificada se usa una base general por distancia, identificada como propia de la app. No se inventan kilometrajes distintos para cada nombre de entrenador. Puedes personalizar el volumen si lo prefieres.
+El volumen semanal se selecciona automáticamente por método y distancia. La interfaz indica si procede de una referencia publicada o de un perfil intermedio adaptado por esta app. Pfitzinger usa los 48 km iniciales publicados para su nivel 2 en medio maratón y maratón. Hansons usa referencias de sus PDFs Advanced; Higdon 10K, el centro de su rango de entrada. Sin una cifra aplicable verificada se usa una base general por distancia, identificada como propia de la app. No se inventan kilometrajes distintos para cada nombre de entrenador. McMillan permite elegir L3/L4/L5: se convierten sus duraciones publicadas a km usando tus ritmos estimados y los días elegidos, con la cuenta visible. Pfitzinger permite elegir niveles 2/3/4 con sus cifras de primera semana. Puedes personalizar el volumen si lo prefieres.
 
 El almacenamiento local conserva ajustes e historial al cerrar y abrir la página. No usa cookies ni envía estos registros al servidor. Los cambios rápidos de una barra se agrupan en un registro cuando dejas de moverla.
 
@@ -70,3 +70,5 @@ El scaffold histórico de Sites permanece para compatibilidad. Su publicación e
 Consulta [ARCHITECTURE.md](ARCHITECTURE.md), [SOURCES.md](SOURCES.md) y [VERIFICATION.md](VERIFICATION.md). La fuente MIT reutilizada de `vdot-runner`, su procedencia y licencia completa están en `lib/training/vendor/`.
 
 La revisión de autores y sus límites está en [AUTHOR-AUDIT.md](AUTHOR-AUDIT.md). El plan muestra «Reglas verificadas» y «Qué cambia aquí», con enlace directo a la fuente original. Mantiene tus días solicitados y declara las adaptaciones; no se presenta como copia exacta de un programa oficial.
+
+Los perfiles no se asignan por tiempo objetivo: 3:00 en maratón equivale a 4:16/km, pero no determina cuántos kilómetros ya toleras. Aquí se ofrecen perfiles compatibles con alguien que ya entrena; no se incorpora un programa de iniciación desde cero. La segunda evaluación y las referencias de código están en [SECOND-EVALUATION.md](SECOND-EVALUATION.md).

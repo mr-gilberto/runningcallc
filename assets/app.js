@@ -12,6 +12,7 @@ import { renderGoalEquivalents } from './prediction-view.js';
 import { equivalentPerformances } from '../lib/training/predictions.js';
 import { connectPredictor } from './predictor.js';
 import { connectWorkspace } from './workspace.js';
+import { renderVolumeControls } from './volume-controls.js';
 
 const preferences = loadPreferences();
 const navigation = loadNavigation();
@@ -88,14 +89,9 @@ function recalculate() {
   goalError = '';
   planError = '';
   const method = getMethod(preferences.methodId);
-  const volume = getVolumeReference(preferences.methodId, Number(preferences.distance));
+  const volumeOptions = { levelId: preferences.volumeLevel, daysPerWeek: Number(preferences.daysPerWeek) };
+  let volume = getVolumeReference(preferences.methodId, Number(preferences.distance), volumeOptions);
   const automaticVolume = preferences.volumeMode === 'method';
-  const weeklyField = controls.querySelector('[name="weeklyKm"]');
-  weeklyField.readOnly = automaticVolume;
-  if (automaticVolume) weeklyField.value = volume.weeklyKm;
-  else weeklyField.value = preferences.weeklyKm;
-  document.getElementById('volume-reference').innerHTML = automaticVolume ? `<strong>${escapeHtml(volume.label)}</strong><p>${escapeHtml(volume.explanation)}</p><a href="${escapeHtml(volume.source.url)}" target="_blank" rel="noreferrer">Ver referencia</a>` : '<p>Kilómetros personalizados. Cambia a «Referencia del método» para recuperar el volumen automático.</p>';
-  document.getElementById('days-help').textContent = preferences.daysPerWeek === '6' ? 'Miércoles de recuperación suave; domingo libre. Se reparte el mismo volumen entre seis días.' : 'Miércoles y domingo de descanso.';
   try {
     const input = {
       distanceKm: Number(preferences.distance), methodId: preferences.methodId,
@@ -103,11 +99,13 @@ function recalculate() {
     };
     if (preferences.fitnessMinutes.trim()) input.fitness = { distanceKm: Number(preferences.fitnessDistance), seconds: readNumber(preferences.fitnessMinutes, 'Minutos de tu marca', 0, 1440) * 60 + readNumber(preferences.fitnessSeconds, 'Segundos de tu marca', 0, 59) };
     calculator = createCalculator(input);
+    volume = getVolumeReference(preferences.methodId, Number(preferences.distance), { ...volumeOptions, paces: calculator.paces });
     try {
       preparation = createPreparation({ ...input, weeklyKm: automaticVolume ? volume.weeklyKm : readNumber(preferences.weeklyKm, 'Kilómetros semanales', 8, 250, false), daysPerWeek: Number(preferences.daysPerWeek), weeks: preferences.weeks === null ? undefined : readNumber(preferences.weeks, 'Semanas de preparación', 4, 24) });
       navigation.week = String(Math.min(Number(navigation.week), preparation.weeks.length));
     } catch (error) { planError = error.message; }
   } catch (error) { goalError = error.message; }
+  renderVolumeControls(controls, preferences, volume);
   goalControls.sync();
   let goalTarget = null;
   try {

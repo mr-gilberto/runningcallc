@@ -438,3 +438,12 @@ fieldset { margin-inline: 0; }
 .method-evidence a { display: inline-block; margin-top: 12px; color: var(--green); text-underline-offset: 3px; }
 .prediction-model-heading { margin-top: 22px; }
 #prediction-model-help h4 { font-size: .875rem; color: var(--ink); margin: 16px 0 5px; }
+
+.prediction-table-scroll { overflow-x: auto; border-radius: 12px; }
+.prediction-table-scroll .prediction-table { min-width: 570px; }
+.prediction-table-scroll .prediction-table th:first-child { width: 24%; }
+.second-mark-toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 20px; color: var(--green); font-size: .875rem; }
+.second-mark-toggle input { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--green); }
+
+.prediction-method-details { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.prediction-method-details summary { color: var(--green); font-weight: 550; font-size: .875rem; min-height: 32px; }

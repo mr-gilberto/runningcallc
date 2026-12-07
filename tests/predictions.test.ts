@@ -49,11 +49,17 @@ test('goal equivalences work in both directions without changing training inputs
 
 test('invalid performances and unsupported models fail explicitly', () => {
   for (const seconds of [0, -1, NaN, Infinity, 1, 86400]) assert.throws(() => predictFrom10K(seconds));
-  assert.throws(() => equivalentPerformances({ distanceKm: 12, seconds: 3600 }));
+  assert.throws(() => equivalentPerformances({ distanceKm: 1, seconds: 3600 }));
   assert.throws(() => predictFrom10K(3000, 'unknown' as never));
 });
 
-test('predictor preferences stay limited to its own fields and do not inherit a training goal', () => {
-  assert.deepEqual(readPredictorState({ distance: '42.195', methodId: 'hansons', modelId: 'unknown', minutes: '50' }), { hours: '0', minutes: '50', seconds: '0' });
-  assert.deepEqual(readPredictorState(null), { hours: '0', minutes: '', seconds: '0' });
+test('predictor state migrates a legacy 10K and accepts its own distance without training fields', () => {
+  const legacy = readPredictorState({ hours: '', minutes: '50', seconds: '0', methodId: 'hansons' });
+  assert.equal(legacy.distance, '10');
+  assert.equal(legacy.hours, '0');
+  assert.equal(legacy.minutes, '50');
+  assert.equal('methodId' in legacy, false);
+  assert.equal(readPredictorState({ distance: '42.195' }).distance, '42.195');
+  assert.equal(readPredictorState({ distance: 'bad' }).distance, '10');
+  assert.equal(readPredictorState(null).secondEnabled, false);
 });

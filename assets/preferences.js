@@ -3,7 +3,7 @@ import { METHODS } from '../lib/training/methods.js';
 const KEY = 'ritmo.preferences.v3';
 const HISTORY_KEY = 'ritmo.history.v1';
 const NAVIGATION_KEY = 'ritmo.navigation.v1';
-export const defaults = { distance: '21.0975', hours: '1', minutes: '29', seconds: '00', methodId: 'daniels', weeklyKm: '', volumeMode: 'method', daysPerWeek: '5', weeks: null, fitnessDistance: '10', fitnessMinutes: '', fitnessSeconds: '00' };
+export const defaults = { distance: '21.0975', hours: '1', minutes: '29', seconds: '00', methodId: 'daniels', weeklyKm: '', volumeMode: 'method', volumeLevel: 'default', daysPerWeek: '5', weeks: null, fitnessDistance: '10', fitnessMinutes: '', fitnessSeconds: '00' };
 
 export function readSavedPreferences(saved) {
   const preferences = { ...defaults };
